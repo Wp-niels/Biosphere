@@ -151,3 +151,11 @@ Nog open uit de prompt: onderdelen tijdelijk uitlichten of transparant maken. Ad
 ## Werkwijze die de docent prettig vindt
 - Bij grotere of onduidelijke wijzigingen eerst kort checken; bij kleine dingen direct bouwen.
 - Wensen bundelen; kort antwoorden in het Nederlands.
+
+## Indeling van organismen (1 dec, fase 1 – wacht op beoordeling docent)
+- Datagedreven: `const TAX=` (één regel per rijk/groep/organisme: name, parent, kids, world, show, col, niv, lead[3], k[[kenmerk, vanaf niveau]], vb, links). TOP-onderwerpen, menu Organismen, iconen, LINKS (inzoomen), CUR (niveaufilter via `niv`, erft van bovenliggende groep), diepte en werelden worden hieruit automatisch gemaakt.
+- Eén algemene wereld `buildTax(wereld)`: de kinderen van een groep staan elk op een eiland (bij 5+ in twee rijen), herschikt zich als groepen door het niveaufilter verborgen zijn. Organisme-wereld `buildTaxOrg`: groot model + labels (`links`) naar bestaande werelden.
+- Modellen: `const TAXM=` (voorlopige modellen in code: bacterievormen, paddenstoel, broodschimmel, gist, bloemplant (hergebruikt miniBloem), varen, mos, zoogdier, vogel, reptiel, amfibie, vis, insect (hergebruikt miniInsect), slak, zeester, kwal, spons, worm, mens). Een waarde mag later een GLB-pad zijn; dan is wel `GLTFLoader` nodig (script three@0.128.0/examples/js/loaders/GLTFLoader.js toevoegen) en werkt het niet meer als los bestand (file://).
+- Route: Vier rijken › Dierenrijk › Gewervelde/Ongewervelde dieren › diergroep › organisme (nu alleen Zoogdieren › Mens) › arm (buigspier en strekspier), skeletspier, bot (pijpbeen) › weefsels › cellen. `armspieren`, `spier` en `bot` hebben nu parent `mens` (uitzoomen gaat naar de mens).
+- Niveaufilter (voorstel, nog te controleren door docent): stekelhuidigen, neteldieren en sponzen alleen gt/havo/vwo; de rest voor iedereen, alle leerjaren. Leerdoelverwijzing algemeen: ‘leerjaar 1: indeling van organismen (ordenen)’ – exacte Bvj-nummers nog invullen.
+- Nog niet: echte 3D-modellen (GLB), organismen bij de andere diergroepen, organismen bij bacteriën/schimmels/planten (planten heeft labels naar bloem en blad).
