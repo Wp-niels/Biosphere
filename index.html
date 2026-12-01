@@ -81,27 +81,15 @@ body.navmin #nav h2{justify-content:center;padding:14px 0}
 .lab i{width:1px;height:18px;background:#cfe3f0}
 .lab b{width:14px;height:14px;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.4);margin-bottom:-7px}
 .lab.lx span{font-weight:500;font-size:13px;background:rgba(10,20,30,.7);border-color:#2b4257;color:#cfe0ec}
+.lab.zm span{display:inline-flex;align-items:center;gap:5px}
+.lab.zm:not(.sel) span{border-color:var(--tq)}
+.lab .zmi{color:var(--tq);flex:none}
+#hint{flex-wrap:wrap;row-gap:6px}
+#hint .zmi{margin-right:4px;vertical-align:-2px}
+#hint button.zt{background:#132a3e;color:var(--ink);border:1px solid var(--tq);font-weight:600}
+#hint button.zt .zmi{color:var(--tq)}
+#hint button.zt:hover{background:#17324a}
 .lab.num span{background:var(--warn);color:#1a1200;border-color:var(--warn);min-width:30px;text-align:center}
-/* verdieping: vrij ontdekken buiten de verplichte leerstof (overal dezelfde oranje stijl) */
-:root{--vd:#f59a3e;--vd2:#ffc58a}
-#vbar{position:absolute;top:12px;left:12px;right:12px;margin:0 auto;width:max-content;z-index:6;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:560px;padding:6px 14px 6px 10px;border-radius:18px;background:linear-gradient(90deg,#f7a548,#ef8a2e);color:#2b1503;font-size:13.5px;line-height:1.3;box-shadow:0 4px 18px rgba(239,138,46,.28)}
-#vbar[hidden]{display:none}
-#vbar .cmp{flex:none;width:18px;height:18px}
-#vbar b{font-weight:700;white-space:nowrap}
-#vbar span{font-weight:500;padding-left:9px;border-left:1px solid rgba(43,21,3,.28)}
-@media(min-width:761px){#vbar{right:calc(var(--pw) + 32px);max-width:min(560px,calc(100% - var(--pw) - 44px))}
- #stage.vdon #hint{top:68px}
- body:not(.proc) #stage.vdon #legend{top:60px}
- body:not(.proc) #stage:has(#hint:not(:empty)) #legend{top:58px}
- body:not(.proc) #stage.vdon:has(#hint:not(:empty)) #legend{top:112px}}
-.cmp{flex:none;vertical-align:-2px}
-.vdt{color:var(--vd2);display:inline-flex;align-items:center;gap:4px}
-#phead .vdt svg,#qres .vdt svg{width:14px;height:14px;border:0;background:none;padding:0;margin:0}
-.vdi .cmp{color:var(--vd);margin-left:6px}
-.vdi span{opacity:.88}
-.lab.vdl span{border-color:var(--vd);border-style:dashed;display:inline-flex;align-items:center;gap:5px}
-.lab.vdl .cmp{color:var(--vd)}
-@media (max-width:760px){#vbar{top:80px;max-width:calc(100% - 24px);font-size:12px;padding:5px 12px 5px 8px;flex-wrap:wrap;column-gap:6px;row-gap:0}body:not(.proc) #stage.vdon #legend{top:132px}}
 #fade{position:absolute;inset:0;background:#08111a;opacity:0;pointer-events:none;transition:opacity .28s}
 #fade.on{opacity:1}
 #tip{position:absolute;pointer-events:none;background:#0f1f2e;border:1px solid #33506a;border-radius:8px;padding:3px 9px;font-size:13px;display:none}
@@ -247,7 +235,7 @@ textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid #2b4257;
 .bar i{display:block;height:100%;background:var(--grn)}
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:#132a3e;border:1px solid var(--tq);border-radius:12px;padding:10px 16px;z-index:80;max-width:min(92vw,520px);display:none}
 /* responsive */
-@media(min-width:761px){#hint{right:calc(var(--pw) + 32px)}}
+@media(min-width:761px){#hint{right:calc(var(--pw) + 32px);max-width:calc(100% - var(--pw) - 56px)}}
 @media(max-width:980px){
  body.focus #stage{--pw:calc((100vw - 32px)*.64)}
  #app{grid-template-columns:minmax(0,1fr)!important}
@@ -348,7 +336,6 @@ body.proc #legend{top:auto;bottom:174px;background:rgba(10,20,30,.82);border:1px
  <div id="fade"></div>
  <div id="tip"></div>
  <div id="hint"></div>
- <div id="vbar" role="status" aria-live="polite" hidden><svg class="cmp" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="currentColor" stroke-linejoin="round"/></svg><b>Verdieping</b><span>Ontdek gerust verder. Dit behoort niet tot de verplichte leerstof.</span></div>
  <div id="proc" hidden aria-label="Processpeler"><div class="ph"><b id="prT"></b><span id="prN"></span></div><p id="prX" aria-live="polite"></p><div class="pc"><button id="prPrev" aria-label="Vorige stap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button id="prPlay" class="pp" aria-label="Afspelen"></button><button id="prNext" aria-label="Volgende stap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button><div id="prBar"></div><button id="prSlow" class="sl" aria-pressed="false">Langzaam</button></div></div>
  <div class="zoombar">
   <div class="pill"><button id="zOut" aria-label="Uitzoomen"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg></button><input id="zr" type="range" min="0" max="100" value="50" aria-label="Zoom"><button id="zIn" aria-label="Inzoomen"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5v14"/></svg></button></div>
@@ -405,13 +392,13 @@ cel:{name:'Dierlijke cel',lv:'cellen',world:'cel',core:1,syn:['cel','cellen','di
   P('Een dierlijke cel is meestal 10 tot 30 micrometer groot. Je hebt dus een microscoop nodig om hem te zien.')+UL([T('Celmembraan')+': grenst de cel af en bepaalt welke stoffen erin en eruit gaan.',T('Cytoplasma')+': geleiachtige vloeistof met opgeloste stoffen, waarin de organellen liggen.',T('Celkern')+': bevat de chromosomen met het erfelijk materiaal (DNA).',T('Organellen')+': kleinere onderdelen in het cytoplasma, elk met een eigen taak.'])+P('Verschil met een plantencel: een dierlijke cel heeft geen celwand, geen bladgroenkorrels en geen grote vacuole.'),
   P('Dierlijke cellen zijn eukaryoot: ze hebben een kern en organellen met een membraan. Bacteriën (prokaryoten) hebben dat niet; hun DNA ligt los in het cytoplasma.','Doordat organellen eigen ruimtes vormen (compartimentering), kunnen verschillende processen tegelijk plaatsvinden onder verschillende omstandigheden.','Het <b>endomembraansysteem</b> verbindt kernmembraan, ER, Golgi-systeem, blaasjes en celmembraan. Een eiwit dat de cel uit moet, volgt de route: DNA in de kern → mRNA → ribosoom op het ruw ER → ER → Golgi-systeem → transportblaasje → exocytose via het celmembraan.')],
  deep:'Niet alle dierlijke cellen zien er hetzelfde uit. Een zenuwcel is lang met uitlopers, een spiercel bevat veel mitochondriën en rijpe rode bloedcellen van zoogdieren hebben zelfs geen celkern. De vorm en de hoeveelheid organellen passen bij de taak van de cel.',
- ex:[{t:'match',q:'Koppel elk celonderdeel aan de juiste functie.',pairs:[['Celmembraan','Laat stoffen door of houdt ze tegen','Het celmembraan is de grens van de cel en bepaalt wat erin en eruit gaat.'],['Cytoplasma','Vloeistof waarin de organellen liggen','Het cytoplasma vult de cel; veel reacties vinden hier plaats.'],['Celkern','Bevat de chromosomen','In de kern ligt het DNA, opgerold in chromosomen.']]},
+ ex:[{t:'match',q:'Koppel elk celonderdeel aan de juiste functie.',pairs:[['Celmembraan','Laat stoffen door of houdt ze tegen','Het celmembraan is de grens van de cel en bepaalt wat erin en eruit gaat.'],['Cytoplasma','Vloeistof waarin de organellen liggen','Het cytoplasma vult de cel; veel reacties vinden hier plaats.'],['Celkern','Regelt wat er in de cel gebeurt','In de kern ligt de informatie voor alles wat de cel doet.']]},
   {t:'point',q:'Klik in de 3D-cel op de celkern.',target:'celkern',why:'De celkern is het grote, ronde paarse deel. Het donkere bolletje erin is het kernlichaampje.'},
   {t:'label',q:'Zet bij elk genummerd punt in de 3D-cel de juiste naam.',parts:['celkern','mitochondrion','golgi','celmembraan'],min:2},
   {t:'mc',q:'Welk onderdeel heeft een dierlijke cel níet?',o:['Celmembraan','Celwand','Cytoplasma','Celkern'],a:1,f:['Elke cel heeft een celmembraan: dat is de grens van de cel.','Goed. Een celwand is een stevige laag buiten het celmembraan. Planten, schimmels en bacteriën hebben die wel, dieren niet.','Elke cel heeft cytoplasma.','Dierlijke cellen hebben een celkern (op een paar uitzonderingen na, zoals rijpe rode bloedcellen).']},
   {t:'order',q:'Zet de route van een eiwit dat de cel uit gaat in de goede volgorde.',items:['Celkern (DNA bevat het recept)','Ribosoom op het ruw ER','Ruw ER','Golgi-systeem','Transportblaasje','Celmembraan'],why:'Het recept ligt in het DNA in de kern. Ribosomen op het ruw ER maken het eiwit, het ER vervoert het, het Golgi-systeem bewerkt en verpakt het in een blaasje, en dat blaasje versmelt met het celmembraan.',min:3},
   {t:'open',q:'Casus: spiercellen in je benen hebben veel meer mitochondriën dan huidcellen. Leg uit waarom.',keys:[{l:'energie',w:['energie','atp']},{l:'verbranding / dissimilatie',w:['verbrand','dissimil','celademhaling']},{l:'spieren bewegen / samentrekken',w:['beweg','samentrek','samen trekken','kracht','lopen','rennen']}],model:'Spiercellen trekken samen als je beweegt. Daarvoor is veel energie nodig. Die energie komt vrij bij de verbranding (dissimilatie) in de mitochondriën. Meer mitochondriën betekent dat de cel meer energie kan vrijmaken.',min:2}],
- toets:[{t:'mc',q:'Waar liggen de chromosomen in een dierlijke cel?',o:['In het cytoplasma','In de celkern','In het celmembraan','In de mitochondriën'],a:1,f:['In het cytoplasma liggen organellen, maar geen chromosomen.','Juist: chromosomen liggen in de celkern.','Het celmembraan is de grens van de cel.','Mitochondriën hebben wel een klein beetje eigen DNA, maar de chromosomen liggen in de kern.']},
+ toets:[{t:'mc',need:'chromosoom',q:'Waar liggen de chromosomen in een dierlijke cel?',o:['In het cytoplasma','In de celkern','In het celmembraan','In de mitochondriën'],a:1,f:['In het cytoplasma liggen organellen, maar geen chromosomen.','Juist: chromosomen liggen in de celkern.','Het celmembraan is de grens van de cel.','Mitochondriën hebben wel een klein beetje eigen DNA, maar de chromosomen liggen in de kern.']},
   {t:'mc',q:'Wat is een taak van het celmembraan?',o:['Eiwitten maken','Bepalen welke stoffen de cel in en uit gaan','Energie vrijmaken','De cel stevigheid geven zoals een muur'],a:1,f:['Eiwitten maken gebeurt bij de ribosomen.','Goed: het celmembraan laat sommige stoffen door en andere niet.','Energie vrijmaken gebeurt in de mitochondriën.','Dat doet een celwand; die heeft een dierlijke cel niet.']},
   {t:'mc',q:'Welke drie onderdelen heeft een plantencel wel en een dierlijke cel niet?',o:['Celwand, vacuole, bladgroenkorrels','Celkern, cytoplasma, celmembraan','Mitochondriën, ribosomen, celkern','Celwand, celkern, ribosomen'],a:0,f:['Goed: celwand, grote vacuole en bladgroenkorrels zijn kenmerkend voor plantencellen.','Die drie hebben beide celtypen.','Die organellen hebben beide celtypen.','Celkern en ribosomen hebben beide celtypen.'],min:2},
   {t:'mc',q:'Casus: een cel in de alvleesklier maakt veel verteringsenzymen (eiwitten) die de cel uit gaan. Welke organellen verwacht je veel in deze cel?',o:['Ruw ER en Golgi-systeem','Glad ER en vacuolen','Bladgroenkorrels en mitochondriën','Alleen celkern en cytoplasma'],a:0,f:['Goed: ribosomen op het ruw ER maken de enzymen, het Golgi-systeem verpakt ze in blaasjes voor uitscheiding.','Glad ER maakt vooral vetachtige stoffen; dierlijke cellen hebben geen grote vacuole.','Dierlijke cellen hebben geen bladgroenkorrels.','Voor de productie en uitscheiding van eiwitten zijn juist ER en Golgi-systeem nodig.'],min:3},
@@ -429,7 +416,7 @@ celmembraan:{name:'Celmembraan',lv:'organellen',world:'cel',parent:'cel',core:1,
  toets:[{t:'mc',q:'Welke stof gaat de cel UIT als afvalstof van de verbranding?',o:['Zuurstof','Glucose','Koolstofdioxide','Eiwit'],a:2,f:['Zuurstof gaat de cel juist in.','Glucose is een brandstof; die gaat erin.','Goed: koolstofdioxide ontstaat bij de verbranding en verlaat de cel.','Eiwitten zijn geen afvalstof van de verbranding.']},
   {t:'mc',q:'Voor welk transport is ATP nodig?',o:['Diffusie','Osmose','Actief transport','Gefaciliteerde diffusie'],a:2,f:['Diffusie is passief.','Osmose is passief.','Goed: pompen tegen de concentratiegradiënt in kost energie.','Ook via een kanaal- of dragereiwit is diffusie passief.'],min:3}]},
 cytoplasma:{name:'Cytoplasma',lv:'organellen',world:'cel',parent:'cel',core:1,syn:['cytosol','grondplasma','cytoskelet'],
- intro:['Het cytoplasma is de vloeistof in de cel.','Het cytoplasma vult de cel. Het bestaat vooral uit water met opgeloste stoffen. Zoom verder in en je ziet watermoleculen.','Het cytoplasma bestaat uit cytosol, organellen en het cytoskelet. Veel stofwisselingsreacties vinden hier plaats.'],
+ intro:['Het cytoplasma is de vloeistof in de cel.','Het cytoplasma vult de cel. Het bestaat vooral uit water met opgeloste stoffen.','Het cytoplasma bestaat uit cytosol, organellen en het cytoskelet. Veel stofwisselingsreacties vinden hier plaats.'],
  goals:[['Je kunt zeggen wat cytoplasma is.','Je kunt zeggen dat cytoplasma vooral uit water bestaat.'],['Je kunt beschrijven waaruit cytoplasma bestaat.','Je kunt uitleggen waarom water belangrijk is in de cel.'],['Je kunt cytoplasma en cytosol onderscheiden.','Je kunt de functie van het cytoskelet beschrijven.','Je kunt een stofwisselingsproces noemen dat in het cytosol plaatsvindt.']],
  th:[P('Het cytoplasma is de vloeistof in de cel. Het is een beetje stroperig, zoals gel.','Het bestaat vooral uit water.','In het cytoplasma liggen de andere delen van de cel. Hier gebeurt veel werk van de cel.'),
   P('Het cytoplasma is alles binnen het celmembraan, behalve de celkern.','Een cel bestaat voor ongeveer 70% uit water. In dat water zijn stoffen opgelost, zoals glucose, zouten en eiwitten.','Doordat stoffen opgelost zijn, kunnen ze zich door de cel verplaatsen en met elkaar reageren.'),
@@ -440,18 +427,18 @@ cytoplasma:{name:'Cytoplasma',lv:'organellen',world:'cel',parent:'cel',core:1,sy
  toets:[{t:'mc',q:'Welk deel hoort NIET bij het cytoplasma?',o:['Mitochondriën','Ribosomen','Celkern','Cytosol'],a:2,f:['Mitochondriën liggen in het cytoplasma.','Ribosomen liggen in het cytoplasma of op het ER.','Goed: de celkern wordt meestal apart genoemd en niet tot het cytoplasma gerekend.','Cytosol is juist het vloeibare deel van het cytoplasma.'],min:2},
   {t:'open',q:'Waarom is het belangrijk dat stoffen in de cel opgelost zijn in water?',keys:[{l:'stoffen kunnen bewegen / vervoerd worden',w:['beweg','vervoer','verplaats','transport']},{l:'stoffen kunnen reageren',w:['reag','reactie','stofwissel']}],model:'Opgeloste stoffen kunnen zich door de cel verplaatsen. Daardoor komen ze bij elkaar en kunnen ze met elkaar reageren, bijvoorbeeld bij de verbranding.'}]},
 celkern:{name:'Celkern',lv:'organellen',world:'cel',parent:'cel',core:1,syn:['kern','nucleus','kernlichaampje','nucleolus','kernmembraan','chromosomen','chromosoom','kernporie'],
- intro:['De celkern regelt wat er in de cel gebeurt. In de kern zit het DNA.','De celkern bevat het DNA. Daarin staan de instructies voor de cel. Zoom in op de kern om de chromosomen te zien.','De kern bevat het genoom, georganiseerd als chromatine. Hier vinden DNA-replicatie en transcriptie plaats.'],
+ intro:['De celkern regelt wat er in de cel gebeurt. In de kern zit het DNA.','De celkern bevat het DNA. Daarin staan de instructies voor de cel.','De kern bevat het genoom, georganiseerd als chromatine. Hier vinden DNA-replicatie en transcriptie plaats.'],
  goals:[['Je kunt zeggen wat de taak van de celkern is.','Je kunt zeggen dat in de kern chromosomen met genen zitten.'],['Je kunt de bouw van de celkern beschrijven: kernmembraan, chromosomen, kernlichaampje.','Je kunt uitleggen wat chromosomen en genen zijn.','Je kunt zeggen hoeveel chromosomen een lichaamscel van een mens heeft.'],['Je kunt de functie van kernporiën en het kernlichaampje beschrijven.','Je kunt uitleggen hoe informatie van het DNA naar het cytoplasma gaat (transcriptie, mRNA).','Je kunt chromatine en chromosomen onderscheiden.']],
  th:[P('De celkern is een groot rond deel in de cel.','De kern regelt wat er in de cel gebeurt.','In de kern zitten de '+T('chromosomen')+'. Op de chromosomen liggen de '+T('genen')+'. Genen bevatten informatie over je erfelijke eigenschappen, zoals de kleur van je ogen.'),
   P('De celkern is omgeven door een '+T('kernmembraan')+'.','In de kern liggen de chromosomen. Die bestaan uit DNA en eiwitten. Een lichaamscel van een mens heeft 46 chromosomen (23 paar).','Een gen is een stukje DNA met informatie voor een erfelijke eigenschap.','Het '+T('kernlichaampje')+' is het donkere deel in de kern. Daar worden onderdelen van ribosomen gemaakt.'),
   P('De kern is omgeven door een dubbel membraan (kernenvelop) met '+T('kernporiën')+'. Daardoor gaan mRNA en ribosoomsubeenheden naar buiten en eiwitten naar binnen.','Tussen twee delingen ligt het DNA als losse '+T('chromatine')+'. Vóór een deling spiraliseert het tot compacte chromosomen.','Bij '+T('transcriptie')+' wordt een gen overgeschreven in mRNA. Dat mRNA verlaat de kern en wordt bij de ribosomen vertaald in een eiwit (translatie). In de '+T('nucleolus')+' wordt rRNA gemaakt en worden ribosoomsubeenheden samengesteld.')],
  deep:'Rijpe rode bloedcellen van zoogdieren verliezen hun kern. Daardoor is er meer ruimte voor hemoglobine, maar zo’n cel kan zich niet meer delen of herstellen en leeft ongeveer 120 dagen.',
- ex:[{t:'mc',q:'Wat ligt er op de chromosomen?',o:['Ribosomen','Genen','Mitochondriën','Blaasjes'],a:1,f:['Ribosomen liggen in het cytoplasma en op het ER.','Goed: genen zijn stukjes DNA op de chromosomen.','Mitochondriën liggen in het cytoplasma.','Blaasjes liggen in het cytoplasma.']},
+ ex:[{t:'mc',need:'chromosoom',q:'Wat ligt er op de chromosomen?',o:['Ribosomen','Genen','Mitochondriën','Blaasjes'],a:1,f:['Ribosomen liggen in het cytoplasma en op het ER.','Goed: genen zijn stukjes DNA op de chromosomen.','Mitochondriën liggen in het cytoplasma.','Blaasjes liggen in het cytoplasma.']},
   {t:'match',q:'Koppel het deel van de kern aan de beschrijving.',pairs:[['Kernmembraan','Grens van de kern',''],['Chromosoom','DNA met eiwitten, opgerold',''],['Kernlichaampje','Hier worden onderdelen van ribosomen gemaakt','']],min:2},
   {t:'point',q:'Klik in de 3D-cel op de celkern.',target:'celkern',why:'De celkern is het grote, paarse, ronde deel.'}],
  toets:[{t:'mc',q:'Hoeveel chromosomen heeft een lichaamscel van een mens?',o:['23','46','92','12'],a:1,f:['23 chromosomen heeft een geslachtscel (eicel of zaadcel).','Goed: 46, dat zijn 23 paren.','Zoveel heeft een lichaamscel alleen kort, vlak voor de deling (als chromatiden meegeteld).','Dat is te weinig.'],min:2},
   {t:'mc',q:'Wat gaat er via de kernporiën de kern uit?',o:['DNA','mRNA','Glucose','Mitochondriën'],a:1,f:['Het DNA blijft in de kern.','Goed: mRNA brengt de informatie naar de ribosomen.','Glucose wordt in het cytoplasma gebruikt.','Mitochondriën passen niet door een porie en liggen buiten de kern.'],min:3},
-  {t:'open',q:'Leg uit waarom de celkern belangrijk is voor de cel.',keys:[{l:'bevat DNA / chromosomen / genen',w:['dna','chromosom','gen']},{l:'regelt / informatie voor de cel',w:['regel','informatie','instructie','bepaal']}],model:'De celkern bevat het DNA met de genen. Daarin staat de informatie die bepaalt welke eiwitten de cel maakt; zo regelt de kern wat er in de cel gebeurt.'}]},
+  {t:'open',q:'Leg uit waarom de celkern belangrijk is voor de cel.',keys:[{l:'bevat de informatie / het erfelijk materiaal (DNA)',w:['dna','chromosom','gen','informatie','erfelijk','instructie']},{l:'regelt / informatie voor de cel',w:['regel','informatie','instructie','bepaal']}],model:'De celkern bevat de informatie voor alles wat de cel doet (het erfelijk materiaal). Zo regelt de kern wat er in de cel gebeurt, bijvoorbeeld welke eiwitten de cel maakt.'}]},
 mitochondrion:{name:'Mitochondrion',lv:'organellen',world:'cel',parent:'cel',core:2,syn:['mitochondrium','mitochondria','mitochondriën','mitochondrien','mitochondrion','verbranding','dissimilatie','celademhaling','atp','energiecentrale'],
  intro:['In de mitochondriën komt energie vrij. Dat heet verbranding.','Mitochondriën zijn de plaatsen waar de verbranding (dissimilatie) gebeurt. Daarbij komt energie vrij die de cel kan gebruiken.','Mitochondriën zijn organellen met een dubbel membraan waarin de aerobe dissimilatie plaatsvindt en het grootste deel van het ATP wordt gemaakt.'],
  goals:[['Je kunt zeggen dat in de mitochondriën energie vrijkomt.','Je kunt de stoffen noemen die nodig zijn voor de verbranding.'],['Je kunt de verbranding (dissimilatie) beschrijven met grondstoffen en producten.','Je kunt uitleggen waarom actieve cellen veel mitochondriën hebben.'],['Je kunt de bouw van een mitochondrion beschrijven (buiten- en binnenmembraan, cristae, matrix).','Je kunt aangeven waar de stappen van de aerobe dissimilatie plaatsvinden.','Je kunt de endosymbiontentheorie uitleggen.']],
@@ -461,7 +448,7 @@ mitochondrion:{name:'Mitochondrion',lv:'organellen',world:'cel',parent:'cel',cor
  deep:'Je mitochondriaal DNA erf je vrijwel alleen van je moeder, omdat de mitochondriën van de zaadcel na de bevruchting worden afgebroken. Onderzoekers gebruiken dit DNA om afstammingslijnen te volgen.',
  ex:[{t:'mc',q:'Welke stoffen gebruikt de cel bij de verbranding?',o:['Glucose en zuurstof','Koolstofdioxide en water','Eiwit en DNA','Zuurstof en koolstofdioxide'],a:0,f:['Goed: dat zijn de grondstoffen.','Dat zijn juist de producten van de verbranding.','Die zijn niet nodig voor de verbranding.','Koolstofdioxide is een afvalstof van de verbranding.']},
   {t:'point',q:'Klik in de 3D-cel op een mitochondrion.',target:'mitochondrion',why:'Mitochondriën zijn de oranje, langwerpige organellen.'},
-  {t:'order',q:'Zet de verbranding in de goede volgorde (reactievergelijking).',items:['glucose + zuurstof','→','koolstofdioxide + water','+ energie'],why:'De grondstoffen staan links van de pijl, de producten rechts.',max:2},
+  {t:'order',q:'Zet de delen van de reactievergelijking van de verbranding in de goede volgorde.',items:['glucose','+ zuurstof','→ koolstofdioxide','+ water','+ energie'],why:'De grondstoffen staan links van de pijl, de producten rechts.',max:2},
   {t:'order',q:'Zet de stappen van de aerobe dissimilatie in volgorde.',items:['Glycolyse in het cytosol','Pyruvaat gaat het mitochondrion in','Citroenzuurcyclus in de matrix','Elektronentransportketen in het binnenmembraan'],why:'Glucose wordt eerst in het cytosol afgebroken tot pyruvaat, daarna verder in de matrix; de meeste ATP ontstaat in het binnenmembraan.',min:3}],
  toets:[{t:'mc',q:'Casus: een marathonloper traint maandenlang. Wat verwacht je in zijn beenspiercellen?',o:['Minder mitochondriën','Meer mitochondriën','Geen verandering','Meer chromosomen'],a:1,f:['Training vraagt juist meer energie.','Goed: door duurtraining neemt het aantal mitochondriën in spiercellen toe.','Spiercellen passen zich wel aan training aan.','Het aantal chromosomen verandert niet door training.']},
   {t:'open',q:'Waarom heeft een spiercel meer mitochondriën dan een vetcel?',keys:[{l:'spiercel gebruikt veel energie',w:['energie','atp']},{l:'beweging / samentrekken',w:['beweg','samentrek','samen trekken']}],model:'Een spiercel trekt samen en gebruikt daardoor veel energie. Die energie komt vrij bij de verbranding in de mitochondriën.'},
@@ -549,13 +536,13 @@ chromosoom:{name:'Chromosoom',lv:'moleculen',world:'chromo',parent:'celkern',cor
  deep:'Niet elk organisme heeft 46 chromosomen: een hond heeft er 78, een fruitvlieg 8 en een aardappel 48. Het aantal zegt dus niets over hoe "ingewikkeld" een organisme is.',
  ex:[{t:'mc',q:'Hoe heten de twee gelijke helften van een verdubbeld chromosoom?',o:['Chromatiden','Centromeren','Nucleosomen','Genen'],a:0,f:['Goed: twee identieke chromatiden.','Het centromeer is de plek waar de chromatiden aan elkaar vastzitten.','Nucleosomen zijn veel kleiner: DNA om histonen.','Genen liggen óp de chromatiden.'],min:2},
   {t:'point',q:'Klik in de 3D-wereld op een gen.',target:'gen',world:'chromo',why:'Het gen is de gele band. Je ziet hem op beide chromatiden, omdat die identieke kopieën zijn.'},
-  {t:'order',q:'Zet van klein naar groot.',items:['DNA','Nucleosoom','Chromosoom','Celkern'],why:'DNA wikkelt om eiwitten tot nucleosomen; die vormen samen een opgerold chromosoom; alle chromosomen liggen in de kern.'},
+  {t:'order',need:'nucleosoom',q:'Zet van klein naar groot.',items:['DNA','Nucleosoom','Chromosoom','Celkern'],why:'DNA wikkelt om eiwitten tot nucleosomen; die vormen samen een opgerold chromosoom; alle chromosomen liggen in de kern.'},
   {t:'mc',q:'Hoeveel chromosomen heeft een lichaamscel van een mens?',o:['23','46','48','92'],a:1,f:['23 heeft een geslachtscel.','Goed: 23 paar.','48 heeft bijvoorbeeld een aardappel of chimpansee.','Dat is te veel.'],max:1}],
  toets:[{t:'mc',q:'Hoeveel chromosomen heeft een eicel van een mens?',o:['23','46','22','92'],a:0,f:['Goed: geslachtscellen hebben van elk paar één chromosoom.','46 heeft een lichaamscel.','22 is het aantal paren gewone chromosomen; er komt nog een geslachtschromosoom bij.','Dat is te veel.']},
   {t:'mc',q:'Welke geslachtschromosomen heeft een man?',o:['XX','XY','YY','Alleen X'],a:1,f:['XX heeft een vrouw.','Goed.','YY komt niet voor.','Een man heeft ook een Y-chromosoom.'],min:2},
   {t:'open',q:'Waarom is het handig dat chromosomen vlak voor de celdeling sterk opgerold zijn?',keys:[{l:'verdelen / scheiden over de dochtercellen',w:['verdel','scheid','dochtercel','uit elkaar']},{l:'niet in de war / niet breken / compact',w:['war','knoop','breek','breuk','compact','klein']}],model:'Opgerolde, compacte chromosomen kunnen makkelijk over de twee dochtercellen verdeeld worden zonder in de war te raken of te breken.',min:2}]},
 gen:{name:'Gen',lv:'moleculen',world:'chromo',parent:'chromosoom',core:1,syn:['gen','genen','allel','allelen','locus','erfelijke eigenschap'],
- intro:['Een gen is een stukje DNA met informatie voor een erfelijke eigenschap. Het gele bandje is een gen.','Een gen is een stukje DNA op een chromosoom met de code voor een eiwit. Zoom in op het gen om het DNA te zien.','Een gen is een DNA-segment dat wordt overgeschreven tot een functioneel product, meestal via mRNA tot een eiwit. De plaats op het chromosoom heet de locus.'],
+ intro:['Een gen is een stukje DNA met informatie voor een erfelijke eigenschap. Het gele bandje is een gen.','Een gen is een stukje DNA op een chromosoom met de code voor een eiwit. Dubbelklik op het gen om het DNA te zien.','Een gen is een DNA-segment dat wordt overgeschreven tot een functioneel product, meestal via mRNA tot een eiwit. De plaats op het chromosoom heet de locus.'],
  goals:[['Je kunt zeggen wat een gen is.','Je kunt een voorbeeld noemen van een erfelijke eigenschap.'],['Je kunt het verband tussen DNA, gen, chromosoom en eiwit uitleggen.','Je kunt uitleggen wat allelen zijn.'],['Je kunt uitleggen hoe een gen tot expressie komt (transcriptie en translatie).','Je kunt de begrippen locus, allel, homozygoot en heterozygoot gebruiken.']],
  th:[P('Een gen is een stukje DNA.','In een gen staat informatie voor een erfelijke eigenschap, zoals je bloedgroep.','Elk chromosoom heeft heel veel genen.'),
   P('Een gen is een stukje DNA met de code voor een eiwit. Dat eiwit beïnvloedt een eigenschap.','Van de meeste genen heb je twee exemplaren: één op het chromosoom van je moeder en één op dat van je vader. Verschillende vormen van een gen heten '+T('allelen')+'.','De mens heeft ongeveer 20.000 genen die voor een eiwit coderen.'),
@@ -599,7 +586,7 @@ function atomTopic(sym,d){const a=ATOMS[sym],n=d.n,N=n[0].toUpperCase()+n.slice(
  intro:[`${N} is een soort atoom. Het symbool is ${sym}. ${d.w1}`,`Een ${n}atoom heeft ${a.Z} ${a.Z===1?'proton':'protonen'} in de kern en ${a.Z} ${a.Z===1?'elektron':'elektronen'} eromheen. ${bondTxt}`,`${N} (${sym}, Z = ${a.Z}) heeft de elektronenverdeling ${a.sh.join(', ')}. Dit is het vereenvoudigde atoommodel van Bohr.`],
  goals:[[`Je kunt zeggen wat een atoom is.`,`Je kunt zeggen waar ${n} voorkomt.`],[`Je kunt de bouw van een ${n}atoom beschrijven: protonen, neutronen en elektronen.`,`Je kunt zeggen hoeveel bindingen ${n} meestal vormt.`,`Je kunt de rol van ${n} in levende organismen beschrijven.`],[`Je kunt de elektronenverdeling van ${n} geven en daarmee het aantal bindingen verklaren.`,`Je kunt de biologische rol van ${n} op molecuulniveau uitleggen.`,`Je kunt de beperkingen van het atoommodel van Bohr noemen.`]],
  th:[P('Alles bestaat uit hele kleine deeltjes: '+T('atomen')+'.',`${N} is een soort atoom. Het symbool is ${sym}.`,d.w1,'Een atoom heeft een kern in het midden. Daaromheen bewegen elektronen.'),
-  P(`Een ${n}atoom heeft een kern met ${a.Z} ${a.Z===1?'proton':'protonen'} (positief)${a.N?` en meestal ${a.N} neutronen (neutraal)`:' en meestal geen neutronen'}. Daaromheen bewegen ${a.Z} ${a.Z===1?'elektron':'elektronen'} (negatief).`,bondTxt,d.w2),
+  P(`Een ${n}atoom heeft een kern met ${a.Z} ${a.Z===1?'proton':'protonen'} (positief)${a.N?` en meestal ${a.N} neutronen (neutraal)`:' en meestal geen neutronen'}. Daaromheen ${a.Z===1?'beweegt':'bewegen'} ${a.Z} ${a.Z===1?'elektron':'elektronen'} (negatief).`,bondTxt,d.w2),
   P(`Atoomnummer ${a.Z}; elektronenverdeling ${a.sh.join(', ')}. `+d.v3,d.b3,'Let op: het schillenmodel is een vereenvoudiging. Elektronen bewegen niet in vaste banen, en een echt atoom is ongeveer 100.000 keer groter dan zijn kern.')],
  deep:d.deep,
  ex:[{t:'mc',q:`Hoeveel elektronen heeft een ${n}atoom?`,o:ze.map(String),a:0,f:ze.map((v,i)=>i===0?'Goed: evenveel elektronen als protonen.':v===a.sh[a.sh.length-1]?'Dat is het aantal in de buitenste schil.':v===a.Z+a.N?'Dat is het massagetal: protonen plus neutronen.':'Tel het aantal protonen: dat is gelijk aan het aantal elektronen.')},
@@ -622,7 +609,7 @@ cel:{look:['Een dierlijke cel is meestal rond of onregelmatig van vorm. Hij is o
  life:'Je lichaam bestaat uit ongeveer 30 tot 40 biljoen cellen. Elke dag maakt je lichaam miljarden nieuwe cellen, bijvoorbeeld in je huid en in je beenmerg.',
  err:'Veel leerlingen denken dat alle cellen een celwand hebben. Alleen cellen van planten, schimmels en bacteriën hebben een celwand. Dierlijke cellen niet.',
  terms:[['cel','kleinste eenheid van leven',1],['micrometer (µm)','een duizendste millimeter',1],['organel','onderdeel van een cel met een eigen taak',2],['eukaryoot','cel met een celkern en organellen met een membraan',3]]},
-celmembraan:{look:['Het celmembraan is een heel dun vliesje om de cel. Met een gewone microscoop zie je het hooguit als een dun lijntje.','Het membraan is ongeveer 7 tot 10 nanometer dik: zo’n 10.000 keer dunner dan een vel papier. Met een elektronenmicroscoop zie je twee donkere lijnen: de twee lagen vetachtige stoffen.'],
+celmembraan:{look:['Het celmembraan is een heel dun vliesje om de cel. Met een gewone microscoop zie je het hooguit als een dun lijntje.','Het membraan is ongeveer 7 tot 10 nanometer dik: zo’n 10.000 keer dunner dan een vel papier. Met een elektronenmicroscoop zie je twee donkere lijnen: de koppen van de twee lagen fosfolipiden (vetachtige stoffen).'],
  cmp:'Het celmembraan werkt als de portier van een gebouw: sommige stoffen mogen naar binnen of naar buiten, andere niet.',
  life:'Strooi je zout op een plak komkommer, dan wordt hij slap. Het zout trekt water uit de cellen, door het membraan heen. Dat heet osmose.',
  err:'Het celmembraan is geen stevige muur. Het is soepel en een beetje vloeibaar. Planten krijgen hun stevigheid van de celwand, die buiten het membraan ligt.',
@@ -636,7 +623,7 @@ celkern:{look:['De celkern is meestal het grootste deel in de cel. Hij is rond e
  cmp:'De celkern is het kantoor van de cel: hier liggen de bouwtekeningen (het DNA) voor alles wat de cel maakt.',
  life:'Bij het practicum met cellen uit je wangslijmvlies kleur je de cellen met een kleurstof. De kern wordt dan donker en is goed te zien.',
  err:'Niet elke cel heeft een kern. Rijpe rode bloedcellen hebben geen kern, en bacteriën ook niet: hun DNA ligt los in het cytoplasma.',
- terms:[['celkern','regelt wat er in de cel gebeurt en bevat het DNA',1],['chromosoom','opgerolde draad DNA met eiwitten',1],['kernmembraan','dubbel vlies om de kern',1],['kernlichaampje','donker deel in de kern waar onderdelen van ribosomen worden gemaakt',2],['kernporie','opening in het kernmembraan',3]]},
+ terms:[['celkern','regelt wat er in de cel gebeurt en bevat het DNA',1],['chromosoom','opgerolde draad DNA met eiwitten',1,'chromosoom'],['kernmembraan','dubbel vlies om de kern',1],['kernlichaampje','donker deel in de kern waar onderdelen van ribosomen worden gemaakt',2],['kernporie','opening in het kernmembraan',3]]},
 mitochondrion:{look:['Mitochondriën zijn kleine, langwerpige korreltjes. Een cel kan er honderden tot duizenden hebben.','Een mitochondrion is ongeveer 1 tot 2 micrometer lang. Het heeft een glad buitenmembraan en een binnenmembraan met veel plooien. Door die plooien is er veel ruimte voor de verbranding.'],
  cmp:'Mitochondriën zijn de energiecentrales van de cel: ze maken de energie uit voedsel vrij in een vorm die de cel kan gebruiken.',
  life:'Als je sport, ga je sneller ademen. Je spiercellen hebben dan meer zuurstof nodig voor de verbranding in de mitochondriën, en ze maken meer koolstofdioxide, dat je uitademt.',
@@ -693,7 +680,7 @@ water:{look:['Een watermolecuul heeft de vorm van een V: het zuurstofatoom in he
  err:'Een waterstofbrug is geen binding binnen een watermolecuul. Het is een zwakke aantrekking tussen twee verschillende moleculen.',
  terms:[['molecuul','groepje atomen dat aan elkaar vastzit',1],['H₂O','de formule van water',1],['polair','met een licht positieve en een licht negatieve kant',2],['oplosmiddel','stof waarin andere stoffen oplossen',2],['waterstofbrug','zwakke aantrekking tussen moleculen',2]]}};
 ['zuurstof','waterstof','koolstof','stikstof','fosfor','silicium'].forEach(id=>{const sym=Object.keys(ATOMS).find(k=>ATOMS[k].t===id),A=ATOMS[sym];
- INFO[id]={look:[`In het model zie je in het midden de kern met ${A.Z} ${A.Z===1?'proton':'protonen'}${A.N?' en '+A.N+' neutronen':''}. Daaromheen bewegen ${A.Z} ${A.Z===1?'elektron':'elektronen'} in ${A.sh.length} ${A.sh.length===1?'schil':'schillen'}.`,`De elektronen zijn verdeeld als ${A.sh.join(', ')}. Het aantal elektronen in de buitenste schil bepaalt hoeveel bindingen het atoom meestal vormt.`],
+ INFO[id]={look:[`In het model zie je in het midden de kern met ${A.Z} ${A.Z===1?'proton':'protonen'}${A.N?' en '+A.N+' neutronen':''}. Daaromheen ${A.Z===1?'beweegt':'bewegen'} ${A.Z} ${A.Z===1?'elektron':'elektronen'} in ${A.sh.length} ${A.sh.length===1?'schil':'schillen'}.`,`De elektronen zijn verdeeld als ${A.sh.join(', ')}. Het aantal elektronen in de buitenste schil bepaalt hoeveel bindingen het atoom meestal vormt.`],
   cmp:'Een atoom is vooral lege ruimte. Als de kern zo groot was als een knikker, zou het hele atoom zo groot zijn als een voetbalstadion of groter.',
   life:TOP[id].intro[0].split('. ').filter(x=>!/soort atoom|symbool|kleinste deeltje/.test(x)).join('. '),
   err:'Elektronen draaien niet in vaste banen om de kern, zoals planeten om de zon. Het schillenmodel is een vereenvoudiging die helpt om bindingen te begrijpen.',
@@ -714,7 +701,7 @@ membraan:{name:'Membraan van dichtbij',lv:'moleculen',world:'membraan',parent:'c
  th:[P('Het celmembraan is heel dun. Het bestaat uit twee lagen kleine deeltjes: '+T('fosfolipiden')+'.','Elk deeltje heeft een kopje en twee staartjes. De kopjes zitten aan de buitenkant, bij het water. De staartjes wijzen naar elkaar toe.','In het membraan zitten ook '+T('eiwitten')+'. Sommige zijn een soort deurtjes waar stoffen doorheen kunnen.'),
   P('Het celmembraan bestaat uit een dubbele laag '+T('fosfolipiden')+'. Een fosfolipide heeft een kop die water aantrekt en twee vetzuurstaarten die water afstoten.','Daarom keren de koppen zich naar het water buiten de cel en naar het cytoplasma. De staarten zitten in het midden. Zo ontstaat vanzelf een dubbele laag.','In de dubbele laag liggen '+T('membraaneiwitten')+', zoals '+T('transporteiwitten')+' en '+T('receptoreiwitten')+'. Het membraan is '+T('selectief permeabel')+': zuurstof en koolstofdioxide gaan er makkelijk door, veel andere stoffen alleen via eiwitten.'),
   P('Een '+T('fosfolipide')+' bestaat uit glycerol met twee vetzuren en een fosfaatgroep. De fosfaatkop is '+T('hydrofiel')+' (polair), de vetzuurstaarten zijn '+T('hydrofoob')+' (apolair).','In water vormen fosfolipiden vanzelf een dubbele laag: de koppen raken het water, de staarten schermen zich ervan af. Het membraan is vloeibaar: fosfolipiden en veel eiwitten bewegen zijwaarts.','Kleine apolaire stoffen (O₂, CO₂) en vetoplosbare stoffen lossen op in de hydrofobe kern en diffunderen er dwars doorheen. Ionen en grotere polaire stoffen, zoals glucose, hebben een '+T('transporteiwit')+' nodig. Water gaat vooral via '+T('aquaporinen')+'. Daardoor blijft de celinhoud anders dan de omgeving.')],
- deep:'Zeep werkt volgens hetzelfde principe: een zeepmolecuul heeft ook een hydrofiele kop en een hydrofobe staart. Zeep maakt daardoor de vetlaag van bacteriën en van sommige virussen kapot. Daarom helpt handen wassen met zeep tegen griep- en verkoudheidsvirussen.',
+ deep:'Zeep werkt volgens hetzelfde principe: een zeepmolecuul heeft ook een hydrofiele kop en een hydrofobe staart. Zeep maakt daardoor de vetlaag van bacteriën en van sommige virussen kapot. Daarom helpt handen wassen met zeep onder andere tegen griepvirussen. Andere virussen en bacteriën spoel je er vooral mee weg.',
  ex:[MC('Welk deel van een fosfolipide zit aan de buitenkant van het membraan, tegen het water?',['De staarten','De kop','Een eiwit','Het midden'],1,['De staarten stoten water af. Ze zitten juist in het midden van het membraan.','Goed: de kop trekt water aan en ligt aan het water.','Een eiwit is geen onderdeel van een fosfolipide.','In het midden zitten de staarten, die water afstoten.']),
   {t:'point',world:'membraan',q:'Klik in de 3D-wereld op een fosfolipide: een kopje of een staartje in de dubbele laag.',target:'membraan',why:'De fosfolipiden zijn de blauwe kopjes met gele staartjes die samen de dubbele laag vormen.'},
   {t:'match',q:'Koppel elk onderdeel aan de juiste eigenschap.',pairs:[['Kop van een fosfolipide','trekt water aan','De kop is hydrofiel: hij ligt aan de waterkant.'],['Staart van een fosfolipide','stoot water af','De staarten zijn hydrofoob en zitten daarom in het midden.'],['Transporteiwit','helpt bepaalde stoffen door het membraan','Ionen en grote stoffen hebben zo’n eiwit nodig.']],min:2},
@@ -1143,7 +1130,7 @@ Object.assign(TOP,{bladmoes:{name:'Bladmoes (weefsel)',lv:'weefsels',world:'blad
   MC('Een blad bestaat uit verschillende weefsels. Wat is een blad dus?',['Een orgaan','Een weefsel','Een cel','Een organel'],0,['Goed: een orgaan bestaat uit verschillende weefsels.','Een blad bestaat uit meerdere weefsels.','Een blad bestaat uit heel veel cellen.','Een organel is een deel van een cel.'],{min:2}),
   MC('Hoe heet het weefsel met losse cellen en grote intercellulaire ruimten?',['Sponsparenchym','Palissadeparenchym','Opperhuid','Houtvaten'],0,['Goed.','Daar staan de cellen juist dicht op elkaar.','De opperhuid is één laag aaneengesloten cellen.','Houtvaten vervoeren water en horen bij de nerven.'],{min:3})]}});
 TOP.plantencel.parent='bladmoes';
-Object.assign(INFO,{bladmoes:{look:['Je ziet een stukje blad dat aan de voorkant is opengesneden, zoals onder een microscoop. Bovenaan en onderaan liggen de lichte cellen van de opperhuid. Daartussen zit het bladmoes met de groene bladgroenkorrels. De donkere ruimtes zijn luchtruimtes.','Het blok is aan de voorkant en de linkerkant doorgesneden. Daar zie je in de cellen een groene rand met bladgroenkorrels en een lichte binnenkant (de vacuole). De nerf loopt van voor naar achter; in de doorsnede zie je houtvaten (roze) en bastvaten (groen). Onderin zitten de huidmondjes met hun twee sluitcellen. Klik op één cel of zoom in om naar de plantencel te gaan.'],
+Object.assign(INFO,{bladmoes:{look:['Je ziet een stukje blad dat aan de voorkant is opengesneden, zoals onder een microscoop. Bovenaan en onderaan liggen de lichte cellen van de opperhuid. Daartussen zit het bladmoes met de groene bladgroenkorrels. De donkere ruimtes zijn luchtruimtes.','Het blok is aan de voorkant en de linkerkant doorgesneden. Daar zie je in de cellen een groene rand met bladgroenkorrels en een lichte binnenkant (de vacuole). De nerf loopt van voor naar achter; in de doorsnede zie je houtvaten (roze) en bastvaten (groen). Onderin zitten de huidmondjes met hun twee sluitcellen. Dubbelklik op een cel om naar de plantencel te gaan.'],
  cmp:'Het bladmoes lijkt op een zonnepark: bovenin staan de panelen (bladgroenkorrels) zo dicht mogelijk in het licht, onderin is ruimte voor de luchtstroom.',
  life:'Houd een blad tegen het licht: de lichtere plekken zijn de nerven. Een blad voelt aan de bovenkant vaak glad of wasachtig door de waslaag.',
  err:'Een weefsel is niet hetzelfde als een orgaan. Een blad is een orgaan; het bladmoes en de opperhuid zijn weefsels in dat orgaan.',
@@ -1198,7 +1185,7 @@ Object.assign(TOP,{bladorgaan:{name:'Blad (orgaan)',lv:'organen',world:'orgblad'
   {t:'open',q:'Een plant staat in de zon en verdampt veel water via zijn bladeren. Leg uit hoe er toch steeds nieuw water in het blad komt.',keys:[{l:'water komt uit de wortels',w:['wortel']},{l:'via de houtvaten / nerven',w:['houtvat','nerf','nerven','vaatbundel','vaten']}],model:'Het water komt uit de wortels. Het wordt via de houtvaten in de stengel en de nerven van het blad aangevoerd. De verdamping in het blad trekt het water omhoog.',min:2}]}});
 TOP.bladmoes.parent='bladorgaan';
 TOP.bladmoes.syn=TOP.bladmoes.syn.filter(x=>x!=='nerven'&&x!=='bladnerf');
-Object.assign(INFO,{bladorgaan:{look:['Je ziet een heel blad met een bladsteel, een bladschijf en lichte nerven. Boven het blad zweeft een vergroot stukje: daar zie je de cellen binnen in het blad.','Het blad is van bovenaf te zien; draai het om de lichtere onderkant te bekijken. Het uitvergrote blokje komt van de plek met de gele rechthoek en ligt over een zijnerf heen. Klik erop en zoom in om naar het weefsel te gaan.'],
+Object.assign(INFO,{bladorgaan:{look:['Je ziet een heel blad met een bladsteel, een bladschijf en lichte nerven. Boven het blad zweeft een vergroot stukje: daar zie je de cellen binnen in het blad.','Het blad is van bovenaf te zien; draai het om de lichtere onderkant te bekijken. Het uitvergrote blokje komt van de plek met de gele rechthoek en ligt over een zijnerf heen. Dubbelklik erop om naar het weefsel te gaan.'],
  cmp:'Een blad lijkt op een zonnepaneel met leidingen: de bladschijf vangt het licht, de nerven zijn de leidingen voor de aanvoer van water en de afvoer van suikers.',
  life:'Houd een blad tegen het licht: je ziet dan goed de hoofdnerf, de zijnerven en het fijne netwerk van kleine nerven.',
  err:'Nerven zijn geen bloedvaten en ook geen zenuwen. Het zijn vaatbundels met houtvaten (water en zouten) en bastvaten (suikers).',
@@ -1262,7 +1249,7 @@ spiercel:{name:'Spiercel (spiervezel)',lv:'cellen',world:'spiercel',parent:'spie
  toets:[MC('Hoeveel kernen heeft een spiervezel van een skeletspier?',['Meerdere','Eén','Geen','Twee'],0,['Goed: een spiervezel is ontstaan uit veel cellen die zijn samengesmolten.','Gladde spiercellen hebben één kern.','Spiervezels hebben wel kernen.','Het zijn er veel meer.'],{min:2}),
   MC('Waar komt de energie voor het samentrekken vandaan?',['Uit de verbranding in de mitochondriën','Uit de pees','Uit de zenuw','Uit het bot'],0,['Goed.','De pees geeft alleen kracht door.','De zenuw geeft het signaal, geen energie.','Het bot levert geen energie.']),
   MC('Waardoor zie je dwarsstrepen in een spiervezel?',['Actine en myosine liggen in een vast patroon','Er zitten veel kernen','Er lopen bloedvaten doorheen','De celwand is gestreept'],0,['Goed.','De kernen liggen aan de rand.','Bloedvaten lopen tussen de vezels.','Dierlijke cellen hebben geen celwand.'],{min:3})]}});
-Object.assign(INFO,{spier:{look:['Je ziet een spier die met een witte pees vastzit aan een bot. Rechts is de spier doorgesneden: je ziet de spierbundels, en één bundel en één spiervezel steken verder uit.','Klik op de uitstekende spiervezel om een spiercel van dichtbij te bekijken. Het bot is ook doorgesneden: daar zie je compact en sponsachtig been. Botweefsel van dichtbij komt binnenkort.'],
+Object.assign(INFO,{spier:{look:['Je ziet een spier die met een witte pees vastzit aan een bot. Rechts is de spier doorgesneden: je ziet de spierbundels, en één bundel en één spiervezel steken verder uit.','Dubbelklik op de uitstekende spiervezel om een spiercel van dichtbij te bekijken. Het bot is ook doorgesneden: daar zie je compact en sponsachtig been. Botweefsel van dichtbij komt binnenkort.'],
   cmp:'Een spier is opgebouwd als een kabel: dunne draadjes (spiervezels) liggen in strengen (bundels), en die strengen liggen samen in een mantel (spierschede).',
   life:'Leg je hand op je bovenarm en buig je arm: je voelt de biceps korter en dikker worden.',
   err:'Een spier kan niet duwen. Strekken van je arm gebeurt door een andere spier: de strekspier.',
@@ -1289,7 +1276,7 @@ bot:{name:'Bot (pijpbeen)',lv:'organen',world:'bot',core:1,rel:['botweefsel','kr
   ['Je kunt de bouw van een pijpbeen beschrijven en verbinden met de functies.','Je kunt uitleggen hoe beenweefsel en kraakbeenweefsel samen een bot vormen.']],
  th:[P('Je skelet bestaat uit '+T('botten')+'. Botten geven je lichaam stevigheid, beschermen organen en zorgen samen met spieren voor beweging.','Een bot is van buiten hard. Binnenin zit '+T('beenmerg')+'.','Op het uiteinde zit '+T('kraakbeen')+'. Kraakbeen is glad, zodat botten in een gewricht soepel langs elkaar bewegen.'),
   P('Een lang bot heet een '+T('pijpbeen')+'. Het middenstuk is een buis van hard, '+T('compact been')+'. In de holte zit '+T('geel beenmerg')+': dat is vooral vet.','In de dikke uiteinden zit '+T('sponsachtig been')+' met allemaal kleine balkjes. Daartussen zit '+T('rood beenmerg')+'. Daar worden bloedcellen gemaakt.','Op het uiteinde ligt een laagje '+T('kraakbeen')+'. Dat is glad en een beetje veerkrachtig.'),
-  P('Een '+T('pijpbeen')+' heeft een schacht van '+T('compact been')+' rond de '+T('mergholte')+' met geel beenmerg (vetopslag). Een buis is licht en toch stevig.','In de uiteinden zit '+T('sponsachtig been')+': de balkjes liggen in de richting van de krachten die op het bot werken. Tussen de balkjes ligt rood beenmerg, waar bloedcellen worden gevormd.','Het gewrichtsvlak is bedekt met '+T('kraakbeen')+'; dat vangt schokken op en vermindert wrijving. Bij jonge mensen zit in de bot ook een groeischijf van kraakbeen, waar het bot langer wordt.')],
+  P('Een '+T('pijpbeen')+' heeft een schacht van '+T('compact been')+' rond de '+T('mergholte')+' met geel beenmerg (vetopslag). Een buis is licht en toch stevig.','In de uiteinden zit '+T('sponsachtig been')+': de balkjes liggen in de richting van de krachten die op het bot werken. Tussen de balkjes ligt rood beenmerg, waar bloedcellen worden gevormd.','Het gewrichtsvlak is bedekt met '+T('kraakbeen')+'; dat vangt schokken op en vermindert wrijving. Bij jonge mensen zit in het bot ook een groeischijf van kraakbeen, waar het bot langer wordt.')],
  deep:'Bot is levend weefsel: het wordt steeds afgebroken en opnieuw opgebouwd. Daardoor kan een breuk genezen, en worden botten sterker als je ze belast, bijvoorbeeld door te sporten.',
  ex:[{t:'point',q:'Klik in het model op het kraakbeen.',target:'kraakbeen',why:'Het kraakbeen is het lichtblauwe laagje op het uiteinde van het bot.'},
   MC('Waar worden bloedcellen gemaakt?',['In het rode beenmerg','In het gele beenmerg','In het kraakbeen','In de pees'],0,['Goed.','Geel beenmerg is vooral vet.','Kraakbeen maakt geen bloedcellen.','Een pees verbindt spier en bot.'],{min:2}),
@@ -1349,7 +1336,12 @@ armspieren:{name:'Buigspier en strekspier',lv:'organen',world:'arm',core:1,rel:[
  toets:[MC('Waarom heb je voor buigen en strekken twee spieren nodig?',['Een spier kan alleen trekken','Een spier is te zwak','Een spier kan alleen duwen','Een spier wordt snel moe'],0,['Goed.','Het gaat niet om kracht.','Spieren kunnen juist niet duwen.','Vermoeidheid is niet de reden.']),
   MC('Welk soort gewricht is de elleboog?',['Scharniergewricht','Kogelgewricht','Rolgewricht','Vergroeiing'],0,['Goed: beweging in één vlak.','Dat is je schouder of heup.','Een rolgewricht zit bijvoorbeeld tussen de bovenste twee halswervels.','Een elleboog kan bewegen.'],{min:2})]}});
 TOP.spier.procLink='armspieren';
-INFO.spier.look[1]='Klik op de uitstekende spiervezel om een spiercel van dichtbij te bekijken. Klik op het bot en zoom in om beenweefsel en kraakbeen te bekijken.';
+INFO.spier.look[1]='Dubbelklik op de uitstekende spiervezel om een spiercel van dichtbij te bekijken. Dubbelklik op het bot om beenweefsel en kraakbeen te bekijken.';
+/* celkern op uitlegniveau 1: zonder chromosomen/DNA voor profielen waar dat geen leerstof is (basis 1, 3, 4) */
+(()=>{const C=TOP.celkern,ch=()=>ok('chromosoom'),i0=C.intro[0],g0=C.goals[0],t0=C.th[0];
+ Object.defineProperty(C.intro,0,{get:()=>ch()?i0:'De celkern regelt wat er in de cel gebeurt. In de kern ligt de informatie voor alles wat de cel doet.'});
+ Object.defineProperty(C.goals,0,{get:()=>ch()?g0:['Je kunt zeggen wat de taak van de celkern is.','Je kunt de celkern aanwijzen in de cel.']});
+ Object.defineProperty(C.th,0,{get:()=>ch()?t0:P('De celkern is een groot rond deel in de cel. Met een kleurstof kun je hem onder de microscoop goed zien.','De kern regelt wat er in de cel gebeurt.','In de kern ligt de informatie voor alles wat de cel doet en hoe de cel eruitziet.')})})();
 Object.assign(INFO,{bot:{look:['Je ziet een pijpbeen dat in de lengte is doorgesneden. Links is het bot afgezaagd. Boven het bot zweven twee vergrote stukjes: beenweefsel en kraakbeen.','Het compacte been is lichtgeel, het gele beenmerg geel en het rode beenmerg met de balkjes van sponsachtig been rood. Het lichtblauwe laagje op het uiteinde is kraakbeen.'],
   cmp:'Een pijpbeen lijkt op een fietsframe: een holle buis is bijna net zo stevig als een massieve staaf, maar veel lichter.',
   life:'Een kippenpoot uit de supermarkt: aan het uiteinde van het bot zie je het gladde, witte kraakbeen.',
@@ -1365,7 +1357,7 @@ Object.assign(INFO,{bot:{look:['Je ziet een pijpbeen dat in de lengte is doorges
   life:'Voel aan je neuspunt en je oorschelp: daar zit kraakbeen.',
   err:'Kraakbeen is geen \'zacht bot\'. Het is een eigen weefsel zonder kalk.',
   terms:[['kraakbeencel','cel in kraakbeenweefsel',1],['kraakbeen','buigzaam steunweefsel zonder kalk',1]]},
- armspieren:{look:['Je ziet het skelet van een arm met de buigspier aan de voorkant en de strekspier aan de achterkant. Speel de animatie af: de spier die samentrekt kleurt feller rood.','De gele bolletjes laten het signaal via de zenuw zien. Klik op ‘één spier van dichtbij’ om de bouw van een spier te bekijken.'],
+ armspieren:{look:['Je ziet het skelet van een arm met de buigspier aan de voorkant en de strekspier aan de achterkant. Speel de animatie af: de spier die samentrekt kleurt feller rood.','De gele bolletjes laten het signaal via de zenuw zien. Dubbelklik op ‘één spier van dichtbij’ om de bouw van een spier te bekijken.'],
   cmp:'Twee mensen aan een touw over een katrol: als de een trekt, moet de ander meegeven. Duwen gaat niet met een touw.',
   life:'Leg je hand op je bovenarm en buig en strek je arm: voel hoe de biceps en de triceps om de beurt hard worden.',
   err:'Bij het strekken duwt de biceps de arm niet terug; de triceps trekt hem recht.',
@@ -1397,9 +1389,9 @@ Object.assign(ICONX,{bot:'<rect x="6" y="20" width="30" height="10" rx="3" fill=
 /* ---------- bloem: bloem › meeldraad › helmknop en stuifmeel; bloem › stamper › vruchtbeginsel › zaadbeginsel (1 dec; naar de referentie van de docent) ---------- */
 Object.assign(TOP,{
 bloem:{name:'Bloem',lv:'organen',world:'bloem',core:1,rel:['meeldraad','stamper'],syn:['bloem','bloemen','insectenbloem','kroonblad','kroonbladen','kelkblad','kelkbladen','bloemkroon','bloemkelk','bloemsteel','bloembodem','nectar','nectarklier','honing','bloemdelen','tweeslachtig'],
- intro:['Een bloem is het deel van een plant waarmee de plant zich voortplant. Draai de bloem rond en klik op een meeldraad of op de stamper om in te zoomen.',
+ intro:['Een bloem is het deel van een plant waarmee de plant zich voortplant. Draai de bloem rond en dubbelklik op een meeldraad of op de stamper om in te zoomen.',
   'Een bloem is een orgaan voor de geslachtelijke voortplanting van een plant. Dit is een insectenbloem: de kroonbladen lokken insecten. In het midden staan de meeldraden (mannelijk) en de stamper (vrouwelijk). Het voorste kroonblad is doorzichtig getekend, zodat je naar binnen kunt kijken.',
-  'Een bloem is een voortplantingsorgaan, opgebouwd uit kransen op de bloembodem: kelkbladen, kroonbladen, meeldraden en in het midden de stamper. Deze tweeslachtige insectenbloem heeft mannelijke en vrouwelijke voortplantingsorganen in één bloem. Zoom in op een meeldraad of op de stamper om te zien waar stuifmeelkorrels en eicellen ontstaan.'],
+  'Een bloem is een voortplantingsorgaan, opgebouwd uit kransen op de bloembodem: kelkbladen, kroonbladen, meeldraden en in het midden de stamper. Deze tweeslachtige insectenbloem heeft mannelijke en vrouwelijke voortplantingsorganen in één bloem. Dubbelklik op een meeldraad of op de stamper om te zien waar stuifmeelkorrels en eicellen ontstaan.'],
  goals:[['Je kunt de delen van een bloem aanwijzen: kelkblad, kroonblad, meeldraad, stamper en bloemsteel.','Je kunt zeggen wat meeldraden en de stamper doen.','Je kunt uitleggen waarom een insectenbloem gekleurde kroonbladen en nectar heeft.'],
   ['Je kunt de delen van een bloem benoemen en hun functie beschrijven.','Je kunt uitleggen dat meeldraden de mannelijke en de stamper het vrouwelijke voortplantingsorgaan zijn.','Je kunt uitleggen wat de bloemkroon en de bloemkelk zijn.'],
   ['Je kunt de bouw van een bloem beschrijven als kransen op de bloembodem.','Je kunt bouw en functie van de bloemdelen verbinden met bestuiving door insecten.','Je kunt uitleggen waar in de bloem de voortplantingscellen ontstaan.']],
@@ -1417,8 +1409,8 @@ bloem:{name:'Bloem',lv:'organen',world:'bloem',core:1,rel:['meeldraad','stamper'
   MC('Wat is de functie van de kelkbladen?',['De bloemknop beschermen','Insecten lokken','Stuifmeel maken','Nectar maken'],0,['Goed.','Dat doen vooral de kroonbladen.','Stuifmeel ontstaat in de helmknoppen.','Nectar komt uit nectarklieren onderin de bloem.']),
   MC('Waarop staan alle delen van de bloem vast?',['Op de bloembodem','Op de stijl','Op de helmdraad','Op een kroonblad'],0,['Goed: de bloembodem is het verbrede uiteinde van de bloemsteel.','De stijl hoort bij de stamper.','De helmdraad draagt de helmknop.','Kroonbladen staan zelf op de bloembodem.'],{min:3})]},
 meeldraad:{name:'Meeldraad',lv:'organen',world:'meeldraad',parent:'bloem',core:1,rel:['helmknop'],syn:['meeldraad','meeldraden','helmdraad','helmdraden','mannelijk voortplantingsorgaan','mannelijk deel van de bloem'],procLink:null,
- intro:['Een meeldraad is het mannelijke deel van een bloem. Bovenop zit een geel knopje met stuifmeel. Klik op het knopje om in te zoomen.',
-  'Een meeldraad is het mannelijke voortplantingsorgaan van een bloem. Hij bestaat uit een dunne helmdraad met daarop een helmknop. Klik op de helmknop en zoom in om te zien waar het stuifmeel zit.',
+ intro:['Een meeldraad is het mannelijke deel van een bloem. Bovenop zit een geel knopje met stuifmeel. Dubbelklik op het knopje om in te zoomen.',
+  'Een meeldraad is het mannelijke voortplantingsorgaan van een bloem. Hij bestaat uit een dunne helmdraad met daarop een helmknop. Dubbelklik op de helmknop om te zien waar het stuifmeel zit.',
   'Een meeldraad bestaat uit een helmdraad en een helmknop met vier helmhokjes. In de helmhokjes ontstaan stuifmeelkorrels. Als de helmknop rijp is, springt hij open en komt het stuifmeel vrij.'],
  goals:[['Je kunt een meeldraad aanwijzen.','Je kunt zeggen dat in een meeldraad stuifmeel ontstaat.'],
   ['Je kunt de helmdraad en de helmknop aanwijzen en hun functie noemen.','Je kunt uitleggen dat de meeldraad het mannelijke voortplantingsorgaan is.'],
@@ -1449,8 +1441,8 @@ helmknop:{name:'Helmknop en stuifmeel',lv:'organen',world:'meeldraad',parent:'me
  toets:[MC('Wat zit er in een stuifmeelkorrel?',['Een mannelijke voortplantingscel','Een eicel','Een zaad','Nectar'],0,['Goed.','Een eicel ligt in een zaadbeginsel.','Een zaad ontstaat pas na de bevruchting, uit een zaadbeginsel.','Nectar komt uit nectarklieren.']),
   MC('Welk stuifmeel past bij een windbloem?',['Klein, glad en licht','Groot en kleverig','Ruw met haakjes','Een windbloem heeft geen stuifmeel'],0,['Goed: licht stuifmeel kan ver waaien.','Kleverig stuifmeel past bij insectenbloemen.','Haakjes helpen om aan een insect te blijven hangen.','Ook windbloemen hebben meeldraden met stuifmeel.'],{min:3})]},
 stamper:{name:'Stamper',lv:'organen',world:'stamper',parent:'bloem',core:1,rel:['vruchtbeginsel'],syn:['stamper','stampers','stempel','stijl','vrouwelijk voortplantingsorgaan','vrouwelijk deel van de bloem','stuifmeelbuis'],
- intro:['De stamper is het vrouwelijke deel van een bloem. Onderin zit het vruchtbeginsel. Daaruit kan een vrucht groeien. Klik op het vruchtbeginsel om erin te kijken.',
-  'De stamper is het vrouwelijke voortplantingsorgaan. Bovenaan zit de stempel, dan de stijl en onderaan het vruchtbeginsel. Klik op het vruchtbeginsel en zoom in.',
+ intro:['De stamper is het vrouwelijke deel van een bloem. Onderin zit het vruchtbeginsel. Daaruit kan een vrucht groeien. Dubbelklik op het vruchtbeginsel om erin te kijken.',
+  'De stamper is het vrouwelijke voortplantingsorgaan. Bovenaan zit de stempel, dan de stijl en onderaan het vruchtbeginsel. Dubbelklik op het vruchtbeginsel om erin te kijken.',
   'De stamper bestaat uit stempel, stijl en vruchtbeginsel. De kleverige stempel vangt stuifmeel op. Door de stijl groeit daarna een stuifmeelbuis naar de zaadbeginsels in het vruchtbeginsel.'],
  goals:[['Je kunt de stamper en het vruchtbeginsel aanwijzen.','Je kunt zeggen dat de stamper het vrouwelijke deel van de bloem is.'],
   ['Je kunt stempel, stijl en vruchtbeginsel aanwijzen en hun functie beschrijven.','Je kunt uitleggen wat bestuiving is.'],
@@ -1467,7 +1459,7 @@ stamper:{name:'Stamper',lv:'organen',world:'stamper',parent:'bloem',core:1,rel:[
   MC('Waardoor groeit de stuifmeelbuis naar het zaadbeginsel?',['Door de stijl','Door de helmdraad','Door de bloemsteel','Door een kroonblad'],0,['Goed: van de stempel door de stijl naar het vruchtbeginsel.','De helmdraad hoort bij de meeldraad.','De stuifmeelbuis groeit vanaf de stempel naar beneden, niet door de steel.','Kroonbladen horen niet bij de stamper.'],{min:3})]},
 vruchtbeginsel:{name:'Vruchtbeginsel',lv:'organen',world:'stamper',parent:'stamper',core:1,rel:['zaadbeginsel'],syn:['vruchtbeginsel','vruchtbeginsels','vrucht','vruchten','vruchtwand','zaad','zaden'],
  intro:['Het vruchtbeginsel is hier doorgesneden. Binnenin liggen kleine bolletjes. Daaruit groeien later de zaden.',
-  'Het vruchtbeginsel is hier in de lengte doorgesneden. In de holtes liggen zaadbeginsels. Klik op een zaadbeginsel en zoom in.',
+  'Het vruchtbeginsel is hier in de lengte doorgesneden. In de holtes liggen zaadbeginsels. Dubbelklik op een zaadbeginsel om in te zoomen.',
   'In deze lengtedoorsnede zie je de wand van het vruchtbeginsel, de holtes en de zaadbeginsels. Die zitten met een steeltje vast aan het middenschot. Na de bevruchting wordt de wand de vruchtwand en wordt elk bevrucht zaadbeginsel een zaad.'],
  goals:[['Je kunt zeggen dat uit het vruchtbeginsel een vrucht groeit.','Je kunt zeggen dat uit de bolletjes in het vruchtbeginsel zaden groeien.'],
   ['Je kunt zaadbeginsels aanwijzen in het vruchtbeginsel.','Je kunt uitleggen wat er na de bevruchting met het vruchtbeginsel en de zaadbeginsels gebeurt.'],
@@ -1537,7 +1529,7 @@ Object.assign(ICONX,{bloem:'<path d="M25 46V30" stroke="#5f9e3f" stroke-width="3
  zaadbeginsel:'<ellipse cx="26" cy="24" rx="15" ry="19" fill="#f6eea8"/><ellipse cx="26" cy="26" rx="7" ry="11" fill="#aab9dc"/><circle cx="26" cy="33" r="4" fill="#e7a3c4"/><circle cx="26" cy="34" r="1.8" fill="#a23b7a"/><path d="M23 43h6" stroke="#0e1a26" stroke-width="2"/>'});
 function infoBlocks(id,tr,part){const I=INFO[id];if(!I)return'';const k=tr>=2?1:0;
  if(part==='intro')return I.life?`<div class="life"><h3>Waarom leer je dit?</h3><p>${I.life}</p></div>`:'';
- const terms=I.terms.filter(t=>tr>=t[2]&&(!t[3]||(t[3]===3?FS()>=1:t[3]===2?FS()===2:isVwo())));
+ const terms=I.terms.filter(t=>tr>=t[2]&&(!t[3]||(typeof t[3]==='string'?ok(t[3]):t[3]===3?FS()>=1:t[3]===2?FS()===2:isVwo())));
  return `<h3>Hoe ziet het eruit?</h3><p>${I.look[0]}</p>${k?`<p>${I.look[1]}</p>`:''}`
   +`<div class="cmpb"><h3>Vergelijk het met…</h3><p>${I.cmp}</p></div>`
   +(terms.length?`<h3>Begrippen</h3><dl class="terms">${terms.map(t=>`<dt>${t[0]}</dt><dd>${t[1]}</dd>`).join('')}</dl>`:'')
@@ -1599,16 +1591,13 @@ function refFor(id){const p=S.prof;if(!p)return'';const n=p.niv,y=p.jaar,b=BASE.
  if(['dna','nucleotide','basenparen','nucleosoom','gen'].includes(id))return vw?'Bvj 5 vwo, thema 10, leerdoel 10.1.1 (syllabus M1.1)':'Bvj 5 havo, thema 9, leerdoel 9.1.1 (syllabus M1.1)';
  if(ATM.includes(id))return vw?'syllabus vwo M1.1 en M2.3 (atoom, molecuul, waterstofbrug)':'syllabus havo M2.3 (atoom, molecuul)';
  return `voorkennis Bvj 4 ${L}, leerdoel 1.4.1 (syllabus M2.1)`}
-/* req = hoort bij de verplichte leerstof (niveau + leerjaar); ok = bereikbaar (vrij ontdekken: alles) */
+/* ok = hoort bij de verplichte leerstof (niveau + leerjaar); alleen die onderdelen en inzoomstappen zijn zichtbaar */
 const req=id=>curriculum(S.prof).includes(id);
-const ok=id=>!!TOP[id];
-const vd=id=>!!TOP[id]&&!req(id);
-const VDI='<svg class="cmp" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="currentColor" stroke-linejoin="round"/></svg>';
-function updVbar(){const on=!!S.topic&&vd(S.topic);const b=$('#vbar');if(b)b.hidden=!on;$('#stage').classList.toggle('vdon',on)}
-const FULL=()=>true;
-const ALIAS={basenparen:'dna',gen:'chromosoom'};
-const res=t=>!TOP[t]?null:req(t)?t:(ALIAS[t]&&req(ALIAS[t])?ALIAS[t]:t);
-const refsOk=it=>(!it.v||isVwo())&&(!it.d5||FS()===2)&&(!it.h5||FS()>=1)&&[it.target,...(it.parts||[])].filter(Boolean).every(req);
+const ok=req;
+const FULL=()=>ok('ribosoom');
+const ALIAS={basenparen:'dna',gen:'chromosoom',zaadbeginsel:'vruchtbeginsel'};
+const res=t=>ok(t)?t:(ALIAS[t]&&ok(ALIAS[t])?ALIAS[t]:null);
+const refsOk=it=>(!it.need||ok(it.need))&&(!it.v||isVwo())&&(!it.d5||FS()===2)&&(!it.h5||FS()>=1)&&[it.target,...(it.parts||[])].filter(Boolean).every(req);
 const tierOf=id=>Math.max(1,Math.min(3,baseTier()+(S.prog.off[id]||0)));
 const fitsTier=(it,t)=>t>=(it.min||1)&&t<=(it.max||3);
 const store={db:null,id:null,mode:'lokaal',
@@ -1654,7 +1643,7 @@ function lvIcon(c){return `<svg class="ico" viewBox="0 0 30 30" aria-hidden="tru
 
 /* ---------- navigatie ---------- */
 function renderNav(){const cur=TOP[S.topic].lv;
- $('#levels').innerHTML=LEVELS.map(l=>({...l,it:l.it.filter(([n,id,soon])=>soon||id&&ok(id))})).filter(l=>l.it.length).map(l=>{const open=l.id===cur||l.open;return `<div class="lv${l.id===cur?' cur':''}${open?' open':''}" data-l="${l.id}"><button aria-expanded="${open}">${lvIcon(l.c)}<span>${l.n}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><ul>${l.it.map(([n,id])=>id?`<li><button data-t="${id}" class="${id===S.topic?'on':''}${vd(id)?' vdi':''}"${vd(id)?' title="Verdieping: geen verplichte leerstof"':''}><span>${n}</span>${vd(id)?VDI:''}${S.prog.t[id]&&S.prog.t[id].toets!=null?'<span class="done">✓ toets</span>':''}</button></li>`:`<li><span class="na">${n}<span class="tag">binnenkort</span></span></li>`).join('')}</ul></div>`}).join('')}
+ $('#levels').innerHTML=LEVELS.map(l=>({...l,it:l.it.filter(([n,id,soon])=>soon||id&&ok(id))})).filter(l=>l.it.length).map(l=>{const open=l.id===cur||l.open;return `<div class="lv${l.id===cur?' cur':''}${open?' open':''}" data-l="${l.id}"><button aria-expanded="${open}">${lvIcon(l.c)}<span>${l.n}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><ul>${l.it.map(([n,id])=>id?`<li><button data-t="${id}" class="${id===S.topic?'on':''}"><span>${n}</span>${S.prog.t[id]&&S.prog.t[id].toets!=null?'<span class="done">✓ toets</span>':''}</button></li>`:`<li><span class="na">${n}<span class="tag">binnenkort</span></span></li>`).join('')}</ul></div>`}).join('')}
 $('#levels').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){go(t.dataset.t);document.body.classList.remove('navopen');return}
  const b=e.target.closest('.lv>button');if(b){const lv=b.parentElement;const L=LEVELS.find(x=>x.id===lv.dataset.l);lv.classList.toggle('open');L.open=lv.classList.contains('open');b.setAttribute('aria-expanded',L.open)}});
 $('#navMin').onclick=()=>{document.body.classList.toggle('navmin');setTimeout(resize,30)};
@@ -1672,7 +1661,7 @@ function search(q){q=norm(q);if(!q)return{hits:[],na:[]};const sc={};
 let qsel=0;
 function showRes(){const r=search($('#q').value);const box=$('#qres');
  if(!$('#q').value.trim()){box.innerHTML='';return}
- box.innerHTML=r.hits.map((id,i)=>`<button data-t="${id}" class="${i===qsel?'on':''}">${TOP[id].name}<small>${LVNAME[TOP[id].lv]}${vd(id)?' · <span class="vdt">'+VDI+'verdieping</span>':''}</small></button>`).join('')+r.na.map(e=>`<div class="na">${e.n}<small>${e.l} · nog niet beschikbaar (fase 7)</small></div>`).join('')+(r.hits.length||r.na.length?'':'<div class="na">Dit onderwerp bestaat nog niet. Probeer bijvoorbeeld "celkern".</div>')}
+ box.innerHTML=r.hits.map((id,i)=>`<button data-t="${id}" class="${i===qsel?'on':''}">${TOP[id].name}<small>${LVNAME[TOP[id].lv]}</small></button>`).join('')+r.na.map(e=>`<div class="na">${e.n}<small>${e.l} · nog niet beschikbaar (fase 7)</small></div>`).join('')+(r.hits.length||r.na.length?'':'<div class="na">Dit onderwerp hoort niet bij jouw leerstof, of bestaat nog niet. Probeer bijvoorbeeld "celkern".</div>')}
 $('#q').addEventListener('input',()=>{qsel=0;showRes()});
 $('#q').addEventListener('keydown',e=>{const r=search($('#q').value).hits;if(e.key==='ArrowDown'){qsel=Math.min(qsel+1,r.length-1);showRes();e.preventDefault()}else if(e.key==='ArrowUp'){qsel=Math.max(qsel-1,0);showRes();e.preventDefault()}else if(e.key==='Enter'&&r.length){go(r[qsel]);$('#q').value='';showRes();$('#q').blur()}else if(e.key==='Escape'){$('#q').value='';showRes()}});
 $('#qres').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){go(b.dataset.t);$('#q').value='';showRes()}});
@@ -1703,7 +1692,7 @@ $('#pnodes').addEventListener('click',e=>{const b=e.target.closest('[data-t]');i
 const TABS=[['intro','Introductie'],['doelen','Leerdoelen'],['theorie','Theorie'],['video','Video'],['oefenen','Oefenen'],['toets','Toets'],['verdieping','Verdieping']];
 function renderPanel(){const id=S.topic,t=TOP[id],tr=tierOf(id),bt=baseTier();
  const p=S.prof;const pf=p?`${NIV[p.niv].n} ${p.jaar}`:'geen profiel';
- const ref=vd(id)?'<span class="vdt">'+VDI+'verdieping, geen verplichte leerstof</span>':refFor(id).replace(/\.$/,'');updVbar();
+ const ref=refFor(id).replace(/\.$/,'');
  $('#phead').innerHTML=`<div class="ph1">${icon(id)}<div><small>${LVNAME[t.lv]}</small><h2>${t.name}</h2><div class="meta">${pf}${ref?' · '+ref:''}</div></div><button class="hbtn unf" id="unfocus">Hele wereld</button><button class="x" id="closeP" aria-label="Leerpaneel sluiten"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="seg"><span>Uitleg</span><div role="group" aria-label="Uitlegniveau">${[1,2,3].map(n=>`<button data-tier="${n}" aria-pressed="${tr===n}">${TIERN[n]}</button>`).join('')}</div></div>`;
  $('#tabs').innerHTML=TABS.filter(([k])=>k!=='video').map(([k,n])=>`<button role="tab" data-k="${k}" aria-selected="${S.tab===k}">${n}</button>`).join('');
@@ -1729,9 +1718,9 @@ const HV={cel:{y1:'leerdoelen 2.4.7 en 2.4.8 (kerndoelen 1.2.1–1.2.5)'},celmem
  mitochondrion:{h3:'De verbranding hoort bij je PT havo 3: digitaal proefwerk periode 1 (thema 1, paragraaf 1 en 2).'}};
 function extraNote(id,tr){return ''}
 function moreLinks(id){const kids=Object.keys(TOP).filter(k=>(TOP[k].parent===id||(TOP[k].rel||[]).includes(id))&&ok(k));const nx=nextOf(id);const pp=chain(id).filter(ok).slice(-2,-1)[0];const l=[...new Set([...(nx?[nx]:[]),...kids])].filter(k=>k!==pp&&k!==id);
- return `<h3>Verder ontdekken</h3><div class="more">${l.map(k=>`<button data-t="${k}"${vd(k)?' class="vdi"':''}><span>${k===nx?'Zoom in: ':''}${TOP[k].name}${vd(k)?VDI:''}</span><span>›</span></button>`).join('')}${pp?`<button data-t="${pp}"><span>Terug naar: ${TOP[pp].name}</span><span>‹</span></button>`:''}</div>`}
+ return `<h3>Verder ontdekken</h3><div class="more">${l.map(k=>`<button data-t="${k}"><span>${k===nx?'Zoom in: ':''}${TOP[k].name}</span><span>›</span></button>`).join('')}${pp?`<button data-t="${pp}"><span>Terug naar: ${TOP[pp].name}</span><span>‹</span></button>`:''}</div>`}
 function renderTab(){const id=S.topic,t=TOP[id],tr=tierOf(id),i=tr-1,b=$('#pbody');S.markers=null;setTimeout(()=>{if(S.focus)applyVis(cur)},0);let h='';
- if(S.tab==='intro')h=extraNote(id,tr)+P(t.intro[i])+(t.procLink&&ok(t.procLink)?`<div class="more"><button data-t="${t.procLink}" class="plink"><span>▶ Bekijk het proces: ${TOP[t.procLink].name}</span><span>›</span></button></div>`:'')+procList(id)+infoBlocks(id,tr,'intro')+(t.world===S.world&&!tp(id).tipped&&(tp(id).tipped=1)?'<p style="color:var(--mut);font-size:.85em">Tip: sleep om te draaien, scroll of knijp om te zoomen en klik op onderdelen.</p>':'')+moreLinks(id);
+ if(S.tab==='intro')h=extraNote(id,tr)+P(t.intro[i])+(t.procLink&&ok(t.procLink)?`<div class="more"><button data-t="${t.procLink}" class="plink"><span>▶ Bekijk het proces: ${TOP[t.procLink].name}</span><span>›</span></button></div>`:'')+procList(id)+infoBlocks(id,tr,'intro')+(t.world===S.world&&!tp(id).tipped&&(tp(id).tipped=1)?'<p style="color:var(--mut);font-size:.85em">Tip: sleep om te draaien, scroll of knijp om te zoomen. Klik op een onderdeel voor uitleg; dubbelklik om verder in te zoomen.</p>':'')+moreLinks(id);
  else if(S.tab==='doelen')h=extraNote(id,tr)+'<p>Na dit onderwerp:</p>'+vf(t.goals[i]).map(g=>`<div class="goal">${g}</div>`).join('');
  else if(S.tab==='theorie')h=extraNote(id,tr)+'<h3>Uitleg</h3>'+(typeof t.th[i]==='function'?t.th[i]():t.th[i])+procList(id)+infoBlocks(id,tr,'th')+moreLinks(id);
  else if(S.tab==='video')h=`<div class="empty"><b>Nog geen video beschikbaar.</b><br>Voor dit onderwerp is nog geen video gekoppeld. In de docentenomgeving (fase 6) kan je docent hier video’s toevoegen, afgestemd op niveau en leerjaar.<br><br>Gebruik ondertussen de 3D-wereld als interactieve visualisatie: draai, zoom en klik op de onderdelen.</div>`;
@@ -1906,8 +1895,8 @@ function buildCel(){const w=newWorld({minD:1.4,maxD:24,defD:14,has:['cel','celme
  for(let i=0;i<(low?14:30);i++){const p=V(rnd()*8-4,(rnd()*8-4)*.8,rnd()*8-4);if(p.length()>4||p.distanceTo(kc)<2.2||mp.some(q2=>q2.distanceTo(p)<1.1)||p.distanceTo(gc)<1.3)continue;const s=new THREE.Mesh(new THREE.SphereGeometry(.08+rnd()*.12,16,12),vm);s.position.copy(p);s.userData.decor=1;g.add(s)}
  const lp=[];for(let i=0;i<(low?25:55);i++){let p=V(rnd()*8-4,(rnd()*8-4)*.8,rnd()*8-4);if(p.length()>4.2)continue;const dd=V(rnd()-.5,rnd()-.5,rnd()-.5).normalize().multiplyScalar(.5);for(let k=0;k<4;k++){const n=p.clone().add(dd).add(V(rnd()-.5,rnd()-.5,rnd()-.5).multiplyScalar(.25));if(n.length()>4.3)break;lp.push(p.x,p.y,p.z,n.x,n.y,n.z);p=n}}
  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));const cs=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:'#7fe0d6',transparent:true,opacity:.22}));cs.userData.decor=1;g.add(cs);
- const clr=p=>Math.min(p.distanceTo(kc)-1.6,p.distanceTo(gc)-1.2,...mp.map(q2=>q2.distanceTo(p)-.9));const cy=fp.filter(p=>p.y>0).reduce((a,b)=>clr(b)>clr(a)?b:a);const rb=fp.filter(p=>p.y<-1).reduce((a,b)=>clr(b)>clr(a)&&b.distanceTo(cy)>3?b:a);
- Object.assign(w.anchors,{celmembraan:deform(V(.55,.6,.58).normalize().multiplyScalar(5)),cytoplasma:cy.clone(),celkern:kc.clone().add(V(0,1.75,0)),golgi:gc.clone().add(V(0,.9,0)),ribosoom:rb});
+ const clr=p=>Math.min(p.distanceTo(kc)-1.6,p.distanceTo(gc)-1.2,...mp.map(q2=>q2.distanceTo(p)-.9));/* label-punten zichtbaar vanuit de startcamera: cytoplasma voor de kern langs, niet erachter */const CD=V(.437,.409,.8).normalize(),scr=p=>{const q=p.clone().sub(kc);return q.sub(CD.clone().multiplyScalar(q.dot(CD))).length()};const cy=(fp.filter(p=>p.dot(CD)>0&&scr(p)>2.6&&p.length()<4.2&&p.y>.6).reduce((a,b)=>!a||clr(b)>clr(a)?b:a,null))||fp.filter(p=>p.y>0).reduce((a,b)=>clr(b)>clr(a)?b:a);const rb=(fp.filter(p=>p.y<-.6&&p.y>-2.6&&p.dot(CD)>0&&scr(p)>2.4).reduce((a,b)=>!a||clr(b)>clr(a)&&b.distanceTo(cy)>3?b:a,null))||fp.filter(p=>p.y<-1).reduce((a,b)=>clr(b)>clr(a)&&b.distanceTo(cy)>3?b:a);
+ Object.assign(w.anchors,{celmembraan:deform(V(-.574,.812,-.102).normalize().multiplyScalar(5)),cytoplasma:cy.clone(),celkern:kc.clone().add(V(.437,.409,.8).normalize().multiplyScalar(1.2)),golgi:gc.clone().add(V(0,.9,0)),ribosoom:rb});
  w.focus={cel:[V(0,0,0),14],celmembraan:[V(0,0,0),13],cytoplasma:[V(-1.2,1.2,1.6),7],celkern:[kc,4.8],mitochondrion:[mp[0],3.2],er:[kc,6.5],golgi:[gc,3.8],ribosoom:[rb,1.8]};
  return w}
 function bokeh(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(.55,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);
@@ -2918,7 +2907,7 @@ function buildBlad(){const CM=MOB>1?MOB*1.6:1;const TP='bladmoes';
   {p:V(sF.x,YL-.25,fz),x:()=>tw()>=3?'spleet (opening)':'opening',t:HM,only:1},
   {p:V(sF.x+.3,-1.0,fz-.2),x:()=>tw()>=3?'luchtholte (intercellulaire ruimte)':'luchtruimte',t:HM,only:1},
   {p:V(sF.x+1.5,YL+.15,fz),x:()=>tw()>=2?'opperhuidcel (zonder bladgroenkorrels)':'opperhuid',t:HM,only:1}];
- w.anchors={};w.focus={[TP]:[V(.3,.1,0),25*CM],[HM]:[V(sF.x+.15,YL-.3,ZC-.3),6.4*CM]};w.view={[TP]:V(-.55,.45,1),[HM]:V(-.1,.07,1)};
+ w.zoom=[HM];w.anchors={};w.focus={[TP]:[V(.3,.1,0),25*CM],[HM]:[V(sF.x+.15,YL-.3,ZC-.3),6.4*CM]};w.view={[TP]:V(-.55,.45,1),[HM]:V(-.1,.07,1)};
  Object.defineProperty(w,'legend',{get:()=>LG(tw()>=3?[['#6fb57a','opperhuid (dekweefsel)'],['#3f9a4e','palissadeparenchym'],['#4ea85c','sponsparenchym'],['#b0962e','sluitcellen (huidmondje)'],['#e59ab4','houtvaten'],['#55b25f','bastvaten'],['#c7a45e','vaatbundelschede'],['#1d7a31','bladgroenkorrels']]:[['#6fb57a','opperhuid'],['#3f9a4e','cellen van het bladmoes'],['#b0962e','sluitcellen (huidmondje)'],['#c7a45e','nerf'],['#1d7a31','bladgroenkorrels']])});
  return w}
 
@@ -3222,10 +3211,10 @@ function buildBot(){const CM=MOB>1?MOB*1.6:1;const TP='bot',BW='botweefsel',KB='
   {p:V(BWp.x+bx*.25,BWp.y+by/2,BWp.z+bz*.3),x:()=>tw()===1?'tussencelstof: kalk en lijmstof':'tussencelstof (kalkzouten en lijmstof)',t:BW,only:1},
   {p:oc0,x:'kanaaltje met bloedvat',t:BW,only:1,min:2},
   {p:KCp[0],x:'kraakbeencel',t:KB,only:1},
-  {p:V(KBp.x+kx*.3,KBp.y+ky/2,KBp.z+kz*.3),x:()=>tw()===1?'tussencelstof: lijmstof':'tussencelstof (lijmstof, weinig kalk)',t:KB,only:1},
+  {p:V(KBp.x+kx*.3,KBp.y+ky/2,KBp.z+kz*.3),x:()=>tw()===1?'tussencelstof: lijmstof':'tussencelstof (lijmstof, geen kalk)',t:KB,only:1},
   {p:V(KBp.x-kx/2,KBp.y,KBp.z+kz/2),x:'geen bloedvaten',t:KB,only:1,min:3}];
  w.anchors={};
- w.focus={[TP]:[V(-1.0,1.0,0),24*CM],[BW]:[BWp.clone(),5.2*CM],[KB]:[KBp.clone(),4.4*CM]};
+ w.zoom=[BW,KB];w.focus={[TP]:[V(-1.0,1.0,0),24*CM],[BW]:[BWp.clone(),5.2*CM],[KB]:[KBp.clone(),4.4*CM]};
  w.view={[TP]:V(.05,.32,1),[BW]:V(-.25,1.1,.85),[KB]:V(.2,1.1,.85)};
  const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
  Object.defineProperty(w,'legend',{get:()=>LG(tw()===1?[['#efe6d0','bot'],['#efcf63','beenmerg'],['#b8463f','beenmerg (rood)'],['#cfe3ee','kraakbeen'],['#5a3d6e','botcel / kraakbeencel']]:[['#efe6d0','compact been'],['#efcf63','geel beenmerg'],['#b8463f','rood beenmerg'],['#cfe3ee','kraakbeen'],['#5a3d6e','botcellen'],['#6a4f8a','kraakbeencellen'],['#7a2626','kanaaltje met bloedvat']])});
@@ -3386,7 +3375,7 @@ function buildMeeldraad(){const CM=MOB>1?MOB*1.5:1;const MD='meeldraad',HK='helm
   {p:WP(PK[PK.length-1]),x:'stuifmeelkorrels',t:HK,only:1},
   {p:WP(V(.2,-.6,.3)),x:'helmknop (doorgesneden)',t:HK,only:1,min:2}];
  const capC=WP(V(0,YC,0));
- w.focus={[MD]:[V(-.4,-.6,0),12*CM],[HK]:[capC,3.4*CM]};
+ w.zoom=[HK];w.focus={[MD]:[V(-.4,-.6,0),12*CM],[HK]:[capC,3.4*CM]};
  w.view={[MD]:V(.3,.3,1),[HK]:ax.clone().multiplyScalar(1.1).add(V(.25,0,.9))};
  const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
  Object.defineProperty(w,'legend',{get:()=>LG(tw()===1?[['#d4e39a','steeltje'],['#f2c84a','knopje met stuifmeel'],['#f7d64a','stuifmeelkorrels']]:[['#d4e39a','helmdraad'],['#f2c84a','helmknop'],['#fbf0c4','helmhokje'],['#f7d64a','stuifmeelkorrels']])});
@@ -3429,11 +3418,12 @@ function buildStamper(){const CM=MOB>1?MOB*1.5:1;const ST='stamper',VB='vruchtbe
  w.extra=[{p:V(.42,3.72,.1),x:()=>tw()===1?'plakkerige bovenkant':'stempel',t:ST,when:()=>S.topic===ST},
   {p:V(.2,2.2,.1),x:'stijl',t:ST,when:()=>S.topic===ST,min:2},
   {p:V(.95,-.9,.55),x:'vruchtbeginsel ›',t:VB,when:()=>!cutOn(),lnk:1},
-  {p:ZP[6],x:()=>tv()===1?'hieruit groeit een zaad ›':'zaadbeginsel ›',t:ZB,when:cutOn,lnk:1},
+  {p:ZP[6],x:()=>tv()===1?'zaadbeginsel: hieruit groeit een zaad':'zaadbeginsel',t:ZB,when:()=>cutOn()&&ok(ZB),lnk:1},
+  {p:ZP[6],x:'hieruit groeien zaden',t:VB,when:()=>cutOn()&&!ok(ZB)},
   {p:V(-1.12,-1.0,.02),x:'wand (wordt de vruchtwand)',t:VB,only:1,min:3},
   {p:V(-.55,.15,.02),x:'holte',t:VB,only:1,min:3}];
  w.keepFor={[ST]:[VB],[VB]:[ZB],[ZB]:[VB]};
- w.focus={[ST]:[V(0,.5,0),13*CM],[VB]:[V(0,-.75,0),6.2*CM],[ZB]:[ZP[6].clone().setZ(0),2.3*CM]};
+ w.zoom=[VB];w.focus={[ST]:[V(0,.5,0),13*CM],[VB]:[V(0,-.75,0),6.2*CM],[ZB]:[ZP[6].clone().setZ(0),2.3*CM]};
  w.view={[ST]:V(.3,.25,1),[VB]:V(0,.12,1),[ZB]:V(.08,.1,1)};
  const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
  Object.defineProperty(w,'legend',{get:()=>LG(cutOn()?(tv()===1?[['#86c24a','wand'],['#a9bde0','holte'],['#f3edc0','hieruit groeien zaden']]:tv()===2?[['#86c24a','wand van het vruchtbeginsel'],['#a9bde0','holte'],['#f3edc0','zaadbeginsel']]:[['#86c24a','wand van het vruchtbeginsel'],['#a9bde0','holte'],['#f3edc0','zaadbeginsel'],['#d6609a','eicel']]):(tw()===1?[['#b5dd6a','plakkerige bovenkant'],['#8cc84b','vruchtbeginsel']]:[['#b5dd6a','stempel'],['#9fd35a','stijl'],['#8cc84b','vruchtbeginsel']]))});
@@ -3494,12 +3484,12 @@ function enterWorld(id,topic,dir,after,from){if(!R){if(after)after();return}if(t
   if(topic){setTopic(topic)}else{applyHi();renderHint();procReset()}if(after)after()};
  if(dir&&!reduce){trans=true;$('#fade').classList.add('on');setTimeout(()=>{doit();$('#fade').classList.remove('on');setTimeout(()=>trans=false,300)},280)}else doit()}
 const worldOf=id=>TOP[id].world==='cel'&&chain(id).includes('plantencel')?'plant':TOP[id].world;
-function go(id){if(!TOP[id])return;if(id==='cel'||id==='bot')delete S.via[id];const t=TOP[id];
+function go(id){if(!TOP[id])return;if(id==='cel'||id==='bot')delete S.via[id];if(!ok(id)){toast('Dit onderwerp hoort niet bij jouw leerstof.');return}const t=TOP[id];
  if(R&&cur&&cur.has.includes(id)&&t.world==='cel'&&id!==cur.has[0])S.via[id]=cur.has[0];
  if(R&&(!cur||!cur.has.includes(id))){const wd=worldOf(id);const dir=cur?(depth(wd)>depth(S.world)?'in':depth(wd)<depth(S.world)?'out':null):null;enterWorld(wd,id,dir);return}
  setTopic(id);if(R&&cur.focus[id])fly(cur.focus[id][0],cur.focus[id][1],null,cur.view&&cur.view[id])}
 const depth=w=>w.startsWith('atoom-')?6:({bloem:-2,meeldraad:-1.5,stamper:-1.5,zaadbeginsel:-1,arm:-3,bot:-2,spier:-2,spiercel:0,orgblad:-2,blad:-1,cel:0,plant:0,chromo:1,chloro:1,foto:2,membraan:1,water:2,nucleo:2,eiwit:2,dna:3,replicatie:3,bp:4})[w];
-function upTarget(){const c=chain(S.topic);for(let i=c.length-2;i>=0;i--){if(ok(c[i])&&!cur.has.includes(c[i]))return c[i]}return null}
+function upTarget(){const c=chain(S.topic);const pp=c[c.length-2];if(pp&&ok(pp)&&cur.has.includes(pp))return pp;for(let i=c.length-2;i>=0;i--){if(ok(c[i])&&!cur.has.includes(c[i]))return c[i]}return null}
 function isoOn(){return S.focus&&!S.markers&&!S.pointTask}
 function applyVis(w){if(!w)return;const iso=isoOn()&&w===cur&&S.topic!==w.has[0]&&!(w.noIso||[]).includes(S.topic);const kf=(w.keepFor||{})[S.topic]||[];w.group.traverse(o=>{if(o.isGroup||o===w.group)return;const t=o.userData.topic;let v=o.userData.decor?FULL():t?!!res(t):true;
  if(iso){if(S.topic==='cytoplasma'&&w.has[0]==='cel')v=v&&(!t||t==='celmembraan'||!!o.userData.decor);else v=v&&(!!o.userData.fx||!!t&&(res(t)===S.topic||(w.keep||[]).includes(t)||kf.includes(t)))}o.visible=v});dirty=true}
@@ -3507,19 +3497,20 @@ function setFocus(on){if(S.focus===on)return;S.focus=on;document.body.classList.
 $('#panel').addEventListener('pointerdown',e=>{if(e.target.closest('#unfocus,.x,#sheetBtn'))return;setFocus(true)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.focus&&$('#modal').hidden)setFocus(false)});
 function curChanged(){Object.values(W).forEach(applyVis);if(cur&&cur.vf!==undefined&&cur.vf!==isVwo()&&ok(S.topic)){enterWorld(S.world,S.topic,null);return}if(!ok(S.topic)){if(R)enterWorld('cel','cel',null);else setTopic('cel')}else{renderNav();renderPanel();renderPath();renderHint();procReset()}drawLabels()}
-function goUp(){const a=upTarget();if(a){enterWorld(worldOf(a),a,'out');return true}return false}
+function goUp(){const a=upTarget();if(a){if(cur.has.includes(a))go(a);else enterWorld(worldOf(a),a,'out');return true}return false}
 function goIn(l){if(l.note)toast(l.note);if(l.via)S.via[l.t]=l.via;enterWorld(l.w,l.t,'in',null,S.topic)}
 function setTopic(id){if(S.pointTask){S.pointTask=null}const changed=S.topic!==id;S.topic=id;tp(id).seen=true;if(changed)S.tab=S.tab==='oefenen'||S.tab==='toets'?'intro':S.tab;
  try{history.replaceState(null,'','#'+id)}catch(e){}
  renderNav();renderPanel();renderPath();renderHint();if(S.focus)applyVis(cur);applyHi();procReset();
  if(innerWidth<=760&&$('#panel').classList.contains('closed')){$('#panel').classList.remove('closed');document.body.classList.remove('sheetmin');setTimeout(resize,230)}}
-function renderHint(){const h=$('#hint');if(!cur){h.innerHTML='';return}const l=lk((LINKS[S.world]||{})[S.topic]);const up=upTarget();
- if(l&&l.at){h.innerHTML=`<span>Zoom verder in: ${TOP[l.t].name}</span><button id="hgo">Ga erheen</button>`;$('#hgo').onclick=()=>goIn(l)}
- else if(up){h.innerHTML=`<span>Zoom uit: terug naar ${TOP[up].name}</span><button id="hgo">Terug</button>`;$('#hgo').onclick=goUp}
- else if(S.world==='spier'&&S.topic==='spier')h.innerHTML='<span>Klik op het snijvlak of op de uitstekende spiervezel en zoom in.</span>';
- else if(S.world==='orgblad'&&S.topic==='bladorgaan')h.innerHTML='<span>Klik op het vergrote stukje blad en zoom in om het bladmoes te bekijken.</span>';
- else if((S.world==='cel'||S.world==='plant')&&!procOf()&&!linkOf(S.topic,S.world)&&S.topic!==cur.has[0]&&Object.values(LINKS[S.world]).some(l=>lk(l))){const ar={celkern:'de celkern',cytoplasma:'het cytoplasma',celmembraan:'het celmembraan',bladgroenkorrel:'een bladgroenkorrel'},ls=Object.keys(LINKS[S.world]).filter(k=>lk(LINKS[S.world][k])).map(k=>ar[k]);h.innerHTML=`<span>Klik op ${ls.length>1?ls.slice(0,-1).join(', ')+' of '+ls[ls.length-1]:ls[0]} en zoom in om verder te gaan.</span>`}
+function renderHint(){_renderHint();placeLegend()}
+function _renderHint(){const h=$('#hint');if(!cur){h.innerHTML='';return}const l=lk((LINKS[S.world]||{})[S.topic]);const up=upTarget();
+ if(l&&l.at){h.innerHTML=`<span>Zoom verder in: ${TOP[l.t].name}</span><button id="hgo">${ZMI}Inzoomen</button>`;$('#hgo').onclick=()=>zoomInto(S.topic);return}
+ const zt=zoomTargets();
+ if(zt.length){h.innerHTML=`<span>${innerWidth<=760?'Tik twee keer':'Dubbelklik'} om in te zoomen op</span>`+zt.slice(0,4).map(t=>`<button class="zt" data-t="${t}">${ZMI}${TOP[t].name}</button>`).join('');h.querySelectorAll('.zt').forEach(b=>b.onclick=()=>zoomInto(b.dataset.t));return}
+ if(up){h.innerHTML=`<span>Zoom uit: terug naar ${TOP[up].name}</span><button id="hgo">Terug</button>`;$('#hgo').onclick=goUp}
  else h.innerHTML=''}
+function placeLegend(){const lg=$('#legend'),h=$('#hint');if(!lg)return;if(innerWidth>760&&!document.body.classList.contains('proc')&&h.innerHTML){const r=h.getBoundingClientRect(),l=lg.getBoundingClientRect();lg.style.top=(r.width&&r.left<l.right+8?h.offsetTop+h.offsetHeight+10:16)+'px'}else lg.style.top=''}
 let lastUpToast=0;
 function zoomTo(want,user){if(!cur||trans)return;tween=null;
  if(user){const l=lk((LINKS[S.world]||{})[S.topic]);if(l&&l.at&&want<l.at){goIn(l);return}
@@ -3530,13 +3521,31 @@ $('#zr').oninput=e=>{if(!cur)return;const k=e.target.value/100;zoomTo(Math.exp(M
 $('#upBtn').onclick=()=>{if(!cur)return;if(!goUp()){if(['bot','arm','spier','orgblad','bloem'].includes(S.world))toast('Verder uitzoomen komt later.');else go(cur.has[0]==='plantencel'?'plantencel':'cel')}};
 $('#legend').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(!b||!R)return;S.pair=b.dataset.pair;delete W.bp;if(S.world==='bp')enterWorld('bp',S.topic,null)});
 $('#labBtn').onclick=e=>{S.labels=!S.labels;e.currentTarget.setAttribute('aria-pressed',S.labels);drawLabels()};
+/* labels van de huidige wereld: [onderwerp, tekst, klasse, punt] (alleen verplichte leerstof) */
+function labelList(){return cur.has.filter(t=>ok(t)&&cur.anchors[t]&&(!isoOn()||t===S.topic)).map(t=>[t,TOP[t].name,t===S.topic?'sel':'',null,1]).concat((cur.extra||[]).filter(e=>res(e.t)&&(!isoOn()||res(e.t)===S.topic)&&(!e.only||res(e.t)===S.topic)&&(!e.min||tierOf(e.t)>=e.min)&&(!e.max||tierOf(e.t)<=e.max)&&(!e.when||e.when())).map(e=>{const x=String(typeof e.x==='function'?e.x():e.x);/* alleen hoofdlabels (met › of naar een ander onderwerp) krijgen het inzoomteken, geen detaillabels */return[res(e.t),x.replace(/\s*›\s*$/,''),'lx',e.p,e.lnk||/›\s*$/.test(x)||!cur.has.includes(e.t)?1:0]}))}
+/* inzoomstap: kan de leerling vanuit de huidige wereld op onderwerp t verder inzoomen? (naar een diepere wereld, of een inzoomstap binnen de wereld: w.zoom) */
+const ZMI='<svg class="zmi" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6"/></svg>';
+function isZoom(t){if(!cur||!t||!TOP[t]||!ok(t)||TOP[t].lv==='processen')return false;if(lk((LINKS[S.world]||{})[t]))return true;if(t===S.topic)return false;if((cur.zoom||[]).includes(t))return true;if(!cur.has.includes(t)){const a=depth(worldOf(t)),b=depth(S.world);return a!==undefined&&b!==undefined&&a>b}return false}
+function zoomTargets(){if(!cur)return[];const seen=new Set();labelList().forEach(([t,,,,m])=>{if(m&&t!==S.topic&&isZoom(t))seen.add(t)});return[...seen]}
+/* inzoomen (dubbelklik, hintknop): naar de volgende wereld met een vloeiende camerabeweging, of naar het onderdeel zelf */
+let lastTap=null;
+function selPart(t){const root=cur.has[0];if(t!==root&&!chain(root).includes(t))S.via[t]=root;setTopic(t)}
+function zoomInto(t,h){if(!cur||trans||!TOP[t]||!ok(t))return;const l=lk((LINKS[S.world]||{})[t]);
+ if(l){if(cur.has.includes(t)&&S.topic!==t)selPart(t);const f=cur.focus[t];if(f&&!reduce){fly(f[0],Math.max(cur.minD,(l.at||f[1])*.8),420,cur.view&&cur.view[t]);setTimeout(()=>goIn(l),400)}else goIn(l);return}
+ if(h&&cur.has.includes(t)){selPart(t);const f=cur.focus[t];const d=t==='celmembraan'||t==='cytoplasma'?(f?f[1]:cam.d):(f?f[1]:Math.min(cam.d,4));fly(t==='celmembraan'?V(0,0,0):h.p,d,null,h.n||(cur.view&&t==='celkern'?cur.view.celkern:null));return}
+ if(cur.has.includes(t)){selPart(t);const f=cur.focus[t];if(f)fly(f[0],f[1],null,cur.view&&cur.view[t]);return}
+ go(t)}
 function drawLabels(){const box=$('#labels');if(!cur||!camera){box.innerHTML='';return}const s=$('#stage'),W2=s.clientWidth,H2=s.clientHeight;let h='';
  const markers=S.markers&&S.world===(S.mworld||'cel')?S.markers:null;
- const list=markers?markers.map((t,i)=>[t,String(i+1),'num']):(S.labels&&!S.pointTask?cur.has.filter(t=>ok(t)&&cur.anchors[t]&&(!isoOn()||t===S.topic)).map(t=>[t,(vd(t)?VDI:'')+TOP[t].name,(t===S.topic?'sel':'')+(vd(t)?' vdl':'')]).concat((cur.extra||[]).filter(e=>res(e.t)&&(!vd(res(e.t))||e.lnk||!cur.has.includes(e.t)||res(e.t)===S.topic)&&(!isoOn()||res(e.t)===S.topic)&&(!e.only||res(e.t)===S.topic)&&(!e.min||tierOf(e.t)>=e.min)&&(!e.max||tierOf(e.t)<=e.max)&&(!e.when||e.when())).map(e=>[res(e.t),typeof e.x==='function'?e.x():e.x,'lx'+(vd(res(e.t))&&res(e.t)!==S.topic&&(e.lnk||!cur.has.includes(e.t))?' vdl':''),e.p])):[]);
- const pr=procOf();if(pr&&pr.dyn&&S.labels&&!S.pointTask&&!markers){list.length=0;pr.dyn(S.pt).forEach(d=>list.push([S.topic,d.x,'lx',d.p]))}
- list.forEach(([t,txt,cl,pp])=>{const a=pp||cur.anchors[t];if(!a)return;const p=a.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*W2,y=(1-p.y)/2*H2;if(x<0||x>W2||y<0||y>H2)return;
-  h+=`<div class="lab ${cl}" style="left:${x}px;top:${y}px" data-t="${markers?'':t}"><span>${txt}</span><i></i><b></b></div>`});box.innerHTML=h}
-$('#labels').addEventListener('click',e=>{const l=e.target.closest('.lab');if(l&&l.dataset.t)go(l.dataset.t)});
+ const list=markers?markers.map((t,i)=>[t,String(i+1),'num']):(S.labels&&!S.pointTask?labelList().map(([t,x,cl,p,m])=>m&&isZoom(t)?[t,x+ZMI,cl+' zm',p]:[t,x,cl,p]):[]);
+ const pr=procOf();if(pr&&pr.dyn&&S.labels&&!S.pointTask&&!markers){const keep=list.filter(x=>/\bzm\b/.test(x[2]));list.length=0;pr.dyn(S.pt).forEach(d=>list.push([S.topic,d.x,'lx',d.p]));keep.forEach(x=>list.push(x))}
+ const L=[];list.forEach(([t,txt,cl,pp])=>{const a=pp||cur.anchors[t];if(!a)return;const p=a.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*W2,y=(1-p.y)/2*H2;if(x<0||x>W2||y<0||y>H2)return;
+  const n=String(txt).replace(/<[^>]*>/g,'').length,wd=n*7.3+28+(/zmi/.test(txt)?18:0);L.push({t,txt,cl,x,y,wd,pr:/num/.test(cl)?0:1})});
+ /* eenvoudige ontwarring (vaste volgorde, zodat een klik de labels niet verschuift): van boven naar beneden; bij overlap gaat het label een stap omhoog */
+ const B=[];L.sort((a,b)=>a.pr-b.pr||a.y-b.y).forEach(o=>{let e=0;for(let k=0;k<5;k++){const bt=o.y-18-e,tp=bt-30,l=o.x-o.wd/2,r=o.x+o.wd/2;if(!B.some(q=>l<q.r&&r>q.l&&tp<q.b&&bt>q.t)||k===4){B.push({l,r,t:tp,b:bt});o.e=e;break}e+=32}});
+ L.forEach(o=>{h+=`<div class="lab ${o.cl}" style="left:${o.x}px;top:${o.y}px" data-t="${markers?'':o.t}"><span>${o.txt}</span><i${o.e?` style="height:${18+o.e}px"`:''}></i><b></b></div>`});box.innerHTML=h}
+$('#labels').addEventListener('click',e=>{const l=e.target.closest('.lab');if(!l||!l.dataset.t||!cur)return;const t=l.dataset.t,now=performance.now(),dbl=lastTap&&lastTap.topic===t&&now-lastTap.t<450;lastTap=dbl?null:{t:now,topic:t,x:e.clientX,y:e.clientY};
+ if(dbl||(!cur.has.includes(t)&&l.classList.contains('zm'))){zoomInto(t);return}if(cur.has.includes(t))selPart(t);else go(t)});
 function hit(ev){const r=$('#cv').getBoundingClientRect();const m=new THREE.Vector2((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(m,camera);const hs=ray.intersectObjects(cur.picks.filter(o=>{for(let x=o;x;x=x.parent)if(!x.visible)return false;return true}),false);if(!hs.length)return null;
  if(S.world==='cel'){for(const x of hs){if(x.object.userData.prot)return{topic:'celmembraan',p:x.point};if(x.object.userData.topic!=='celmembraan')return mkHit(x)}const m0=hs[0];const n=m0.face.normal.clone();const dt=Math.abs(n.dot(ray.ray.direction));
   if(dt<.42)return{topic:'celmembraan',p:m0.point};const p=m0.point.clone().addScaledVector(ray.ray.direction,1.6);return{topic:'cytoplasma',p}}
@@ -3555,7 +3564,7 @@ function hit(ev){const r=$('#cv').getBoundingClientRect();const m=new THREE.Vect
 function mkHit(h){const o=h.object;let p=new THREE.Vector3();if(o.isInstancedMesh&&h.instanceId!=null){const mx=new THREE.Matrix4();o.getMatrixAt(h.instanceId,mx);p.setFromMatrixPosition(mx)}else o.getWorldPosition(p);let n=null;if(o.userData.topic==='mitochondrion'&&S.world==='cel'&&o.parent&&o.parent.type==='Group'){o.parent.getWorldPosition(p);n=V(0,0,-1).applyQuaternion(o.parent.quaternion)}return{topic:res(o.userData.topic),p,n}}
 function bind3D(){const c=$('#cv'),pts=new Map();let down=null,pinch=null;
  c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===1)down={x:e.clientX,y:e.clientY,t:Date.now(),moved:false};else{down=null;const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),cd:cam.d}}});
- let lastHov=0;c.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)){if(e.pointerType==='mouse'&&cur){if(performance.now()-lastHov<45)return;lastHov=performance.now();const h=hit(e);const t=h?h.topic:null;if(t!==hover){hover=t;applyHi()}const tip=$('#tip');if(t){tip.style.display='block';tip.textContent=TOP[t].name;const r=$('#stage').getBoundingClientRect();tip.style.left=e.clientX-r.left+14+'px';tip.style.top=e.clientY-r.top+10+'px'}else tip.style.display='none';c.style.cursor=t?'pointer':'grab'}return}
+ let lastHov=0;c.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId)){if(e.pointerType==='mouse'&&cur){if(performance.now()-lastHov<45)return;lastHov=performance.now();const h=hit(e);const t=h?h.topic:null;if(t!==hover){hover=t;applyHi()}const tip=$('#tip');if(t){tip.style.display='block';tip.textContent=TOP[t].name+(isZoom(t)?' · dubbelklik om in te zoomen':'');const r=$('#stage').getBoundingClientRect();tip.style.left=e.clientX-r.left+14+'px';tip.style.top=e.clientY-r.top+10+'px'}else tip.style.display='none';c.style.cursor=t?'pointer':'grab'}return}
   const p=pts.get(e.pointerId);const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
   if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoomTo(pinch.cd*pinch.d/Math.max(d,1),true);return}
   if(down){if(Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)down.moved=true;if(down.moved){tween=null;cam.th-=dx*.008;cam.ph=Math.max(.15,Math.min(Math.PI-.15,cam.ph-dy*.008));dirty=true}}});
@@ -3566,7 +3575,9 @@ function bind3D(){const c=$('#cv'),pts=new Map();let down=null,pinch=null;
  c.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowLeft')cam.th+=.12;else if(k==='ArrowRight')cam.th-=.12;else if(k==='ArrowUp')cam.ph=Math.max(.15,cam.ph-.12);else if(k==='ArrowDown')cam.ph=Math.min(Math.PI-.15,cam.ph+.12);else if(k==='+'||k==='=')zoomTo(cam.d/1.2,true);else if(k==='-')zoomTo(cam.d*1.2,true);else return;e.preventDefault();dirty=true})}
 function click(e){if(!cur||trans)return;const h=hit(e);
  if(S.pointTask){if(!h)return;const pt=S.pointTask;S.pointTask=null;S.labels=true;$('#labBtn').setAttribute('aria-pressed','true');pt.done({ok:h.topic===pt.it.target,name:TOP[h.topic].name});applyVis(cur);if(innerWidth<=760){$('#panel').classList.remove('closed');document.body.classList.remove('sheetmin')}drawLabels();return}
- if(!h){if(S.focus)setFocus(false);return}const f=cur.focus[h.topic];const root=cur.has[0];if(h.topic!==root&&!chain(root).includes(h.topic))S.via[h.topic]=root;setTopic(h.topic);const d=h.topic==='celmembraan'||h.topic==='cytoplasma'?(f?f[1]:cam.d):(f?f[1]:Math.min(cam.d,4));fly(h.topic==='celmembraan'?V(0,0,0):h.p,d,null,h.n||(cur.view&&h.topic==='celkern'?cur.view.celkern:null))}
+ if(!h){lastTap=null;if(S.focus)setFocus(false);return}
+ const now=performance.now(),dbl=lastTap&&lastTap.topic===h.topic&&now-lastTap.t<450&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<40;lastTap=dbl?null:{t:now,topic:h.topic,x:e.clientX,y:e.clientY};
+ if(dbl){zoomInto(h.topic,h);return}selPart(h.topic)}
 
 /* ---------- start ---------- */
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(TOP[id]&&id!==S.topic)go(id)});

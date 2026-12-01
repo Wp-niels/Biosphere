@@ -89,8 +89,14 @@ Lees dit eerst. Daarna: `leerdoelen-koppeling-biosphere.md` (wie wat ziet, onder
 ## Membraan van dichtbij (29 nov)
 - Blijft havo/vwo 4+ (keuze docent). Opent ingezoomd op de dubbellaag, met labels ‘buitenste/binnenste laag fosfolipiden’, hydrofiele kop en hydrofobe staarten.
 
-## Vrij ontdekken en het verdiepingsbalkje (1 dec, wens docent)
-- Leerlingen mogen overal vrij verder inzoomen en klikken, ook buiten hun verplichte leerstof. Alle onderwerpen zijn bereikbaar (menu, zoeken, inzoomen); de 3D-modellen tonen alle onderdelen.
+## Alleen verplichte leerstof, klikken en inzoomen (1 dec, tweede wens docent; vervangt het vrije ontdekken hieronder)
+- Leerlingen zien alleen onderdelen, labels en inzoomstappen van hun eigen leerstof; de rest is verborgen en niet aanklikbaar. Het oranje verdiepingsbalkje is verwijderd.
+- Overal hetzelfde: enkele klik = uitleg in het leerpaneel; dubbelklik (telefoon: twee keer tikken) = inzoomen naar de volgende stap, met vloeiende camerabeweging. Labels waarop je verder kunt inzoomen hebben een vergrootglas en een turquoise rand; de hintbalk bovenaan noemt ze als knoppen. Is er geen volgende stap binnen de leerstof, dan wordt die ook niet getoond.
+- Labels overlappen niet meer (automatisch uit elkaar gezet); de legenda schuift onder de hintbalk. Labels in de dierlijke cel verplaatst (cytoplasma wees naar de kern, celmembraan naar het midden).
+- Inhoud gecontroleerd (alle 52 onderwerpen): celkern op eenvoudig niveau zonder chromosomen voor basis 1/3/4; opdrachten met `need`; ‘zoom in’-zinnen vervangen door ‘dubbelklik’; kleine correcties (kraakbeen geen kalk, elektronenmicroscoop membraan, zeep en virussen, taalfouten).
+
+## (Vervallen) Vrij ontdekken en het verdiepingsbalkje
+- Leerlingen mochten overal vrij verder inzoomen en klikken, ook buiten hun verplichte leerstof. Alle onderwerpen zijn bereikbaar (menu, zoeken, inzoomen); de 3D-modellen tonen alle onderdelen.
 - `req(id)` = verplichte leerstof volgens CUR (niveau + leerjaar); `vd(id)` = verdieping. Op een verdiepingsonderwerp staat bovenaan de wereld een compact oranje balkje met kompas: ‘Verdieping – Ontdek gerust verder. Dit behoort niet tot de verplichte leerstof.’ Het verdwijnt vanzelf terug op verplichte leerstof. Het balkje vangt geen klikken op (pointer-events: none) en schuift de hint en legenda iets omlaag.
 - Zelfde oranje kompasje (`VDI`, kleur `--vd`) in menu, zoekresultaten, ‘Verder ontdekken’, de kop van het leerpaneel (‘verdieping, geen verplichte leerstof’) en bij 3D-labels (oranje stippelrand).
 - Opdrachten en toetsen blijven op de verplichte leerstof gefilterd (refsOk → req); ‘Mijn voortgang’ telt alleen verplichte onderwerpen.

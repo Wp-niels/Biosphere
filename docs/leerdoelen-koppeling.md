@@ -52,7 +52,7 @@ Iedereen kan inzoomen; diepgang via FS(): 0 = onderbouw, vmbo, havo/vwo 4 (in he
 | Bloem, meeldraad, helmknop en stuifmeel, stamper, vruchtbeginsel | iedereen | Bvj 1 6.1.1–6.4.7; 4B 7.4.2–7.5.3; 4K 8.4.2–8.5.2; 4GT 9.4.2–9.5.2 |
 | Zaadbeginsel | kader, gt, havo, vwo (basis: verdieping) | idem |
 
-Alle onderwerpen zijn voor iedereen bereikbaar; buiten de verplichte leerstof verschijnt het oranje verdiepingsbalkje.
+Leerlingen zien alleen hun verplichte leerstof; voor basis is het zaadbeginsel wel zichtbaar in het vruchtbeginsel (‘hieruit groeien zaden’), maar niet aanklikbaar.
 
 ## Bloem: begrippen per uitlegniveau
 Begrippen (Bvj 1 6.1.1–6.4.7 alle niveaus; 4B 7.4.2–7.5.3; 4K 8.4.2–8.5.2; 4GT 9.4.2–9.5.2):
