@@ -159,3 +159,10 @@ Nog open uit de prompt: onderdelen tijdelijk uitlichten of transparant maken. Ad
 - Route: Vier rijken › Dierenrijk › Gewervelde/Ongewervelde dieren › diergroep › organisme (nu alleen Zoogdieren › Mens) › arm (buigspier en strekspier), skeletspier, bot (pijpbeen) › weefsels › cellen. `armspieren`, `spier` en `bot` hebben nu parent `mens` (uitzoomen gaat naar de mens).
 - Niveaufilter (voorstel, nog te controleren door docent): stekelhuidigen, neteldieren en sponzen alleen gt/havo/vwo; de rest voor iedereen, alle leerjaren. Leerdoelverwijzing algemeen: ‘leerjaar 1: indeling van organismen (ordenen)’ – exacte Bvj-nummers nog invullen.
 - Nog niet: echte 3D-modellen (GLB), organismen bij de andere diergroepen, organismen bij bacteriën/schimmels/planten (planten heeft labels naar bloem en blad).
+
+## Orgaanstelsels (1 dec)
+- Datagedreven: `const STEL=` (per orgaanstelsel: org, world, show (model uit TAXM), at (label in het organisme), organs [{t,p}]). TAX-organisme krijgt `sys:[...]`. LINKS, CUR (voor iedereen), diepte en menu worden hieruit gemaakt.
+- Mens-wereld (`buildTaxOrg`): het skelet zit in het lichaam; kies je het orgaanstelsel, dan wordt het lichaam doorzichtig. Dubbelklik → wereld `beweging` (`buildStelsel`): skelet met aan één kant spieren (TAXM.skelet; onderdelen met userData.part = 'bot' / 'spier' / 'armspieren' zijn klikbaar als dat orgaan) → bestaande werelden bot, spier, arm.
+- Route: Mens › Bewegingsstelsel › Bot / Spier / Buigspier en strekspier › weefsels › cellen; `armspieren`, `spier`, `bot` hebben nu parent `bewegingsstelsel`.
+- Menu Orgaanstelsels: Bewegingsstelsel; spijsverterings-, ademhalings-, bloedvatenstelsel, zenuwstelsel, bebladering en bloeiwijze ‘binnenkort’. Planten bewust niet via orgaanstelsels (Bvj behandelt plantenorganen direct bij de plant).
+- Nieuw orgaanstelsel: regel in STEL + model in TAXM + TOP-tekst, en naam in `sys` van het organisme.
