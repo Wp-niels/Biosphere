@@ -36,4 +36,4 @@ De gebruiker is docent, geen programmeur: antwoord **kort, in eenvoudig Nederlan
 - Donker thema met groen/turquoise; labels kort.
 
 ## Volgende stap (afgesproken)
-Bloem (bouw) is klaar (werelden `bloem`, `meeldraad`, `stamper`, `zaadbeginsel`; zie docs/overdracht.md). Volgende: animaties **bestuiving** en **bevruchting** (stuifmeelbuis), daarna vrucht/zaad en windbloem. Zie `docs/leerdoelen-koppeling.md` en `docs/referenties/bloem-meeldraad-stamper.png`.
+Bloem (bouw) en de animaties **bestuiving** en **bevruchting** zijn klaar (werelden `bloem`, `meeldraad`, `stamper`, `zaadbeginsel`, `bestuiving`, `bevruchting`; zie docs/overdracht.md; ankers `function buildBestuiving`, `function buildBevruchting`). Volgende: vrucht en zaad, daarna windbloem. Zie `docs/leerdoelen-koppeling.md` en `docs/referenties/bloem-meeldraad-stamper.png`.

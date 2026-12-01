@@ -109,7 +109,11 @@ Lees dit eerst. Daarna: `leerdoelen-koppeling-biosphere.md` (wie wat ziet, onder
 - `meeldraad`: grote meeldraad; helmknop schuin met vier helmhokjes. Onderwerp helmknop → doorgesneden versie (groep gC, wissel in `w.tick`), snijvlak als canvas-textuur + 3D-stuifmeelkorrels.
 - `stamper`: stempel (twee lobben), stijl, vruchtbeginsel, stukje bloembodem. Onderwerp vruchtbeginsel of zaadbeginsel → doorgesneden vruchtbeginsel (clipping z>0, snijvlak canvas: wand, holtes blauw, middenschot) met 8 zaadbeginsels (roze stipje = eicel). LINKS.stamper.zaadbeginsel → wereld zaadbeginsel (at 1.5).
 - `zaadbeginsel`: doorgesneden zaadbeginsel met beschermende lagen (cellen), holte, opening onderaan, eicel (roze) met kern, steeltje naar de wand. Labels: zaadbeginsel (1), ‘wordt na bevruchting een zaad’ (1), steeltje en ‘vrouwelijke voortplantingscel’ (2), eicel, kern, opening, beschermende lagen (3).
-- Nog niet: animaties bestuiving en bevruchting, vrucht en zaad, windbloem.
+- Processen (1 dec): onderwerpen `bestuiving` (wereld `bestuiving`) en `bevruchting` (wereld `bevruchting`), in menu Organen, verplicht voor iedereen (in FLW). procLink: bloem/meeldraad/helmknop → bestuiving; stamper/vruchtbeginsel/zaadbeginsel → bevruchting.
+- `bestuiving`: twee insectenbloemen (`miniBloem`) en een insect (`miniInsect`). Stappen: insect gelokt → stuifmeel plakt aan insect in bloem 1 → vliegt naar bloem 2 → stuifmeel op de stempel (bestuiving; bij gt/havo/vwo ‘kruisbestuiving’) → alleen gt/havo/vwo: zelfbestuiving in bloem 1.
+- `bevruchting`: doorgesneden stamper (vorm als wereld stamper) met 4 zaadbeginsels. Stappen: stuifmeelkorrel op stempel → stuifmeelbuis groeit door de stijl → naar zaadbeginsel en door de opening → mannelijke kern versmelt met kern van de eicel → zaadbeginsel wordt zaad. Basis: ‘bolletje in het vruchtbeginsel’ i.p.v. zaadbeginsel; ‘eicel’ en ‘mannelijke kern’ pas op verdiepend niveau.
+- Losse onderdelen die verschijnen/verdwijnen zitten in een eigen groep (`fHold`), omdat `applyVis` de zichtbaarheid van meshes terugzet.
+- Nog niet: vrucht en zaad, windbloem.
 
 ## Gemaakte keuzes (niet terugdraaien zonder te vragen)
 - Donker thema met groen en turquoise; leerpaneel rechts (breed), padbalk onderaan, zoomschuif.
@@ -130,6 +134,7 @@ Lees dit eerst. Daarna: `leerdoelen-koppeling-biosphere.md` (wie wat ziet, onder
 - Spier › spierweefsel › spiercel met animatie samentrekken; spiercel → dierlijke cel (1 dec).
 - Bot met beenweefsel en kraakbeen; buigspier en strekspier met animatie (1 dec).
 - Bloem met meeldraad, helmknop, stamper, vruchtbeginsel en zaadbeginsel; vrij ontdekken met oranje verdiepingsbalkje (1 dec).
+- Animaties bestuiving (kruis- en zelfbestuiving) en bevruchting met stuifmeelbuis (1 dec).
 
 ## Nog te doen (afgesproken met de docent)
 Diepgang groeit mee met het niveau en volgt de Bvj-leerdoelen. Eén wereld per sessie.
