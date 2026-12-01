@@ -1,0 +1,37 @@
+# CLAUDE.md – werkafspraken voor BioSphere
+
+BioSphere is een interactieve 3D-biologiemethode (Nederlands, voortgezet onderwijs) van een biologiedocent.
+De gebruiker is docent, geen programmeur: antwoord **kort, in eenvoudig Nederlands**, zonder vakjargon over code.
+
+## Bestanden
+- `index.html` – de hele website in één bestand (~570 kB, ~3200 lange regels). Three.js r128 via cdnjs. Dit is de enige bron: bewerk dit bestand direct.
+- `docs/overdracht.md` – uitgebreide beschrijving van alle werelden, keuzes van de docent en de planning. Lees alleen het deel dat je nodig hebt.
+- `docs/leerdoelen-koppeling.md` – welke leerstof bij welk niveau/leerjaar hoort (Bvj-leerdoelen, syllabus).
+- `docs/referenties/` – referentieafbeeldingen van de docent.
+- `tools/check.mjs` – syntaxcontrole: `node tools/check.mjs` (draait ook automatisch op GitHub).
+
+## Zuinig werken (belangrijk: de docent wil weinig credits gebruiken)
+- Lees `index.html` **nooit in zijn geheel**. Zoek met `grep -n` naar wat je nodig hebt en lees alleen die regels (regels zijn lang: gebruik `cut -c1-400` of Read met offset/limit).
+- Vaste ankers (zoek met grep): `const LEVELS=` (menu), `const TOP=` (onderwerpen), `const INFO=`, `const ICONX=` (iconen), `const CUR=` (zichtbaarheid), `function refFor` (leerdoelverwijzing), `const LINKS=` (inzoomen), `function newWorld`, `function buildCel`, `function buildBlad`, `function buildSpier`, `function buildBot`, `function buildArm`, `const BUILD=id=>` (lijst werelden + `depth`), `function procList` (werelden met processtappen), `function renderHint`, `function go(`.
+- Bouw een nieuwe wereld door een bestaande als voorbeeld te nemen (bijv. `buildBot` of `buildSpier`), niet door alles opnieuw uit te zoeken.
+- Na elke wijziging: `node tools/check.mjs`. Geen zware browsertests tenzij de docent erom vraagt.
+- Vraag bij grote of onduidelijke wijzigingen eerst kort wat de docent wil; kleine dingen direct doen. Bundel wensen.
+
+## Opbouw van de code (kort)
+- **TOP[id]**: onderwerp met `name, lv` (organisatieniveau), `world, parent, rel, syn` (zoekwoorden), `intro[3], goals[3], th[3]` (index 0/1/2 = eenvoudig/standaard/verdiepend), `deep, ex[]` (oefenen), `toets[]`. Helpers: `P(...)` alinea's, `T('begrip')` begrip, `MC(vraag,[opties],goedIndex,[feedback per optie],{min})`. Opdrachttypen: mc, match (`pairs`), order (`items` in goede volgorde), open (`keys`, `model`), point (`target` = onderwerp-id), label. `min:2/3` = vanaf uitlegniveau; `v:1` alleen vwo; doelen met prefix `V|` alleen vwo.
+- **INFO[id]**: `look[2], cmp, life, err, terms[[begrip, uitleg, minNiveau]]`.
+- **Uitlegniveau** via `tierOf(id)`: basis/kader 1, gt + havo/vwo 1–3 → 2, havo/vwo 4+ → 3 (leerling kan wisselen). `isVwo()`, `FS()` = diepgang stofwisseling.
+- **CUR[niveau][leerjaar]** bepaalt zichtbaarheid; plant-, weefsel- en orgaanonderwerpen worden er in een lus aan toegevoegd (zoek op `'bladorgaan','spier'`). Nieuw onderwerp: daar toevoegen (2 plekken) + in `LEVELS` + `refFor` + `ICONX`.
+- **Werelden**: `newWorld({minD,maxD,defD,home,has:[onderwerpen]})`; zet `w.focus[id]=[punt,afstand]`, `w.view[id]=richting`, `w.extra=[labels]` (`{p,x,t,min,max,only,when}`; label met ander onderwerp `t` = klikbare link), `w.anchors`, `w.legend` (getter). Meshes klikbaar via `pickable(w,mesh,onderwerp)`. Materiaal: `std(kleur,{roughness,bump:0,map,...})`. Canvas-texturen: `encoding=THREE.sRGBEncoding`. Gebruik **geen** `regMat` op hoofdonderwerpen (wordt bleek).
+- **Processen/animaties**: `w.procs[id]={run(T), steps:()=>[{a,b,x:[eenvoudig, standaard/verdiepend]}], dyn(T)}`. Tijdens een proces toont de engine alleen labels uit `dyn()`. Wereld toevoegen aan de lijst in `procList`.
+- **Zoomroute**: `LINKS[wereld][onderwerp]={w,t,at,note?,via?}` (inzoomen), `TOP[id].parent` (uitzoomen). Nieuwe wereld ook in `BUILD` en `depth` zetten.
+
+## Inhoudelijke regels van de docent
+- Wetenschappelijk correct; begrippen volgens de Bvj-leerdoelen (niet de Engelse/Latijnse termen van referentieplaatjes).
+- Leerlingen zien alleen leerstof van hun niveau en leerjaar; diepgang groeit mee (zie docs).
+- Referentieafbeeldingen van de docent zijn leidend voor uiterlijk en volgorde.
+- Bouw (inzoomen) en proces (animatie) gescheiden houden; geen nepknoppen – wat nog niet bestaat heet ‘binnenkort’.
+- Donker thema met groen/turquoise; labels kort.
+
+## Volgende stap (afgesproken)
+De **bloem** (Organen › Bloem): doorgesneden insectenbloem met labels per niveau, animaties bestuiving en bevruchting; daarna vrucht/zaad en windbloem. Zie `docs/leerdoelen-koppeling.md` (begrippen) en `docs/overdracht.md` (planning).

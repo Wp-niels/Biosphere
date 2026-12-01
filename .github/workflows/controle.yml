@@ -1,0 +1,13 @@
+name: Controle
+# Bij elke wijziging controleert GitHub of de code geen syntaxfouten bevat.
+# Groen vinkje = in orde. Rood kruisje = er zit een fout in (klik erop voor de melding).
+on: [push, pull_request]
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/check.mjs
