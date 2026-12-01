@@ -113,7 +113,9 @@ Lees dit eerst. Daarna: `leerdoelen-koppeling-biosphere.md` (wie wat ziet, onder
 - `bestuiving`: twee insectenbloemen (`miniBloem`) en een insect (`miniInsect`). Stappen: insect gelokt → stuifmeel plakt aan insect in bloem 1 → vliegt naar bloem 2 → stuifmeel op de stempel (bestuiving; bij gt/havo/vwo ‘kruisbestuiving’) → alleen gt/havo/vwo: zelfbestuiving in bloem 1.
 - `bevruchting`: doorgesneden stamper (vorm als wereld stamper) met 4 zaadbeginsels. Stappen: stuifmeelkorrel op stempel → stuifmeelbuis groeit door de stijl → naar zaadbeginsel en door de opening → mannelijke kern versmelt met kern van de eicel → zaadbeginsel wordt zaad. Basis: ‘bolletje in het vruchtbeginsel’ i.p.v. zaadbeginsel; ‘eicel’ en ‘mannelijke kern’ pas op verdiepend niveau.
 - Losse onderdelen die verschijnen/verdwijnen zitten in een eigen groep (`fHold`), omdat `applyVis` de zichtbaarheid van meshes terugzet.
-- Nog niet: vrucht en zaad, windbloem.
+- Vrucht en zaad (1 dec, voorbeeld boon, keuze docent): onderwerp `vrucht` (wereld `peul`: opengesneden peul met 5 bonen aan steeltjes, restje stijl en kelk; dubbelklik op een boon → wereld `zaad`), `zaad` (wereld `zaad`, parent vrucht: opengeklapte boon met zaadhuid, twee zaadlobben, kiem met kiemwortel, kiemstengel, eerste blaadjes; navel op verdiepend niveau) en proces `kieming` (wereld `kieming`: boon in de grond achter glas; water opnemen en zwellen → kiemwortel → kiemstengel in een haak, zaadlobben boven de grond, zijwortels → eerste blaadjes groen, zaadlobben krimpen). Alle drie verplicht voor iedereen (in FLW). procLink zaad → kieming.
+- Hersteld: klik-opdrachten (`t:'point'`) zonder `world` openen nu de wereld van het eigen onderwerp (was: altijd de cel).
+- Nog niet: windbloem.
 
 ## Gemaakte keuzes (niet terugdraaien zonder te vragen)
 - Donker thema met groen en turquoise; leerpaneel rechts (breed), padbalk onderaan, zoomschuif.
@@ -135,6 +137,7 @@ Lees dit eerst. Daarna: `leerdoelen-koppeling-biosphere.md` (wie wat ziet, onder
 - Bot met beenweefsel en kraakbeen; buigspier en strekspier met animatie (1 dec).
 - Bloem met meeldraad, helmknop, stamper, vruchtbeginsel en zaadbeginsel; vrij ontdekken met oranje verdiepingsbalkje (1 dec).
 - Animaties bestuiving (kruis- en zelfbestuiving) en bevruchting met stuifmeelbuis (1 dec).
+- Vrucht (peul), zaad (boon) en animatie kieming (1 dec).
 
 ## Nog te doen (afgesproken met de docent)
 Diepgang groeit mee met het niveau en volgt de Bvj-leerdoelen. Eén wereld per sessie.
