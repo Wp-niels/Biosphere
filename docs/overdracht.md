@@ -89,6 +89,22 @@ Lees dit eerst. Daarna: `leerdoelen-koppeling-biosphere.md` (wie wat ziet, onder
 ## Membraan van dichtbij (29 nov)
 - Blijft havo/vwo 4+ (keuze docent). Opent ingezoomd op de dubbellaag, met labels ‘buitenste/binnenste laag fosfolipiden’, hydrofiele kop en hydrofobe staarten.
 
+## Vrij ontdekken en het verdiepingsbalkje (1 dec, wens docent)
+- Leerlingen mogen overal vrij verder inzoomen en klikken, ook buiten hun verplichte leerstof. Alle onderwerpen zijn bereikbaar (menu, zoeken, inzoomen); de 3D-modellen tonen alle onderdelen.
+- `req(id)` = verplichte leerstof volgens CUR (niveau + leerjaar); `vd(id)` = verdieping. Op een verdiepingsonderwerp staat bovenaan de wereld een compact oranje balkje met kompas: ‘Verdieping – Ontdek gerust verder. Dit behoort niet tot de verplichte leerstof.’ Het verdwijnt vanzelf terug op verplichte leerstof. Het balkje vangt geen klikken op (pointer-events: none) en schuift de hint en legenda iets omlaag.
+- Zelfde oranje kompasje (`VDI`, kleur `--vd`) in menu, zoekresultaten, ‘Verder ontdekken’, de kop van het leerpaneel (‘verdieping, geen verplichte leerstof’) en bij 3D-labels (oranje stippelrand).
+- Opdrachten en toetsen blijven op de verplichte leerstof gefilterd (refsOk → req); ‘Mijn voortgang’ telt alleen verplichte onderwerpen.
+- Labels binnen een onderwerp hangen nog steeds af van het uitlegniveau (min/max), los van het balkje.
+
+## Bloem (werelden `bloem`, `meeldraad`, `stamper`, `zaadbeginsel`, 1 dec; naar `docs/referenties/bloem-meeldraad-stamper.png`)
+- Zoomroute = de pijlen in de referentie: Bloem › Meeldraad › Helmknop (doorgesneden, helmhokjes met stuifmeelkorrels) en Bloem › Stamper › Vruchtbeginsel (lengtedoorsnede met zaadbeginsels) › Zaadbeginsel (eicel met kern).
+- Onderwerpen: `bloem`, `meeldraad`, `helmknop` (‘Helmknop en stuifmeel’), `stamper`, `vruchtbeginsel`, `zaadbeginsel` (alle in menu Organen). Verplicht voor iedereen (FLW), `zaadbeginsel` niet voor basis (daar verdieping). refFor via `flowerRef()`: Bvj 1 6.1.1–6.4.7, 4B 7.4.2–7.5.3, 4K 8.4.2–8.5.2, 4GT 9.4.2–9.5.2.
+- `bloem`: insectenbloem op bloemsteel, bloembodem, 5 kelkbladen, 5 roze kroonbladen in trechtervorm (voorste doorzichtig), 5 meeldraden, stamper, 5 nectarklieren. Labels: kroonblad, kelkblad, bloemsteel, nectar (1); + ‘samen: bloemkroon/bloemkelk’, nectarklier (2); + bloembodem (3). Bij Stamper: vruchtbeginsel, stijl, stempel; bij Meeldraad: helmknop, helmdraad. LINKS.bloem: meeldraad (at 1.9), stamper (at 2.4).
+- `meeldraad`: grote meeldraad; helmknop schuin met vier helmhokjes. Onderwerp helmknop → doorgesneden versie (groep gC, wissel in `w.tick`), snijvlak als canvas-textuur + 3D-stuifmeelkorrels.
+- `stamper`: stempel (twee lobben), stijl, vruchtbeginsel, stukje bloembodem. Onderwerp vruchtbeginsel of zaadbeginsel → doorgesneden vruchtbeginsel (clipping z>0, snijvlak canvas: wand, holtes blauw, middenschot) met 8 zaadbeginsels (roze stipje = eicel). LINKS.stamper.zaadbeginsel → wereld zaadbeginsel (at 1.5).
+- `zaadbeginsel`: doorgesneden zaadbeginsel met beschermende lagen (cellen), holte, opening onderaan, eicel (roze) met kern, steeltje naar de wand. Labels: zaadbeginsel (1), ‘wordt na bevruchting een zaad’ (1), steeltje en ‘vrouwelijke voortplantingscel’ (2), eicel, kern, opening, beschermende lagen (3).
+- Nog niet: animaties bestuiving en bevruchting, vrucht en zaad, windbloem.
+
 ## Gemaakte keuzes (niet terugdraaien zonder te vragen)
 - Donker thema met groen en turquoise; leerpaneel rechts (breed), padbalk onderaan, zoomschuif.
 - Klik in het leerpaneel = focusmodus. Compacte kop; tabbalk horizontaal scrollbaar; geen lettergrootteknop.
@@ -107,6 +123,7 @@ Lees dit eerst. Daarna: `leerdoelen-koppeling-biosphere.md` (wie wat ziet, onder
 - Orgaanniveau: blad, met uitgelicht blokje bladmoes; volledige zoomroute blad › bladmoes › plantencel › bladgroenkorrel (1 dec).
 - Spier › spierweefsel › spiercel met animatie samentrekken; spiercel → dierlijke cel (1 dec).
 - Bot met beenweefsel en kraakbeen; buigspier en strekspier met animatie (1 dec).
+- Bloem met meeldraad, helmknop, stamper, vruchtbeginsel en zaadbeginsel; vrij ontdekken met oranje verdiepingsbalkje (1 dec).
 
 ## Nog te doen (afgesproken met de docent)
 Diepgang groeit mee met het niveau en volgt de Bvj-leerdoelen. Eén wereld per sessie.

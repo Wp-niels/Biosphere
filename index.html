@@ -82,6 +82,26 @@ body.navmin #nav h2{justify-content:center;padding:14px 0}
 .lab b{width:14px;height:14px;border-radius:50%;border:3px solid #fff;background:rgba(0,0,0,.4);margin-bottom:-7px}
 .lab.lx span{font-weight:500;font-size:13px;background:rgba(10,20,30,.7);border-color:#2b4257;color:#cfe0ec}
 .lab.num span{background:var(--warn);color:#1a1200;border-color:var(--warn);min-width:30px;text-align:center}
+/* verdieping: vrij ontdekken buiten de verplichte leerstof (overal dezelfde oranje stijl) */
+:root{--vd:#f59a3e;--vd2:#ffc58a}
+#vbar{position:absolute;top:12px;left:12px;right:12px;margin:0 auto;width:max-content;z-index:6;pointer-events:none;display:flex;align-items:center;gap:8px;max-width:560px;padding:6px 14px 6px 10px;border-radius:18px;background:linear-gradient(90deg,#f7a548,#ef8a2e);color:#2b1503;font-size:13.5px;line-height:1.3;box-shadow:0 4px 18px rgba(239,138,46,.28)}
+#vbar[hidden]{display:none}
+#vbar .cmp{flex:none;width:18px;height:18px}
+#vbar b{font-weight:700;white-space:nowrap}
+#vbar span{font-weight:500;padding-left:9px;border-left:1px solid rgba(43,21,3,.28)}
+@media(min-width:761px){#vbar{right:calc(var(--pw) + 32px);max-width:min(560px,calc(100% - var(--pw) - 44px))}
+ #stage.vdon #hint{top:68px}
+ body:not(.proc) #stage.vdon #legend{top:60px}
+ body:not(.proc) #stage:has(#hint:not(:empty)) #legend{top:58px}
+ body:not(.proc) #stage.vdon:has(#hint:not(:empty)) #legend{top:112px}}
+.cmp{flex:none;vertical-align:-2px}
+.vdt{color:var(--vd2);display:inline-flex;align-items:center;gap:4px}
+#phead .vdt svg,#qres .vdt svg{width:14px;height:14px;border:0;background:none;padding:0;margin:0}
+.vdi .cmp{color:var(--vd);margin-left:6px}
+.vdi span{opacity:.88}
+.lab.vdl span{border-color:var(--vd);border-style:dashed;display:inline-flex;align-items:center;gap:5px}
+.lab.vdl .cmp{color:var(--vd)}
+@media (max-width:760px){#vbar{top:80px;max-width:calc(100% - 24px);font-size:12px;padding:5px 12px 5px 8px;flex-wrap:wrap;column-gap:6px;row-gap:0}body:not(.proc) #stage.vdon #legend{top:132px}}
 #fade{position:absolute;inset:0;background:#08111a;opacity:0;pointer-events:none;transition:opacity .28s}
 #fade.on{opacity:1}
 #tip{position:absolute;pointer-events:none;background:#0f1f2e;border:1px solid #33506a;border-radius:8px;padding:3px 9px;font-size:13px;display:none}
@@ -328,6 +348,7 @@ body.proc #legend{top:auto;bottom:174px;background:rgba(10,20,30,.82);border:1px
  <div id="fade"></div>
  <div id="tip"></div>
  <div id="hint"></div>
+ <div id="vbar" role="status" aria-live="polite" hidden><svg class="cmp" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="currentColor" stroke-linejoin="round"/></svg><b>Verdieping</b><span>Ontdek gerust verder. Dit behoort niet tot de verplichte leerstof.</span></div>
  <div id="proc" hidden aria-label="Processpeler"><div class="ph"><b id="prT"></b><span id="prN"></span></div><p id="prX" aria-live="polite"></p><div class="pc"><button id="prPrev" aria-label="Vorige stap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button id="prPlay" class="pp" aria-label="Afspelen"></button><button id="prNext" aria-label="Volgende stap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button><div id="prBar"></div><button id="prSlow" class="sl" aria-pressed="false">Langzaam</button></div></div>
  <div class="zoombar">
   <div class="pill"><button id="zOut" aria-label="Uitzoomen"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/></svg></button><input id="zr" type="range" min="0" max="100" value="50" aria-label="Zoom"><button id="zIn" aria-label="Inzoomen"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5v14"/></svg></button></div>
@@ -361,7 +382,7 @@ const LEVELS=[
  {id:'populaties',n:'Populaties',c:'#e59a45',it:[['Kudde'],['Kolonie']]},
  {id:'organismen',n:'Organismen',c:'#c9884a',it:[['Amoebe'],['Boom'],['Schapenteek'],['Mens']]},
  {id:'orgaanstelsels',n:'Orgaanstelsels',c:'#e0505a',it:[['Bebladering'],['Bloeiwijze'],['Zenuwstelsel']]},
- {id:'organen',n:'Organen',c:'#6cc04a',it:[['Blad','bladorgaan'],['Spier (skeletspier)','spier'],['Bot (pijpbeen)','bot'],['Buigspier en strekspier','armspieren'],['Bloem',null,1],['Hersenen',null,1],['Ledemaat',null,1]]},
+ {id:'organen',n:'Organen',c:'#6cc04a',it:[['Blad','bladorgaan'],['Spier (skeletspier)','spier'],['Bot (pijpbeen)','bot'],['Buigspier en strekspier','armspieren'],['Bloem','bloem'],['Meeldraad','meeldraad'],['Helmknop en stuifmeel','helmknop'],['Stamper','stamper'],['Vruchtbeginsel','vruchtbeginsel'],['Zaadbeginsel','zaadbeginsel'],['Hersenen',null,1],['Ledemaat',null,1]]},
  {id:'weefsels',n:'Weefsels',c:'#9a7be0',it:[['Bladmoes (parenchym)','bladmoes'],['Huidmondje','huidmondje'],['Beenweefsel (botweefsel)','botweefsel'],['Kraakbeenweefsel','kraakbeen'],['Spierweefsel','spierweefsel']]},
  {id:'cellen',n:'Cellen',c:'#7d6ff0',it:[['Dierlijke cel','cel'],['Plantencel','plantencel'],['Spiercel (spiervezel)','spiercel'],['Eencellige']]},
  {id:'organellen',n:'Organellen',c:'#f08a4b',it:[['Celmembraan','celmembraan'],['Cytoplasma','cytoplasma'],['Celkern','celkern'],['Mitochondrion','mitochondrion'],['Ribosomen','ribosoom'],['Endoplasmatisch reticulum','er'],['Golgi-systeem','golgi'],['Celwand','celwand'],['Vacuole','vacuole'],['Bladgroenkorrels','bladgroenkorrel'],['Bladgroenkorrel van dichtbij','chloroplast'],['Kleurstof- en zetmeelkorrels','plastiden']]},
@@ -1372,7 +1393,149 @@ Object.assign(ICONX,{bladorgaan:'<path d="M6 34 C10 14 30 6 44 8 C42 24 30 36 10
 Object.assign(ICONX,{spier:'<path d="M4 30 L12 26" stroke="#ece5da" stroke-width="5" stroke-linecap="round"/><path d="M12 26 C18 14 34 12 44 18 C42 30 26 34 12 26 Z" fill="#c4514d"/><ellipse cx="43" cy="24" rx="3" ry="6" fill="#f5e7e1"/><circle cx="4" cy="30" r="3.5" fill="#e9dcc0"/>',
  spierweefsel:'<circle cx="25" cy="25" r="18" fill="#f1cfc6"/><g fill="#cf5a56"><circle cx="25" cy="25" r="6"/><circle cx="25" cy="12" r="5.5"/><circle cx="36" cy="19" r="5.5"/><circle cx="36" cy="31" r="5.5"/><circle cx="25" cy="38" r="5.5"/><circle cx="14" cy="31" r="5.5"/><circle cx="14" cy="19" r="5.5"/></g>',
  spiercel:'<rect x="4" y="18" width="42" height="14" rx="7" fill="#e8a29e"/><g fill="#a83c3c"><rect x="9" y="18" width="3" height="14"/><rect x="17" y="18" width="3" height="14"/><rect x="25" y="18" width="3" height="14"/><rect x="33" y="18" width="3" height="14"/><rect x="41" y="19" width="2" height="12"/></g><ellipse cx="15" cy="20" rx="4" ry="1.6" fill="#8b7fc9"/><path d="M24 4 L26 17" stroke="#e8c547" stroke-width="2.5"/>'});
-Object.assign(ICONX,{bot:'<rect x="6" y="20" width="30" height="10" rx="3" fill="#ece2cb"/><ellipse cx="38" cy="25" rx="8" ry="11" fill="#ece2cb"/><ellipse cx="44" cy="25" rx="3" ry="9" fill="#cfe3ee"/><rect x="8" y="23" width="26" height="4" fill="#efcf63"/>',botweefsel:'<rect x="5" y="8" width="40" height="34" rx="4" fill="#efe3c6"/><g fill="none" stroke="#c9ab78" stroke-width="2"><circle cx="17" cy="20" r="9"/><circle cx="17" cy="20" r="5"/><circle cx="34" cy="31" r="9"/><circle cx="34" cy="31" r="5"/></g><circle cx="17" cy="20" r="2" fill="#7a2626"/><circle cx="34" cy="31" r="2" fill="#7a2626"/>',kraakbeen:'<rect x="5" y="8" width="40" height="34" rx="4" fill="#d6e7ee"/><g fill="#6a4f8a"><circle cx="15" cy="18" r="2.5"/><circle cx="20" cy="18" r="2.5"/><circle cx="32" cy="16" r="2.5"/><circle cx="28" cy="32" r="2.5"/><circle cx="33" cy="32" r="2.5"/><circle cx="15" cy="33" r="2.5"/></g>',armspieren:'<path d="M14 4 L14 26 L34 14" stroke="#ece2cb" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="21" cy="15" rx="4" ry="9" fill="#e5372f" transform="rotate(25 21 15)"/><ellipse cx="9" cy="16" rx="3.5" ry="9" fill="#b4524d"/>'});function infoBlocks(id,tr,part){const I=INFO[id];if(!I)return'';const k=tr>=2?1:0;
+Object.assign(ICONX,{bot:'<rect x="6" y="20" width="30" height="10" rx="3" fill="#ece2cb"/><ellipse cx="38" cy="25" rx="8" ry="11" fill="#ece2cb"/><ellipse cx="44" cy="25" rx="3" ry="9" fill="#cfe3ee"/><rect x="8" y="23" width="26" height="4" fill="#efcf63"/>',botweefsel:'<rect x="5" y="8" width="40" height="34" rx="4" fill="#efe3c6"/><g fill="none" stroke="#c9ab78" stroke-width="2"><circle cx="17" cy="20" r="9"/><circle cx="17" cy="20" r="5"/><circle cx="34" cy="31" r="9"/><circle cx="34" cy="31" r="5"/></g><circle cx="17" cy="20" r="2" fill="#7a2626"/><circle cx="34" cy="31" r="2" fill="#7a2626"/>',kraakbeen:'<rect x="5" y="8" width="40" height="34" rx="4" fill="#d6e7ee"/><g fill="#6a4f8a"><circle cx="15" cy="18" r="2.5"/><circle cx="20" cy="18" r="2.5"/><circle cx="32" cy="16" r="2.5"/><circle cx="28" cy="32" r="2.5"/><circle cx="33" cy="32" r="2.5"/><circle cx="15" cy="33" r="2.5"/></g>',armspieren:'<path d="M14 4 L14 26 L34 14" stroke="#ece2cb" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="21" cy="15" rx="4" ry="9" fill="#e5372f" transform="rotate(25 21 15)"/><ellipse cx="9" cy="16" rx="3.5" ry="9" fill="#b4524d"/>'});
+/* ---------- bloem: bloem › meeldraad › helmknop en stuifmeel; bloem › stamper › vruchtbeginsel › zaadbeginsel (1 dec; naar de referentie van de docent) ---------- */
+Object.assign(TOP,{
+bloem:{name:'Bloem',lv:'organen',world:'bloem',core:1,rel:['meeldraad','stamper'],syn:['bloem','bloemen','insectenbloem','kroonblad','kroonbladen','kelkblad','kelkbladen','bloemkroon','bloemkelk','bloemsteel','bloembodem','nectar','nectarklier','honing','bloemdelen','tweeslachtig'],
+ intro:['Een bloem is het deel van een plant waarmee de plant zich voortplant. Draai de bloem rond en klik op een meeldraad of op de stamper om in te zoomen.',
+  'Een bloem is een orgaan voor de geslachtelijke voortplanting van een plant. Dit is een insectenbloem: de kroonbladen lokken insecten. In het midden staan de meeldraden (mannelijk) en de stamper (vrouwelijk). Het voorste kroonblad is doorzichtig getekend, zodat je naar binnen kunt kijken.',
+  'Een bloem is een voortplantingsorgaan, opgebouwd uit kransen op de bloembodem: kelkbladen, kroonbladen, meeldraden en in het midden de stamper. Deze tweeslachtige insectenbloem heeft mannelijke en vrouwelijke voortplantingsorganen in één bloem. Zoom in op een meeldraad of op de stamper om te zien waar stuifmeelkorrels en eicellen ontstaan.'],
+ goals:[['Je kunt de delen van een bloem aanwijzen: kelkblad, kroonblad, meeldraad, stamper en bloemsteel.','Je kunt zeggen wat meeldraden en de stamper doen.','Je kunt uitleggen waarom een insectenbloem gekleurde kroonbladen en nectar heeft.'],
+  ['Je kunt de delen van een bloem benoemen en hun functie beschrijven.','Je kunt uitleggen dat meeldraden de mannelijke en de stamper het vrouwelijke voortplantingsorgaan zijn.','Je kunt uitleggen wat de bloemkroon en de bloemkelk zijn.'],
+  ['Je kunt de bouw van een bloem beschrijven als kransen op de bloembodem.','Je kunt bouw en functie van de bloemdelen verbinden met bestuiving door insecten.','Je kunt uitleggen waar in de bloem de voortplantingscellen ontstaan.']],
+ th:[P('Een '+T('bloem')+' is nodig voor de voortplanting van een plant. Uit een bloem kunnen zaden ontstaan.','Dit zijn de delen van een bloem:')+UL([T('Kelkbladen')+': kleine groene blaadjes onderaan. Ze beschermen de knop.',T('Kroonbladen')+': de gekleurde bladen. Ze lokken insecten.',T('Meeldraden')+': hierin ontstaat '+T('stuifmeel')+'.',T('Stamper')+': staat in het midden. Onderin zit het '+T('vruchtbeginsel')+'.',T('Nectar')+': zoet sap onderin de bloem. Insecten komen erop af.'])+P('De bloem staat op een '+T('bloemsteel')+'.'),
+  P('Een bloem is een orgaan voor de '+T('geslachtelijke voortplanting')+'. In een bloem ontstaan voortplantingscellen.')+UL([T('Kelkbladen')+' (samen de '+T('bloemkelk')+'): beschermen de bloem zolang die nog een knop is.',T('Kroonbladen')+' (samen de '+T('bloemkroon')+'): lokken insecten met hun kleur en geur.',T('Meeldraden')+': de mannelijke voortplantingsorganen. Een meeldraad bestaat uit een '+T('helmdraad')+' en een '+T('helmknop')+'. In de helmknop ontstaan '+T('stuifmeelkorrels')+'.',T('Stamper')+': het vrouwelijke voortplantingsorgaan, met '+T('stempel')+', '+T('stijl')+' en '+T('vruchtbeginsel')+'. In het vruchtbeginsel liggen '+T('zaadbeginsels')+'.',T('Nectar')+': suikerrijk sap uit de nectarklieren. Een insect dat nectar haalt, neemt stuifmeel mee naar een andere bloem.']),
+  P('Een bloem is een voortplantingsorgaan. De bloemdelen staan in kransen op de '+T('bloembodem')+', het verbrede uiteinde van de '+T('bloemsteel')+'. Van buiten naar binnen: kelkbladen, kroonbladen, meeldraden en de stamper.','De '+T('bloemkelk')+' beschermt de knop. De '+T('bloemkroon')+' lokt met kleur, geur en '+T('nectar')+' insecten. Die zorgen voor '+T('bestuiving')+': stuifmeel komt van een helmknop op een stempel.','De '+T('meeldraden')+' zijn de mannelijke voortplantingsorganen: in de helmknoppen ontstaan stuifmeelkorrels. De '+T('stamper')+' is het vrouwelijke voortplantingsorgaan: in elk zaadbeginsel in het vruchtbeginsel ligt een '+T('eicel')+'. Deze bloem is '+T('tweeslachtig')+': hij heeft meeldraden én een stamper.')],
+ deep:'Niet alle bloemen worden door insecten bestoven. Windbloemen, zoals die van grassen, hebben kleine groene bloemdelen of helemaal geen kroonbladen, geen nectar en geen geur. Ze maken wel heel veel licht stuifmeel, en hun stempels zijn groot en veervormig. Zo vangen ze stuifmeel uit de lucht.',
+ ex:[{t:'point',q:'Klik in de bloem op de stamper.',target:'stamper',why:'De stamper staat in het midden van de bloem: een groen flesje met onderin het vruchtbeginsel.'},
+  {t:'point',q:'Klik in de bloem op een meeldraad.',target:'meeldraad',why:'De meeldraden zijn de dunne draadjes met een geel knopje erop. Ze staan in een kring rond de stamper.'},
+  {t:'match',q:'Koppel het bloemdeel aan de functie.',pairs:[['Kelkblad','Beschermt de bloemknop','De groene kelkbladen zitten om de knop heen voordat de bloem opengaat.'],['Kroonblad','Lokt insecten','Door hun kleur en geur vallen kroonbladen op.'],['Meeldraad','Maakt stuifmeel','In de helmknop ontstaan stuifmeelkorrels.'],['Stamper','Bevat het vruchtbeginsel','In het vruchtbeginsel liggen de zaadbeginsels.']]},
+  MC('Waarom maakt een insectenbloem nectar?',['Om insecten te lokken','Om water op te slaan','Om stuifmeel te maken','Om de bloem te beschermen tegen vraat'],0,['Goed: insecten komen af op de zoete nectar. Zo nemen ze stuifmeel mee naar een andere bloem.','Nectar is een lokmiddel, geen wateropslag.','Stuifmeel ontstaat in de helmknoppen.','Nectar trekt dieren juist aan.']),
+  {t:'order',q:'Zet de kransen van een bloem in de goede volgorde, van buiten naar binnen.',items:['Kelkbladen','Kroonbladen','Meeldraden','Stamper'],why:'Van buiten naar binnen: kelk, kroon, meeldraden en in het midden de stamper.',min:2},
+  {t:'open',q:'Een tulp heeft grote, felgekleurde kroonbladen. Gras heeft dat niet. Leg uit hoe dat verschil past bij de manier van bestuiven.',keys:[{l:'tulp: insecten bestuiven / insecten lokken',w:['insect','lok','bij']},{l:'gras: de wind bestuift',w:['wind']}],model:'De tulp is een insectenbloem: de opvallende kroonbladen lokken insecten die het stuifmeel overbrengen. Gras is een windbloem: de wind brengt het stuifmeel over, dus opvallende kroonbladen zijn niet nodig.',min:2}],
+ toets:[MC('Welk deel van een bloem is het vrouwelijke voortplantingsorgaan?',['De stamper','De meeldraad','Het kroonblad','Het kelkblad'],0,['Goed: in het vruchtbeginsel van de stamper liggen de zaadbeginsels.','De meeldraad is het mannelijke deel.','Een kroonblad lokt insecten.','Een kelkblad beschermt de knop.']),
+  MC('Wat is de functie van de kelkbladen?',['De bloemknop beschermen','Insecten lokken','Stuifmeel maken','Nectar maken'],0,['Goed.','Dat doen vooral de kroonbladen.','Stuifmeel ontstaat in de helmknoppen.','Nectar komt uit nectarklieren onderin de bloem.']),
+  MC('Waarop staan alle delen van de bloem vast?',['Op de bloembodem','Op de stijl','Op de helmdraad','Op een kroonblad'],0,['Goed: de bloembodem is het verbrede uiteinde van de bloemsteel.','De stijl hoort bij de stamper.','De helmdraad draagt de helmknop.','Kroonbladen staan zelf op de bloembodem.'],{min:3})]},
+meeldraad:{name:'Meeldraad',lv:'organen',world:'meeldraad',parent:'bloem',core:1,rel:['helmknop'],syn:['meeldraad','meeldraden','helmdraad','helmdraden','mannelijk voortplantingsorgaan','mannelijk deel van de bloem'],procLink:null,
+ intro:['Een meeldraad is het mannelijke deel van een bloem. Bovenop zit een geel knopje met stuifmeel. Klik op het knopje om in te zoomen.',
+  'Een meeldraad is het mannelijke voortplantingsorgaan van een bloem. Hij bestaat uit een dunne helmdraad met daarop een helmknop. Klik op de helmknop en zoom in om te zien waar het stuifmeel zit.',
+  'Een meeldraad bestaat uit een helmdraad en een helmknop met vier helmhokjes. In de helmhokjes ontstaan stuifmeelkorrels. Als de helmknop rijp is, springt hij open en komt het stuifmeel vrij.'],
+ goals:[['Je kunt een meeldraad aanwijzen.','Je kunt zeggen dat in een meeldraad stuifmeel ontstaat.'],
+  ['Je kunt de helmdraad en de helmknop aanwijzen en hun functie noemen.','Je kunt uitleggen dat de meeldraad het mannelijke voortplantingsorgaan is.'],
+  ['Je kunt de bouw van een meeldraad beschrijven: helmdraad, helmknop en helmhokjes.','Je kunt uitleggen hoe stuifmeel vrijkomt en aan een insect blijft hangen.']],
+ th:[P('Een '+T('meeldraad')+' is een dun steeltje met een geel knopje erop.','In dat knopje zit '+T('stuifmeel')+'. Stuifmeel is een geel poeder van heel kleine korrels.','Meeldraden zijn de mannelijke delen van de bloem.'),
+  P('Een '+T('meeldraad')+' is het mannelijke voortplantingsorgaan van een bloem.')+UL([T('Helmdraad')+': het dunne steeltje. Het houdt de helmknop omhoog.',T('Helmknop')+': het knopje bovenop. Hierin ontstaan de '+T('stuifmeelkorrels')+'.'])+P('Een insect dat nectar komt halen, strijkt langs de helmknoppen. Daarbij blijft stuifmeel aan het insect hangen.'),
+  P('Een '+T('meeldraad')+' bestaat uit een '+T('helmdraad')+' en een '+T('helmknop')+'. De helmknop heeft twee helften met elk twee '+T('helmhokjes')+'. In de helmhokjes ontstaan de '+T('stuifmeelkorrels')+'.','Is het stuifmeel rijp, dan droogt de wand van de helmknop uit en scheurt hij open. Het stuifmeel komt vrij.','Bij insectenbloemen is stuifmeel vaak kleverig of ruw. Zo blijft het aan de haren van een insect hangen.')],
+ deep:'In één helmknop kunnen duizenden stuifmeelkorrels zitten. Mensen met hooikoorts reageren op stuifmeel, vooral op het lichte stuifmeel van windbloemen zoals grassen en berken. Dat zweeft in grote hoeveelheden door de lucht.',
+ ex:[{t:'point',q:'Klik op de helmknop.',target:'helmknop',why:'De helmknop is het gele, langwerpige deel bovenop de meeldraad.'},
+  MC('Wat ontstaat er in de helmknop?',['Stuifmeelkorrels','Eicellen','Nectar','Zaden'],0,['Goed.','Eicellen liggen in de zaadbeginsels, in het vruchtbeginsel van de stamper.','Nectar komt uit nectarklieren onderin de bloem.','Zaden ontstaan uit zaadbeginsels in het vruchtbeginsel.']),
+  {t:'match',q:'Koppel het deel van de meeldraad aan de functie.',pairs:[['Helmdraad','Houdt de helmknop omhoog','Zo steekt de helmknop uit en strijkt een insect er makkelijk langs.'],['Helmknop','Hierin ontstaan stuifmeelkorrels','De stuifmeelkorrels liggen in de helmhokjes.']],min:2}],
+ toets:[MC('Welke uitspraak over een meeldraad is juist?',['Een meeldraad is een mannelijk voortplantingsorgaan','Een meeldraad is een vrouwelijk voortplantingsorgaan','In een meeldraad ontstaan eicellen','Een meeldraad maakt nectar'],0,['Goed.','Het vrouwelijke voortplantingsorgaan is de stamper.','Eicellen ontstaan in de zaadbeginsels.','Nectar komt uit de nectarklieren.']),
+  MC('Uit welke twee delen bestaat een meeldraad?',['Helmdraad en helmknop','Stempel en stijl','Kelkblad en kroonblad','Vruchtbeginsel en zaadbeginsel'],0,['Goed.','Stempel en stijl horen bij de stamper.','Dat zijn de buitenste bloemdelen.','Die horen bij de stamper.'],{min:2})]},
+helmknop:{name:'Helmknop en stuifmeel',lv:'organen',world:'meeldraad',parent:'meeldraad',core:1,syn:['helmknop','helmknoppen','helmhokje','helmhokjes','stuifmeel','stuifmeelkorrel','stuifmeelkorrels','pollen','stuifmeelzak'],
+ intro:['De helmknop is hier doorgesneden. Je ziet vier hokjes vol stuifmeelkorrels.',
+  'De helmknop is hier dwars doorgesneden. Binnenin zie je vier helmhokjes. Daarin ontstaan de stuifmeelkorrels.',
+  'Een dwarsdoorsnede van de helmknop: vier helmhokjes, twee in elke helft, vol stuifmeelkorrels. Elke stuifmeelkorrel bevat een mannelijke voortplantingscel.'],
+ goals:[['Je kunt zeggen waar stuifmeel ontstaat.','Je kunt stuifmeelkorrels aanwijzen.'],
+  ['Je kunt uitleggen dat stuifmeelkorrels ontstaan in de helmhokjes van de helmknop.','Je kunt beschrijven hoe stuifmeel vrijkomt.'],
+  ['Je kunt de bouw van een helmknop beschrijven.','Je kunt uitleggen dat een stuifmeelkorrel een mannelijke voortplantingscel bevat.','Je kunt verschillen noemen tussen stuifmeel van insectenbloemen en van windbloemen.']],
+ th:[P('In de helmknop zitten heel veel '+T('stuifmeelkorrels')+'. Samen vormen ze een geel poeder: '+T('stuifmeel')+'.','Een insect neemt stuifmeel mee naar een andere bloem. Zo kan daar een zaad ontstaan.'),
+  P('De '+T('helmknop')+' heeft vier '+T('helmhokjes')+'. Daarin ontstaan de '+T('stuifmeelkorrels')+'.','Als het stuifmeel rijp is, gaat de helmknop open. Het stuifmeel komt vrij.','In een stuifmeelkorrel zit een mannelijke voortplantingscel.','Komt stuifmeel op de stempel van een stamper, dan heet dat '+T('bestuiving')+'.'),
+  P('De dwarsdoorsnede laat zien dat de '+T('helmknop')+' uit twee helften bestaat, elk met twee '+T('helmhokjes')+'. In de helmhokjes ontstaan '+T('stuifmeelkorrels')+'.','Een rijpe helmknop springt open langs een naad tussen de hokjes. Elke stuifmeelkorrel heeft een stevige wand en bevat een mannelijke voortplantingscel.','Stuifmeel van insectenbloemen is vaak groot, ruw of kleverig. Stuifmeel van windbloemen is klein, glad en licht, zodat het ver kan waaien.')],
+ deep:'De wand van een stuifmeelkorrel is zo stevig dat stuifmeel duizenden jaren bewaard kan blijven in veen of op de bodem van een meer. Onderzoekers tellen die oude korrels onder de microscoop. Zo zien ze welke planten vroeger in een gebied groeiden.',
+ ex:[MC('Waar ontstaan stuifmeelkorrels?',['In de helmhokjes van de helmknop','In de helmdraad','In het vruchtbeginsel','In de nectarklieren'],0,['Goed.','De helmdraad is alleen het steeltje.','In het vruchtbeginsel liggen de zaadbeginsels.','Nectarklieren maken nectar.']),
+  MC('Hoeveel helmhokjes heeft deze helmknop?',['Vier','Eén','Twee','Acht'],0,['Goed: twee in elke helft.','Kijk nog eens naar de doorsnede.','Elke helft heeft er twee.','Tel de ronde hokjes in de doorsnede.'],{min:2}),
+  {t:'open',q:'Stuifmeel van een insectenbloem is vaak kleverig. Leg uit waarom dat handig is voor de plant.',keys:[{l:'blijft aan het insect plakken',w:['plak','blijft','haren','vast']},{l:'komt zo bij een andere bloem / bestuiving',w:['andere bloem','bestuiv','stempel']}],model:'Kleverig stuifmeel blijft aan de haren van een insect hangen. Het insect neemt het mee naar een andere bloem. Daar kan het op de stempel komen: bestuiving.',min:2}],
+ toets:[MC('Wat zit er in een stuifmeelkorrel?',['Een mannelijke voortplantingscel','Een eicel','Een zaad','Nectar'],0,['Goed.','Een eicel ligt in een zaadbeginsel.','Een zaad ontstaat pas na de bevruchting, uit een zaadbeginsel.','Nectar komt uit nectarklieren.']),
+  MC('Welk stuifmeel past bij een windbloem?',['Klein, glad en licht','Groot en kleverig','Ruw met haakjes','Een windbloem heeft geen stuifmeel'],0,['Goed: licht stuifmeel kan ver waaien.','Kleverig stuifmeel past bij insectenbloemen.','Haakjes helpen om aan een insect te blijven hangen.','Ook windbloemen hebben meeldraden met stuifmeel.'],{min:3})]},
+stamper:{name:'Stamper',lv:'organen',world:'stamper',parent:'bloem',core:1,rel:['vruchtbeginsel'],syn:['stamper','stampers','stempel','stijl','vrouwelijk voortplantingsorgaan','vrouwelijk deel van de bloem','stuifmeelbuis'],
+ intro:['De stamper is het vrouwelijke deel van een bloem. Onderin zit het vruchtbeginsel. Daaruit kan een vrucht groeien. Klik op het vruchtbeginsel om erin te kijken.',
+  'De stamper is het vrouwelijke voortplantingsorgaan. Bovenaan zit de stempel, dan de stijl en onderaan het vruchtbeginsel. Klik op het vruchtbeginsel en zoom in.',
+  'De stamper bestaat uit stempel, stijl en vruchtbeginsel. De kleverige stempel vangt stuifmeel op. Door de stijl groeit daarna een stuifmeelbuis naar de zaadbeginsels in het vruchtbeginsel.'],
+ goals:[['Je kunt de stamper en het vruchtbeginsel aanwijzen.','Je kunt zeggen dat de stamper het vrouwelijke deel van de bloem is.'],
+  ['Je kunt stempel, stijl en vruchtbeginsel aanwijzen en hun functie beschrijven.','Je kunt uitleggen wat bestuiving is.'],
+  ['Je kunt de bouw van de stamper verbinden met bestuiving en bevruchting.','Je kunt beschrijven welke weg de stuifmeelbuis aflegt.']],
+ th:[P('De '+T('stamper')+' staat in het midden van de bloem. Het is het vrouwelijke deel.','De bovenkant van de stamper is plakkerig. Stuifmeel blijft daar vastzitten. Dat heet '+T('bestuiving')+'.','Onderin zit het '+T('vruchtbeginsel')+'. Daaruit kan later een vrucht met zaden groeien.'),
+  P('De '+T('stamper')+' is het vrouwelijke voortplantingsorgaan. Hij bestaat uit drie delen:')+UL([T('Stempel')+': de kleverige bovenkant. Hier blijft stuifmeel aan plakken.',T('Stijl')+': het steeltje tussen stempel en vruchtbeginsel.',T('Vruchtbeginsel')+': het dikke deel onderaan. Hierin liggen de '+T('zaadbeginsels')+'.'])+P('Komt stuifmeel op de stempel, dan heet dat '+T('bestuiving')+'. Na de bevruchting groeit het vruchtbeginsel uit tot een '+T('vrucht')+'.'),
+  P('De '+T('stamper')+' bestaat uit '+T('stempel')+', '+T('stijl')+' en '+T('vruchtbeginsel')+'. De stempel is kleverig of behaard en vangt stuifmeel op: '+T('bestuiving')+'.','Na de bestuiving groeit uit een stuifmeelkorrel een '+T('stuifmeelbuis')+' door de stijl naar een '+T('zaadbeginsel')+'. Daar versmelt de kern van de mannelijke voortplantingscel met de kern van de '+T('eicel')+': '+T('bevruchting')+'.','Daarna groeit het zaadbeginsel uit tot een '+T('zaad')+' en het vruchtbeginsel tot een '+T('vrucht')+'.')],
+ deep:'Veel planten voorkomen dat ze zichzelf bestuiven. Bij sommige soorten zijn de meeldraden rijp voordat de stempel van dezelfde bloem klaar is. Andere planten herkennen hun eigen stuifmeel: daaruit groeit op de stempel dan geen stuifmeelbuis. Zo ontstaat vaker kruisbestuiving, met meer variatie in de nakomelingen.',
+ ex:[{t:'point',q:'Klik op het vruchtbeginsel.',target:'vruchtbeginsel',why:'Het vruchtbeginsel is het dikke, bolle deel onderaan de stamper.'},
+  {t:'match',q:'Koppel het deel van de stamper aan de functie.',pairs:[['Stempel','Vangt stuifmeel op','De stempel is kleverig.'],['Stijl','Verbindt stempel en vruchtbeginsel','Door de stijl groeit later de stuifmeelbuis.'],['Vruchtbeginsel','Bevat de zaadbeginsels','Hieruit groeit de vrucht.']],min:2},
+  {t:'order',q:'Zet de delen van de stamper in volgorde, van boven naar beneden.',items:['Stempel','Stijl','Vruchtbeginsel'],why:'Bovenaan de kleverige stempel, dan de stijl en onderaan het vruchtbeginsel.',min:2},
+  MC('Wat is bestuiving?',['Stuifmeel komt op de stamper (de stempel)','Een eicel versmelt met een mannelijke voortplantingscel','Een zaad gaat groeien','Een insect drinkt nectar'],0,['Goed.','Dat is bevruchting. Die komt na de bestuiving.','Dat is kieming.','Het insect kan wel stuifmeel meenemen, maar bestuiving is het moment dat stuifmeel op de stempel komt.'])],
+ toets:[MC('Welk deel van de stamper groeit uit tot een vrucht?',['Het vruchtbeginsel','De stempel','De stijl','Een kroonblad'],0,['Goed.','De stempel verdroogt na de bloei.','De stijl verdroogt ook.','Kroonbladen vallen af en horen niet bij de stamper.']),
+  MC('Waardoor groeit de stuifmeelbuis naar het zaadbeginsel?',['Door de stijl','Door de helmdraad','Door de bloemsteel','Door een kroonblad'],0,['Goed: van de stempel door de stijl naar het vruchtbeginsel.','De helmdraad hoort bij de meeldraad.','De stuifmeelbuis groeit vanaf de stempel naar beneden, niet door de steel.','Kroonbladen horen niet bij de stamper.'],{min:3})]},
+vruchtbeginsel:{name:'Vruchtbeginsel',lv:'organen',world:'stamper',parent:'stamper',core:1,rel:['zaadbeginsel'],syn:['vruchtbeginsel','vruchtbeginsels','vrucht','vruchten','vruchtwand','zaad','zaden'],
+ intro:['Het vruchtbeginsel is hier doorgesneden. Binnenin liggen kleine bolletjes. Daaruit groeien later de zaden.',
+  'Het vruchtbeginsel is hier in de lengte doorgesneden. In de holtes liggen zaadbeginsels. Klik op een zaadbeginsel en zoom in.',
+  'In deze lengtedoorsnede zie je de wand van het vruchtbeginsel, de holtes en de zaadbeginsels. Die zitten met een steeltje vast aan het middenschot. Na de bevruchting wordt de wand de vruchtwand en wordt elk bevrucht zaadbeginsel een zaad.'],
+ goals:[['Je kunt zeggen dat uit het vruchtbeginsel een vrucht groeit.','Je kunt zeggen dat uit de bolletjes in het vruchtbeginsel zaden groeien.'],
+  ['Je kunt zaadbeginsels aanwijzen in het vruchtbeginsel.','Je kunt uitleggen wat er na de bevruchting met het vruchtbeginsel en de zaadbeginsels gebeurt.'],
+  ['Je kunt de bouw van het vruchtbeginsel beschrijven.','Je kunt uitleggen waarom een vrucht veel zaden kan bevatten.']],
+ th:[P('Het '+T('vruchtbeginsel')+' is het dikke deel onderaan de stamper.','Binnenin zitten kleine bolletjes. Daaruit groeien later de '+T('zaden')+'.','Het vruchtbeginsel zelf groeit uit tot een '+T('vrucht')+'. Denk aan een appel of een tomaat: de zaden zitten in de vrucht.'),
+  P('In het '+T('vruchtbeginsel')+' liggen één of meer '+T('zaadbeginsels')+'. In elk zaadbeginsel ligt een vrouwelijke voortplantingscel.','Na de '+T('bevruchting')+' groeit elk zaadbeginsel uit tot een '+T('zaad')+'. Het vruchtbeginsel groeit uit tot een '+T('vrucht')+' om de zaden heen.'),
+  P('Het '+T('vruchtbeginsel')+' heeft een stevige wand en binnenin holtes. De '+T('zaadbeginsels')+' zitten met een steeltje vast aan de binnenkant, hier aan het middenschot.','In elk zaadbeginsel ligt een '+T('eicel')+'. Elke eicel wordt bevrucht via een eigen stuifmeelbuis, dus voor elk zaad is een stuifmeelkorrel nodig.','Na de bevruchting wordt de wand van het vruchtbeginsel de '+T('vruchtwand')+' en wordt elk bevrucht zaadbeginsel een '+T('zaad')+'. Zo kan één vrucht veel zaden bevatten.')],
+ deep:'Niet alles wat wij in de keuken een vrucht noemen, is dat ook biologisch, en andersom. Een tomaat, paprika en komkommer zijn biologisch vruchten: ze groeien uit een vruchtbeginsel en bevatten zaden. Bij een aardbei zijn de kleine pitjes op de buitenkant de eigenlijke vruchtjes. Het rode, sappige deel is uitgegroeide bloembodem.',
+ ex:[{t:'point',q:'Klik op een zaadbeginsel.',target:'zaadbeginsel',why:'De zaadbeginsels zijn de lichte bolletjes in de holtes van het vruchtbeginsel.',min:2},
+  MC('Wat groeit uit tot een zaad?',['Een zaadbeginsel','Het vruchtbeginsel','De stempel','Een kroonblad'],0,['Goed.','Het vruchtbeginsel wordt de vrucht.','De stempel verdroogt na de bloei.','Kroonbladen vallen af.']),
+  {t:'match',q:'Wat wordt waaruit na de bevruchting?',pairs:[['Vruchtbeginsel','Vrucht','De wand van het vruchtbeginsel wordt de vruchtwand.'],['Zaadbeginsel','Zaad','Elk bevrucht zaadbeginsel wordt een zaad.']],min:2},
+  {t:'open',q:'In een tomaat zitten veel zaden. Wat zegt dat over het vruchtbeginsel van de tomatenbloem?',keys:[{l:'er zaten veel zaadbeginsels in',w:['zaadbeginsel']},{l:'elk zaadbeginsel is bevrucht',w:['bevrucht','stuifmeel']}],model:'Het vruchtbeginsel bevatte veel zaadbeginsels. Elk zaadbeginsel dat bevrucht is, is uitgegroeid tot een zaad.',min:2}],
+ toets:[MC('Wat wordt het vruchtbeginsel na de bevruchting?',['Een vrucht','Een zaad','Een bloem','Een stempel'],0,['Goed.','Een zaad groeit uit een zaadbeginsel.','Een bloem wordt juist kleiner: kroonbladen vallen af.','De stempel is een ander deel van de stamper.']),
+  MC('Een vrucht bevat 12 zaden. Hoeveel eicellen zijn er minstens bevrucht?',['12','1','6','24'],0,['Goed: elk zaad ontstaat uit een bevruchte eicel in een zaadbeginsel.','Eén bevruchting levert één zaad op.','Elk zaad heeft een eigen bevruchte eicel nodig.','Eén eicel per zaad is genoeg.'],{min:3})]},
+zaadbeginsel:{name:'Zaadbeginsel',lv:'organen',world:'zaadbeginsel',parent:'vruchtbeginsel',core:1,syn:['zaadbeginsel','zaadbeginsels','eicel','eicellen','eicel plant','vrouwelijke voortplantingscel','bevruchting','zaadhuid','kiem'],
+ intro:['Een zaadbeginsel van dichtbij, doorgesneden. Uit een zaadbeginsel groeit na de bevruchting een zaad.',
+  'Een zaadbeginsel is een klein bolletje in het vruchtbeginsel. Het is hier doorgesneden. Binnenin ligt de vrouwelijke voortplantingscel.',
+  'In het doorgesneden zaadbeginsel zie je de beschermende lagen, een kleine opening aan de onderkant en daarbinnen de eicel met haar kern. Door die opening groeit de stuifmeelbuis naar binnen.'],
+ goals:[['Je kunt zeggen dat uit een zaadbeginsel een zaad groeit.'],
+  ['Je kunt uitleggen waar het zaadbeginsel ligt en wat erin zit.','Je kunt uitleggen wat er bij de bevruchting gebeurt.'],
+  ['Je kunt de eicel en haar kern aanwijzen in het zaadbeginsel.','Je kunt beschrijven hoe de stuifmeelbuis de eicel bereikt en wat er bij de bevruchting gebeurt.']],
+ th:[P('Een '+T('zaadbeginsel')+' is een heel klein bolletje. Het ligt in het vruchtbeginsel.','Als er stuifmeel op de stamper is gekomen, kan het zaadbeginsel groeien tot een '+T('zaad')+'.','Uit een zaad kan weer een nieuwe plant groeien.'),
+  P('Een '+T('zaadbeginsel')+' zit met een steeltje vast in het vruchtbeginsel. Om het zaadbeginsel zitten beschermende lagen.','Binnenin ligt de vrouwelijke voortplantingscel.','Bij de '+T('bevruchting')+' versmelt de kern van een mannelijke voortplantingscel uit een stuifmeelkorrel met de kern van deze vrouwelijke voortplantingscel. Daarna groeit het zaadbeginsel uit tot een '+T('zaad')+'.'),
+  P('Het '+T('zaadbeginsel')+' heeft beschermende lagen met aan de onderkant een kleine opening. Binnenin ligt een holte met de '+T('eicel')+', dicht bij die opening.','Na de bestuiving groeit een '+T('stuifmeelbuis')+' door de stijl en door de opening naar de eicel. De kern van de mannelijke voortplantingscel versmelt met de '+T('kern')+' van de eicel: '+T('bevruchting')+'.','Uit de bevruchte eicel groeit een '+T('kiem')+'. De beschermende lagen worden de '+T('zaadhuid')+'.')],
+ deep:'Bij bloemplanten vindt een dubbele bevruchting plaats. In de stuifmeelbuis zitten twee mannelijke kernen. De ene versmelt met de eicel en wordt de kiem. De andere versmelt met twee kernen in het midden van de holte. Daaruit ontstaat reservevoedsel voor de kiem: het kiemwit. Bij een graankorrel is dat het meel.',
+ ex:[MC('Wat groeit er na de bevruchting uit een zaadbeginsel?',['Een zaad','Een vrucht','Een bloem','Stuifmeel'],0,['Goed.','Een vrucht groeit uit het vruchtbeginsel.','Uit een zaad kan later een plant met bloemen groeien.','Stuifmeel ontstaat in de helmknop.']),
+  {t:'order',q:'Zet in de goede volgorde.',items:['Stuifmeel komt op de stempel (bestuiving)','Een stuifmeelbuis groeit door de stijl','De stuifmeelbuis bereikt het zaadbeginsel','De kernen versmelten (bevruchting)','Het zaadbeginsel groeit uit tot een zaad'],why:'Eerst bestuiving. Dan groeit de stuifmeelbuis naar het zaadbeginsel. Daarna volgen de bevruchting en de groei van het zaad.',min:2},
+  {t:'open',q:'Leg het verschil uit tussen bestuiving en bevruchting.',keys:[{l:'bestuiving: stuifmeel op de stempel',w:['stempel']},{l:'bevruchting: kernen versmelten / eicel',w:['versmelt','eicel','kern']}],model:'Bij bestuiving komt stuifmeel op de stempel. Bij bevruchting versmelt de kern van de mannelijke voortplantingscel met de kern van de eicel in het zaadbeginsel.',min:2}],
+ toets:[MC('Waar ligt een zaadbeginsel?',['In het vruchtbeginsel','In de helmknop','In de stempel','In een kelkblad'],0,['Goed.','In de helmknop ontstaat stuifmeel.','De stempel vangt stuifmeel op.','Een kelkblad beschermt de knop.']),
+  MC('Wat is bevruchting bij een bloem?',['De kern van een mannelijke voortplantingscel versmelt met de kern van de eicel','Stuifmeel komt op de stempel','Een insect drinkt nectar','Het vruchtbeginsel groeit uit tot een vrucht'],0,['Goed.','Dat is bestuiving.','Daarbij kan het insect stuifmeel meenemen, maar dat is geen bevruchting.','Dat gebeurt pas ná de bevruchting.'],{min:3})]}
+});
+Object.assign(INFO,{bloem:{look:['Je ziet een insectenbloem op een bloemsteel. Het voorste kroonblad is doorzichtig, zodat je de meeldraden en de stamper ziet. Onderin liggen kleine gele nectarklieren.','De kelkbladen zijn groen, de kroonbladen roze. De meeldraden hebben gele helmknoppen; de stamper in het midden is groen.'],
+  cmp:'Een bloem werkt als een winkel met een opvallende etalage: kleur en geur lokken klanten (insecten), en de nectar is de beloning.',
+  life:'Kijk in de lente in een tulp of een appelbloesem: je ziet de meeldraden met geel stuifmeel en de stamper in het midden.',
+  err:'Een bloem is geen versiering: het is het voortplantingsorgaan van de plant.',
+  terms:[['kelkblad','groen blaadje dat de knop beschermt',1],['kroonblad','gekleurd blad dat insecten lokt',1],['meeldraad','mannelijk deel van de bloem',1],['stamper','vrouwelijk deel van de bloem',1],['nectar','zoet sap dat insecten lokt',1],['bloemkelk','alle kelkbladen samen',2],['bloemkroon','alle kroonbladen samen',2],['bloembodem','verbreed uiteinde van de bloemsteel waarop alle bloemdelen staan',3],['tweeslachtig','met meeldraden én een stamper in één bloem',3]]},
+ meeldraad:{look:['Je ziet één meeldraad, sterk vergroot: een lange, lichtgroene helmdraad met bovenop een gele helmknop.','De helmknop bestaat uit vier langwerpige delen naast elkaar: de helmhokjes.'],
+  cmp:'Een meeldraad is als een strooibus op een stokje: de stok houdt hem omhoog, uit de bus komt het poeder.',
+  life:'Wrijf met je vinger langs de meeldraden van een lelie: je vinger wordt geel of oranje van het stuifmeel.',
+  err:'Stuifmeel is geen zaad. Een stuifmeelkorrel bevat een mannelijke voortplantingscel.',
+  terms:[['meeldraad','mannelijk voortplantingsorgaan van een bloem',1],['stuifmeel','poeder van stuifmeelkorrels',1],['helmdraad','steeltje van de meeldraad',2],['helmknop','knopje van de meeldraad waarin stuifmeel ontstaat',2],['helmhokje','holte in de helmknop waarin stuifmeelkorrels ontstaan',3]]},
+ helmknop:{look:['De helmknop is dwars doorgesneden. Je kijkt op het snijvlak: vier ronde helmhokjes, twee in elke helft.','In de hokjes liggen de gele stuifmeelkorrels. Een paar korrels liggen los bovenop.'],
+  cmp:'Een helmknop is als een peperbus met vier vakjes. Als hij rijp is, gaan de vakjes open.',
+  life:'Bij hooikoorts in de lente reageer je op stuifmeelkorrels in de lucht.',
+  err:'Stuifmeelkorrels groeien niet zelf uit tot een plant. Ze zijn nodig voor de bevruchting van een eicel.',
+  terms:[['stuifmeelkorrel','korrel met een mannelijke voortplantingscel',1],['helmknop','knopje van de meeldraad',2],['helmhokje','holte in de helmknop met stuifmeelkorrels',2],['bestuiving','stuifmeel komt op de stempel',2]]},
+ stamper:{look:['Je ziet de stamper, los van de rest van de bloem. Bovenaan zit de stempel met twee lobben, dan de lange stijl en onderaan het bolle vruchtbeginsel.','Onder het vruchtbeginsel zie je nog een stukje bloembodem met de aanzet van de kelkbladen.'],
+  cmp:'De stamper is als een fles met een plakkerige dop: op de dop blijft stuifmeel plakken, door de hals groeit de stuifmeelbuis naar de bodem.',
+  life:'Bij een appel zie je aan de onderkant soms nog de restjes van de kelkbladen en meeldraden: daar zat de bloem.',
+  err:'De stempel is iets anders dan de stamper: de stempel is alleen de bovenkant van de stamper.',
+  terms:[['stamper','vrouwelijk voortplantingsorgaan van een bloem',1],['vruchtbeginsel','onderste deel van de stamper; wordt de vrucht',1],['bestuiving','stuifmeel komt op de stempel',1],['stempel','kleverige bovenkant van de stamper',2],['stijl','steeltje tussen stempel en vruchtbeginsel',2],['stuifmeelbuis','buisje dat uit een stuifmeelkorrel naar het zaadbeginsel groeit',3]]},
+ vruchtbeginsel:{look:['Het vruchtbeginsel is in de lengte doorgesneden. Binnen de groene wand zie je twee blauwige holtes met een middenschot ertussen.','Aan het middenschot hangen de zaadbeginsels: lichte bolletjes met een roze stipje.'],
+  cmp:'Een vruchtbeginsel is als een eierdoos: in de vakjes liggen de zaadbeginsels, die later de zaden worden.',
+  life:'Snijd een paprika of tomaat door: de zaden zitten vast aan de binnenkant, net als de zaadbeginsels hier.',
+  err:'Uit het vruchtbeginsel groeit de vrucht, niet het zaad. Zaden groeien uit de zaadbeginsels.',
+  terms:[['vruchtbeginsel','deel van de stamper waaruit de vrucht groeit',1],['vrucht','uitgegroeid vruchtbeginsel met zaden',1],['zaadbeginsel','bolletje in het vruchtbeginsel; wordt na bevruchting een zaad',2],['vruchtwand','wand van de vrucht, gegroeid uit de wand van het vruchtbeginsel',3]]},
+ zaadbeginsel:{look:['Het zaadbeginsel is doorgesneden. Om de holte liggen beschermende lagen van kleine cellen. Aan de onderkant zit een opening.','In de blauwige holte ligt vlak bij de opening de eicel (roze) met haar kern. Linksboven zit het steeltje vast aan het vruchtbeginsel.'],
+  cmp:'Een zaadbeginsel is als een kamer met een smalle deur: door de deur (de opening) komt de stuifmeelbuis binnen bij de eicel.',
+  life:'Elk zaadje in een vrucht, zoals een pit in een appel, was eerst een zaadbeginsel.',
+  err:'Het zaadbeginsel is niet hetzelfde als de eicel: de eicel is één cel ín het zaadbeginsel.',
+  terms:[['zaadbeginsel','wordt na de bevruchting een zaad',1],['bevruchting','kern van een mannelijke voortplantingscel versmelt met de kern van de eicel',2],['eicel','vrouwelijke voortplantingscel in het zaadbeginsel',3],['zaadhuid','beschermende laag om het zaad, gegroeid uit de lagen van het zaadbeginsel',3],['kiem','jong plantje in het zaad',3]]}});
+Object.assign(ICONX,{bloem:'<path d="M25 46V30" stroke="#5f9e3f" stroke-width="3"/><path d="M25 30C14 30 8 20 9 8c6 2 10 8 11 14 1-8 3-14 5-17 2 3 4 9 5 17 1-6 5-12 11-14 1 12-5 22-16 22z" fill="#e46aa8"/><circle cx="25" cy="18" r="3" fill="#f2c53d"/>',
+ meeldraad:'<path d="M26 46C26 34 24 24 22 16" stroke="#cfe08f" stroke-width="3" fill="none"/><ellipse cx="20" cy="11" rx="6" ry="10" fill="#f2c53d" transform="rotate(-20 20 11)"/>',
+ helmknop:'<g fill="#e9a83a"><circle cx="17" cy="17" r="9"/><circle cx="33" cy="17" r="9"/><circle cx="17" cy="33" r="9"/><circle cx="33" cy="33" r="9"/></g><g fill="#f8e7a0"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="17" r="6"/><circle cx="17" cy="33" r="6"/><circle cx="33" cy="33" r="6"/></g><g fill="#e0b92e"><circle cx="15" cy="16" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="31" cy="16" r="2"/><circle cx="35" cy="19" r="2"/><circle cx="15" cy="32" r="2"/><circle cx="19" cy="35" r="2"/><circle cx="31" cy="32" r="2"/><circle cx="35" cy="35" r="2"/></g>',
+ stamper:'<ellipse cx="25" cy="36" rx="10" ry="10" fill="#8cc84b"/><rect x="23" y="10" width="4" height="20" fill="#9fd35a"/><ellipse cx="25" cy="8" rx="8" ry="4" fill="#b5dd6a"/>',
+ vruchtbeginsel:'<ellipse cx="25" cy="26" rx="16" ry="20" fill="#9fcf5f"/><ellipse cx="25" cy="26" rx="12" ry="16" fill="#ecea9a"/><rect x="13" y="14" width="10" height="24" rx="5" fill="#a9bde0"/><rect x="27" y="14" width="10" height="24" rx="5" fill="#a9bde0"/><g fill="#f3edc0"><circle cx="19" cy="20" r="3"/><circle cx="19" cy="30" r="3"/><circle cx="31" cy="20" r="3"/><circle cx="31" cy="30" r="3"/></g>',
+ zaadbeginsel:'<ellipse cx="26" cy="24" rx="15" ry="19" fill="#f6eea8"/><ellipse cx="26" cy="26" rx="7" ry="11" fill="#aab9dc"/><circle cx="26" cy="33" r="4" fill="#e7a3c4"/><circle cx="26" cy="34" r="1.8" fill="#a23b7a"/><path d="M23 43h6" stroke="#0e1a26" stroke-width="2"/>'});
+function infoBlocks(id,tr,part){const I=INFO[id];if(!I)return'';const k=tr>=2?1:0;
  if(part==='intro')return I.life?`<div class="life"><h3>Waarom leer je dit?</h3><p>${I.life}</p></div>`:'';
  const terms=I.terms.filter(t=>tr>=t[2]&&(!t[3]||(t[3]===3?FS()>=1:t[3]===2?FS()===2:isVwo())));
  return `<h3>Hoe ziet het eruit?</h3><p>${I.look[0]}</p>${k?`<p>${I.look[1]}</p>`:''}`
@@ -1399,9 +1562,11 @@ const CUR={basis:{1:BASE,2:BASE.concat(['chromosoom','gen']),3:BASE,4:BASE},
  gt:{1:BASE.concat(['chromosoom','dna','gen','basenparen']),2:BASE.concat(['chromosoom','dna','gen','mitochondrion']),3:BASE.concat(ERF),4:BASE.concat(ERF)},
  havo:{1:HV1,2:HV1.concat(['mitochondrion']),3:HV1.concat(['mitochondrion']),4:HV1.concat(['mitochondrion','ribosoom','er','golgi'],MEM),5:HV1.concat(['mitochondrion','ribosoom','er','golgi','nucleotide'],ATM,MEM,MOL)},
  vwo:{1:HV1,2:HV1.concat(['mitochondrion']),3:HV1.concat(['mitochondrion']),4:HV1.concat(['mitochondrion','ribosoom','er','golgi'],MEM),5:HV1.concat(['mitochondrion','ribosoom','er','golgi','nucleotide','nucleosoom'],ATM,MEM,MOL),6:HV1.concat(['mitochondrion','ribosoom','er','golgi','nucleotide','nucleosoom'],ATM,MEM,MOL)}};
+const FLW=['bloem','meeldraad','helmknop','stamper','vruchtbeginsel'];/* zaadbeginsel: niet voor basis (Bvj-leerdoelen) */
+function flowerRef(n,y){const N1={basis:'Bvj 1 vmbo-bk',kader:'Bvj 1 vmbo-kgt',gt:'Bvj 1 vmbo-t/havo',havo:'Bvj 1 havo/vwo',vwo:'Bvj 1 havo/vwo'}[n];if(y===1)return N1+', leerdoelen 6.1.1–6.4.7 (bloem, bestuiving, bevruchting)';if(y===4&&n==='basis')return'Bvj 4B, leerdoelen 7.4.2–7.5.3';if(y===4&&n==='kader')return'Bvj 4K, leerdoelen 8.4.2–8.5.2';if(y===4&&n==='gt')return'Bvj 4GT, leerdoelen 9.4.2–9.5.2';return'voorkennis '+N1+', thema 6'}
 const PL=['plantencel','celwand','vacuole','bladgroenkorrel'],PLT=PL.concat(['plastiden','plasmolyse']);
-for(const n in CUR)for(const y in CUR[n]){const a=CUR[n][y].concat(PL,['chloroplast','fotosynthese','bladmoes','huidmondje','bladorgaan','spier','spierweefsel','spiercel','bot','botweefsel','kraakbeen','armspieren']);if(n==='gt'||n==='havo'||n==='vwo'||(n==='kader'&&+y>=3))a.push('plastiden');if((n==='havo'||n==='vwo')&&+y>=4)a.push('plasmolyse');CUR[n][y]=a}
-function curriculum(p){if(!p)return BASE.concat(PL,['chloroplast','fotosynthese','bladmoes','huidmondje','bladorgaan','spier','spierweefsel','spiercel','bot','botweefsel','kraakbeen','armspieren']);return (CUR[p.niv]||{})[p.jaar]||BASE}
+for(const n in CUR)for(const y in CUR[n]){const a=CUR[n][y].concat(PL,['chloroplast','fotosynthese','bladmoes','huidmondje','bladorgaan','spier','spierweefsel','spiercel','bot','botweefsel','kraakbeen','armspieren'],FLW);if(n!=='basis')a.push('zaadbeginsel');if(n==='gt'||n==='havo'||n==='vwo'||(n==='kader'&&+y>=3))a.push('plastiden');if((n==='havo'||n==='vwo')&&+y>=4)a.push('plasmolyse');CUR[n][y]=a}
+function curriculum(p){if(!p)return BASE.concat(PL,['chloroplast','fotosynthese','bladmoes','huidmondje','bladorgaan','spier','spierweefsel','spiercel','bot','botweefsel','kraakbeen','armspieren','zaadbeginsel'],FLW);return (CUR[p.niv]||{})[p.jaar]||BASE}
 /* verwijzing naar methode/syllabus per profiel */
 function plantRef(id,n,y){const vw=n==='vwo',L=vw?'vwo':'havo';
  if(id==='plasmolyse')return (y===4?'':'voorkennis ')+`Bvj 4 ${L}, leerdoel 1.5.2 (syllabus M2.2)`;
@@ -1418,7 +1583,7 @@ function chloroRef(id,n,y){const L=n==='vwo'?'vwo':'havo';
  if(n==='gt')return y===1?'Bvj 1 vmbo-t/havo, leerdoelen 1.4.9 en 1.4.10':y===2?'Bvj 2 vmbo-t/havo, leerdoel 1.1.1':'voorkennis Bvj 2 vmbo-t/havo, 1.1.1';
  if(y===1)return'Bvj 1 havo/vwo, leerdoelen 1.5.11 en 1.5.12';if(y<=3)return`Bvj 2/3 ${L}, leerdoel 1.1.1`;if(y===4)return`voorkennis Bvj 2/3 ${L}, 1.1.1`;
  if(n==='havo')return id==='fotosynthese'?'Bvj 5 havo, thema 8, leerdoelen 8.1.1 en 8.3.1 (syllabus M2.3); lichtreactie en Calvincyclus als verdieping':'Bvj 5 havo, thema 8, leerdoelen 8.1.1 en 8.3.1 (syllabus M2.3)';return(y===5?'':'voorkennis ')+'Bvj 5 vwo, thema 9, leerdoelen 9.1.1 en 9.3.1 (syllabus M2.3)'}
-function refFor(id){const p=S.prof;if(!p)return'';const n=p.niv,y=p.jaar,b=BASE.includes(id);if(id==='chloroplast'||id==='fotosynthese')return chloroRef(id,n,y);if(id==='bot'||id==='botweefsel'||id==='kraakbeen'){if(n==='basis')return y===3?'Bvj 3B, leerdoel 4.2.1 (kraakbeenweefsel en beenweefsel)':y===4?'eindterm BI/K/8 (voorkennis Bvj 3B 4.2.1)':'syllabus BI/K/4 en BI/K/8';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoelen 5.1.3 en 5.2.1 (pijpbeen, kraakbeen- en beenweefsel)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.2.4 (bot en kraakbeen)`;return y===4?'eindterm BI/K/4 en BI/K/8':'voorkennis Bvj 1, 4.2.4'}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 4.2.4 en 4.2.5 (bouw van botten)';if(y===4)return'Bvj 4 '+(n==='vwo'?'vwo':'havo')+', leerdoel 1.2.2 (weefsels, tussencelstof)';return'voorkennis Bvj 1 havo/vwo 4.2.4'}if(id==='armspieren'){if(n==='basis')return y===3?'Bvj 3B, leerdoel 4.4.2 (buigspier, strekspier)':'syllabus BI/K/8 (bewegen)';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoel 5.4.1 (buigspier, strekspier)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.4.9 (strekspier, buigspier${n==='gt'?', antagonisten':''})`;return y===4?'eindterm BI/K/8':'voorkennis Bvj 1, 4.4.9'}if(y===1)return'Bvj 1 havo/vwo, leerdoel 4.4.9 (biceps, triceps, antagonisten)';if(n==='havo'&&y===4)return'Bvj 4 havo, leerdoel 5.6.2 (antagonist)';if(n==='vwo'&&y===5)return'Bvj 5 vwo, leerdoel 7.6.2 (antagonist)';return'voorkennis Bvj 1 havo/vwo 4.4.9'}if(id==='spier'||id==='spierweefsel'||id==='spiercel'){const sc=id==='spiercel';if(n==='basis')return y===3?'Bvj 3B, leerdoelen 4.4.1 en 4.4.2 (bouw en werking van spieren)':y===4?'eindterm BI/K/8 (voorkennis Bvj 3B 4.4.1)':'syllabus BI/K/8 (bewegen)';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoel 5.4.1 (bouw en werking van spieren)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.4.9 (werking van spieren)`;return y===4?'eindterm BI/K/8':'voorkennis Bvj 1, 4.4.9'}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 4.4.9 en 4.4.10 (bouw en werking van spieren)';if(n==='havo'&&y===4)return'Bvj 4 havo, leerdoelen 5.6.1 en 5.6.2 (spierweefsel, bouw en werking van spieren; SE)';if(n==='vwo'&&y===5)return'Bvj 5 vwo, thema 7, leerdoelen 7.6.1 en 7.6.2 (spierweefsel, bouw en werking van spieren)';if(n==='havo'&&y===5)return'voorkennis Bvj 4 havo 5.6';if(n==='vwo'&&y===6)return'voorkennis Bvj 5 vwo 7.6';return'voorkennis Bvj 1 havo/vwo 4.4.9'}if(id==='bladorgaan'){if(n==='basis')return'syllabus BI/K/4.5 (orgaan)'+(y===4?'; Bvj 4B: bladeren':'');if(n==='kader'||n==='gt'){const b=n==='kader'?'vmbo-kgt':'vmbo-t/havo';return y===1?`Bvj 1 ${b}, leerdoelen 2.2.3 en 2.2.4 (bladeren, vaatbundels)`:y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (bouw van bladeren)`:`voorkennis Bvj 1 ${b} 2.2.3 en 2.2.4`}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 2.2.3 en 2.2.4 (bladeren, vaatbundels)';if(y<=3)return'voorkennis Bvj 1 havo/vwo 2.2.3 en 2.2.4';if(y===4)return'Bvj 4 '+(n==='vwo'?'vwo':'havo')+', leerdoel 1.2.2 (weefsels en organen)';return n==='vwo'?'Bvj 5 vwo, thema 11 (bouw van het blad, transport)':'voorkennis Bvj 4 havo 1.2.2'}if(id==='huidmondje'){if(n==='basis')return'syllabus BI/K/6.3 (bladeren met huidmondjes)';if(n==='kader'||n==='gt')return y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (sluitcel); BI/K/6.3`:'syllabus BI/K/6.3 (bladeren met huidmondjes)';if(y===1)return'Bvj 1 havo/vwo, leerdoel 2.3.6 (huidmondjes)';if(y<=4)return'voorkennis Bvj 1 havo/vwo 2.3.6';return n==='vwo'?'Bvj 5 vwo, thema 11, leerdoel 11.2.2 (huidmondjes, sluitcellen)':'voorkennis Bvj 1 havo/vwo 2.3.6'}if(id==='bladmoes'){const L=n==='vwo'?'vwo':'havo';if(n==='basis')return'syllabus BI/K/4.5 (weefsel)'+(y===4?'; Bvj 4B: bladeren':'');if(n==='kader'||n==='gt'){const b=n==='kader'?'vmbo-kgt':'vmbo-t/havo';return y===1?`Bvj 1 ${b}, leerdoel 2.2.3 (bladmoes); syllabus BI/K/4.5`:y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (bouw van bladeren); BI/K/4.5`:`voorkennis Bvj 1 ${b} 2.2.3; syllabus BI/K/4.5 (weefsel)`}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 2.2.3 en 2.3.6 (bladmoes, weefsels)';if(y<=3)return`voorkennis Bvj 1 havo/vwo 2.2.3 en 2.3.6`;if(y===4)return'Bvj 4 '+L+', leerdoel 1.2.2 (weefsels, tussencelstof)';return n==='vwo'?'Bvj 5 vwo, thema 11 (11.1.1 vulweefsel, 11.2.2 huidmondjes)':'voorkennis Bvj 4 havo 1.2.2'}if(PLT.includes(id))return plantRef(id,n,y);
+function refFor(id){const p=S.prof;if(!p)return'';const n=p.niv,y=p.jaar,b=BASE.includes(id);if(FLW.includes(id)||id==='zaadbeginsel')return flowerRef(n,y);if(id==='chloroplast'||id==='fotosynthese')return chloroRef(id,n,y);if(id==='bot'||id==='botweefsel'||id==='kraakbeen'){if(n==='basis')return y===3?'Bvj 3B, leerdoel 4.2.1 (kraakbeenweefsel en beenweefsel)':y===4?'eindterm BI/K/8 (voorkennis Bvj 3B 4.2.1)':'syllabus BI/K/4 en BI/K/8';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoelen 5.1.3 en 5.2.1 (pijpbeen, kraakbeen- en beenweefsel)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.2.4 (bot en kraakbeen)`;return y===4?'eindterm BI/K/4 en BI/K/8':'voorkennis Bvj 1, 4.2.4'}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 4.2.4 en 4.2.5 (bouw van botten)';if(y===4)return'Bvj 4 '+(n==='vwo'?'vwo':'havo')+', leerdoel 1.2.2 (weefsels, tussencelstof)';return'voorkennis Bvj 1 havo/vwo 4.2.4'}if(id==='armspieren'){if(n==='basis')return y===3?'Bvj 3B, leerdoel 4.4.2 (buigspier, strekspier)':'syllabus BI/K/8 (bewegen)';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoel 5.4.1 (buigspier, strekspier)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.4.9 (strekspier, buigspier${n==='gt'?', antagonisten':''})`;return y===4?'eindterm BI/K/8':'voorkennis Bvj 1, 4.4.9'}if(y===1)return'Bvj 1 havo/vwo, leerdoel 4.4.9 (biceps, triceps, antagonisten)';if(n==='havo'&&y===4)return'Bvj 4 havo, leerdoel 5.6.2 (antagonist)';if(n==='vwo'&&y===5)return'Bvj 5 vwo, leerdoel 7.6.2 (antagonist)';return'voorkennis Bvj 1 havo/vwo 4.4.9'}if(id==='spier'||id==='spierweefsel'||id==='spiercel'){const sc=id==='spiercel';if(n==='basis')return y===3?'Bvj 3B, leerdoelen 4.4.1 en 4.4.2 (bouw en werking van spieren)':y===4?'eindterm BI/K/8 (voorkennis Bvj 3B 4.4.1)':'syllabus BI/K/8 (bewegen)';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoel 5.4.1 (bouw en werking van spieren)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.4.9 (werking van spieren)`;return y===4?'eindterm BI/K/8':'voorkennis Bvj 1, 4.4.9'}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 4.4.9 en 4.4.10 (bouw en werking van spieren)';if(n==='havo'&&y===4)return'Bvj 4 havo, leerdoelen 5.6.1 en 5.6.2 (spierweefsel, bouw en werking van spieren; SE)';if(n==='vwo'&&y===5)return'Bvj 5 vwo, thema 7, leerdoelen 7.6.1 en 7.6.2 (spierweefsel, bouw en werking van spieren)';if(n==='havo'&&y===5)return'voorkennis Bvj 4 havo 5.6';if(n==='vwo'&&y===6)return'voorkennis Bvj 5 vwo 7.6';return'voorkennis Bvj 1 havo/vwo 4.4.9'}if(id==='bladorgaan'){if(n==='basis')return'syllabus BI/K/4.5 (orgaan)'+(y===4?'; Bvj 4B: bladeren':'');if(n==='kader'||n==='gt'){const b=n==='kader'?'vmbo-kgt':'vmbo-t/havo';return y===1?`Bvj 1 ${b}, leerdoelen 2.2.3 en 2.2.4 (bladeren, vaatbundels)`:y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (bouw van bladeren)`:`voorkennis Bvj 1 ${b} 2.2.3 en 2.2.4`}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 2.2.3 en 2.2.4 (bladeren, vaatbundels)';if(y<=3)return'voorkennis Bvj 1 havo/vwo 2.2.3 en 2.2.4';if(y===4)return'Bvj 4 '+(n==='vwo'?'vwo':'havo')+', leerdoel 1.2.2 (weefsels en organen)';return n==='vwo'?'Bvj 5 vwo, thema 11 (bouw van het blad, transport)':'voorkennis Bvj 4 havo 1.2.2'}if(id==='huidmondje'){if(n==='basis')return'syllabus BI/K/6.3 (bladeren met huidmondjes)';if(n==='kader'||n==='gt')return y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (sluitcel); BI/K/6.3`:'syllabus BI/K/6.3 (bladeren met huidmondjes)';if(y===1)return'Bvj 1 havo/vwo, leerdoel 2.3.6 (huidmondjes)';if(y<=4)return'voorkennis Bvj 1 havo/vwo 2.3.6';return n==='vwo'?'Bvj 5 vwo, thema 11, leerdoel 11.2.2 (huidmondjes, sluitcellen)':'voorkennis Bvj 1 havo/vwo 2.3.6'}if(id==='bladmoes'){const L=n==='vwo'?'vwo':'havo';if(n==='basis')return'syllabus BI/K/4.5 (weefsel)'+(y===4?'; Bvj 4B: bladeren':'');if(n==='kader'||n==='gt'){const b=n==='kader'?'vmbo-kgt':'vmbo-t/havo';return y===1?`Bvj 1 ${b}, leerdoel 2.2.3 (bladmoes); syllabus BI/K/4.5`:y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (bouw van bladeren); BI/K/4.5`:`voorkennis Bvj 1 ${b} 2.2.3; syllabus BI/K/4.5 (weefsel)`}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 2.2.3 en 2.3.6 (bladmoes, weefsels)';if(y<=3)return`voorkennis Bvj 1 havo/vwo 2.2.3 en 2.3.6`;if(y===4)return'Bvj 4 '+L+', leerdoel 1.2.2 (weefsels, tussencelstof)';return n==='vwo'?'Bvj 5 vwo, thema 11 (11.1.1 vulweefsel, 11.2.2 huidmondjes)':'voorkennis Bvj 4 havo 1.2.2'}if(PLT.includes(id))return plantRef(id,n,y);
  const M={basis:{1:{base:'Bvj 1 vmbo-bk, leerdoel 2.5.10'},2:{base:'voorkennis Bvj 1 vmbo-bk, 2.5.10',chromosoom:'Bvj 2 vmbo-bk, leerdoel 5.2.3',gen:'Bvj 2 vmbo-bk, leerdoel 5.1.1'},3:{base:'Bvj 3B, leerdoel 1.4.1 (eindterm BI/K/4.2)'},4:{base:'eindterm BI/K/4.2 (voorkennis Bvj 3B, 1.4.1)'}},
   kader:{1:{base:'Bvj 1 vmbo-kgt, leerdoel 2.3.6',chromosoom:'Bvj 1 vmbo-kgt, leerdoel 2.4.8',dna:'Bvj 1 vmbo-kgt, leerdoel 2.4.8'},2:{base:'voorkennis Bvj 1 vmbo-kgt, 2.3.6',chromosoom:'Bvj 2 vmbo-kgt, leerdoel 5.2.3',gen:'Bvj 2 vmbo-kgt, leerdoel 5.1.1',dna:'herhaling Bvj 1 vmbo-kgt, 2.4.8'},3:{base:'eindterm BI/K/4.2',erf:'Bvj 3K, leerdoelen 3.1.1 en 3.1.2 (eindterm BI/K/13.2, schoolexamen)'},4:{base:'eindterm BI/K/4.2',erf:'eindterm BI/K/13.2 (schoolexamen)'}},
   gt:{1:{base:'Bvj 1 vmbo-t/havo, leerdoel 2.3.6',chromosoom:'Bvj 1 vmbo-t/havo, leerdoel 2.4.8',dna:'Bvj 1 vmbo-t/havo, leerdoel 2.4.9',gen:'Bvj 1 vmbo-t/havo, leerdoel 2.4.9',basenparen:'Bvj 1 vmbo-t/havo, leerdoel 2.4.9'},2:{base:'voorkennis Bvj 1 vmbo-t/havo, 2.3.6',mitochondrion:'Bvj 2 vmbo-t/havo, leerdoel 1.1.2',chromosoom:'Bvj 2 vmbo-t/havo, leerdoel 5.2.4',gen:'Bvj 2 vmbo-t/havo, leerdoel 5.1.2',dna:'Bvj 2 vmbo-t/havo, leerdoel 5.1.1'},3:{base:'eindterm BI/K/4.2',erf:'Bvj 3GT, leerdoelen 3.1.1 en 3.1.2 (eindterm BI/K/13.2, centraal examen)'},4:{base:'eindterm BI/K/4.2',erf:'eindterm BI/K/13.2 (centraal examen)'}}};
@@ -1434,11 +1599,16 @@ function refFor(id){const p=S.prof;if(!p)return'';const n=p.niv,y=p.jaar,b=BASE.
  if(['dna','nucleotide','basenparen','nucleosoom','gen'].includes(id))return vw?'Bvj 5 vwo, thema 10, leerdoel 10.1.1 (syllabus M1.1)':'Bvj 5 havo, thema 9, leerdoel 9.1.1 (syllabus M1.1)';
  if(ATM.includes(id))return vw?'syllabus vwo M1.1 en M2.3 (atoom, molecuul, waterstofbrug)':'syllabus havo M2.3 (atoom, molecuul)';
  return `voorkennis Bvj 4 ${L}, leerdoel 1.4.1 (syllabus M2.1)`}
-const ok=id=>curriculum(S.prof).includes(id);
-const FULL=()=>ok('ribosoom');
+/* req = hoort bij de verplichte leerstof (niveau + leerjaar); ok = bereikbaar (vrij ontdekken: alles) */
+const req=id=>curriculum(S.prof).includes(id);
+const ok=id=>!!TOP[id];
+const vd=id=>!!TOP[id]&&!req(id);
+const VDI='<svg class="cmp" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="currentColor" stroke-linejoin="round"/></svg>';
+function updVbar(){const on=!!S.topic&&vd(S.topic);const b=$('#vbar');if(b)b.hidden=!on;$('#stage').classList.toggle('vdon',on)}
+const FULL=()=>true;
 const ALIAS={basenparen:'dna',gen:'chromosoom'};
-const res=t=>ok(t)?t:(ALIAS[t]&&ok(ALIAS[t])?ALIAS[t]:null);
-const refsOk=it=>(!it.v||isVwo())&&(!it.d5||FS()===2)&&(!it.h5||FS()>=1)&&[it.target,...(it.parts||[])].filter(Boolean).every(ok);
+const res=t=>!TOP[t]?null:req(t)?t:(ALIAS[t]&&req(ALIAS[t])?ALIAS[t]:t);
+const refsOk=it=>(!it.v||isVwo())&&(!it.d5||FS()===2)&&(!it.h5||FS()>=1)&&[it.target,...(it.parts||[])].filter(Boolean).every(req);
 const tierOf=id=>Math.max(1,Math.min(3,baseTier()+(S.prog.off[id]||0)));
 const fitsTier=(it,t)=>t>=(it.min||1)&&t<=(it.max||3);
 const store={db:null,id:null,mode:'lokaal',
@@ -1484,7 +1654,7 @@ function lvIcon(c){return `<svg class="ico" viewBox="0 0 30 30" aria-hidden="tru
 
 /* ---------- navigatie ---------- */
 function renderNav(){const cur=TOP[S.topic].lv;
- $('#levels').innerHTML=LEVELS.map(l=>({...l,it:l.it.filter(([n,id,soon])=>soon||id&&ok(id))})).filter(l=>l.it.length).map(l=>{const open=l.id===cur||l.open;return `<div class="lv${l.id===cur?' cur':''}${open?' open':''}" data-l="${l.id}"><button aria-expanded="${open}">${lvIcon(l.c)}<span>${l.n}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><ul>${l.it.map(([n,id])=>id?`<li><button data-t="${id}" class="${id===S.topic?'on':''}"><span>${n}</span>${S.prog.t[id]&&S.prog.t[id].toets!=null?'<span class="done">✓ toets</span>':''}</button></li>`:`<li><span class="na">${n}<span class="tag">binnenkort</span></span></li>`).join('')}</ul></div>`}).join('')}
+ $('#levels').innerHTML=LEVELS.map(l=>({...l,it:l.it.filter(([n,id,soon])=>soon||id&&ok(id))})).filter(l=>l.it.length).map(l=>{const open=l.id===cur||l.open;return `<div class="lv${l.id===cur?' cur':''}${open?' open':''}" data-l="${l.id}"><button aria-expanded="${open}">${lvIcon(l.c)}<span>${l.n}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><ul>${l.it.map(([n,id])=>id?`<li><button data-t="${id}" class="${id===S.topic?'on':''}${vd(id)?' vdi':''}"${vd(id)?' title="Verdieping: geen verplichte leerstof"':''}><span>${n}</span>${vd(id)?VDI:''}${S.prog.t[id]&&S.prog.t[id].toets!=null?'<span class="done">✓ toets</span>':''}</button></li>`:`<li><span class="na">${n}<span class="tag">binnenkort</span></span></li>`).join('')}</ul></div>`}).join('')}
 $('#levels').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){go(t.dataset.t);document.body.classList.remove('navopen');return}
  const b=e.target.closest('.lv>button');if(b){const lv=b.parentElement;const L=LEVELS.find(x=>x.id===lv.dataset.l);lv.classList.toggle('open');L.open=lv.classList.contains('open');b.setAttribute('aria-expanded',L.open)}});
 $('#navMin').onclick=()=>{document.body.classList.toggle('navmin');setTimeout(resize,30)};
@@ -1502,7 +1672,7 @@ function search(q){q=norm(q);if(!q)return{hits:[],na:[]};const sc={};
 let qsel=0;
 function showRes(){const r=search($('#q').value);const box=$('#qres');
  if(!$('#q').value.trim()){box.innerHTML='';return}
- box.innerHTML=r.hits.map((id,i)=>`<button data-t="${id}" class="${i===qsel?'on':''}">${TOP[id].name}<small>${LVNAME[TOP[id].lv]}</small></button>`).join('')+r.na.map(e=>`<div class="na">${e.n}<small>${e.l} · nog niet beschikbaar (fase 7)</small></div>`).join('')+(r.hits.length||r.na.length?'':'<div class="na">Dit onderwerp hoort niet bij jouw leerstof, of bestaat nog niet. Probeer bijvoorbeeld "celkern".</div>')}
+ box.innerHTML=r.hits.map((id,i)=>`<button data-t="${id}" class="${i===qsel?'on':''}">${TOP[id].name}<small>${LVNAME[TOP[id].lv]}${vd(id)?' · <span class="vdt">'+VDI+'verdieping</span>':''}</small></button>`).join('')+r.na.map(e=>`<div class="na">${e.n}<small>${e.l} · nog niet beschikbaar (fase 7)</small></div>`).join('')+(r.hits.length||r.na.length?'':'<div class="na">Dit onderwerp bestaat nog niet. Probeer bijvoorbeeld "celkern".</div>')}
 $('#q').addEventListener('input',()=>{qsel=0;showRes()});
 $('#q').addEventListener('keydown',e=>{const r=search($('#q').value).hits;if(e.key==='ArrowDown'){qsel=Math.min(qsel+1,r.length-1);showRes();e.preventDefault()}else if(e.key==='ArrowUp'){qsel=Math.max(qsel-1,0);showRes();e.preventDefault()}else if(e.key==='Enter'&&r.length){go(r[qsel]);$('#q').value='';showRes();$('#q').blur()}else if(e.key==='Escape'){$('#q').value='';showRes()}});
 $('#qres').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){go(b.dataset.t);$('#q').value='';showRes()}});
@@ -1519,7 +1689,7 @@ const LINKS={cel:{celkern:{w:'chromo',t:'chromosoom',at:2.7},cytoplasma:{w:'wate
  dna:{dna:{w:'bp',t:'nucleotide',at:4},basenparen:{w:'bp',t:'nucleotide',at:2.2}},
  water:{zuurstof:{w:'atoom-O',t:'zuurstof',at:1.3},waterstof:{w:'atoom-H',t:'waterstof',at:1.1}},
  bp:AL(2.4)};
-LINKS.plant={celkern:LINKS.cel.celkern,cytoplasma:LINKS.cel.cytoplasma,celmembraan:LINKS.cel.celmembraan,bladgroenkorrel:{w:'chloro',t:'chloroplast',at:2.05}};LINKS.blad={bladmoes:{w:'plant',t:'plantencel',at:4.8}};LINKS.orgblad={bladmoes:{w:'blad',t:'bladmoes',at:3.0}};LINKS.spiercel={spiercel:{w:'cel',t:'cel',at:3.4,note:'Een spiercel is een dierlijke cel. Je ziet nu het algemene model van een dierlijke cel, met de organellen die ook in een spiercel zitten.'}};LINKS.spier={bot:{w:'bot',t:'bot',at:3.4,via:'spier'},spiercel:{w:'spiercel',t:'spiercel',at:2.1},spierweefsel:{w:'spiercel',t:'spiercel',at:2.6}};
+LINKS.plant={celkern:LINKS.cel.celkern,cytoplasma:LINKS.cel.cytoplasma,celmembraan:LINKS.cel.celmembraan,bladgroenkorrel:{w:'chloro',t:'chloroplast',at:2.05}};LINKS.blad={bladmoes:{w:'plant',t:'plantencel',at:4.8}};LINKS.orgblad={bladmoes:{w:'blad',t:'bladmoes',at:3.0}};LINKS.spiercel={spiercel:{w:'cel',t:'cel',at:3.4,note:'Een spiercel is een dierlijke cel. Je ziet nu het algemene model van een dierlijke cel, met de organellen die ook in een spiercel zitten.'}};LINKS.bloem={meeldraad:{w:'meeldraad',t:'meeldraad',at:1.9},stamper:{w:'stamper',t:'stamper',at:2.4}};LINKS.stamper={zaadbeginsel:{w:'zaadbeginsel',t:'zaadbeginsel',at:1.5}};LINKS.spier={bot:{w:'bot',t:'bot',at:3.4,via:'spier'},spiercel:{w:'spiercel',t:'spiercel',at:2.1},spierweefsel:{w:'spiercel',t:'spiercel',at:2.6}};
 function lk(l){if(!l)return null;if(ok(l.t))return l;if(l.alt&&ok(l.alt.t))return Object.assign({at:l.at},l.alt);return null}
 function linkOf(id,w){w=w||S.world;return lk((LINKS[w]||{})[id]||(LINKS[TOP[id].world]||{})[id]||null)}
 function nextOf(id){const l=linkOf(id);return l&&l.t!==id?l.t:null}
@@ -1533,7 +1703,7 @@ $('#pnodes').addEventListener('click',e=>{const b=e.target.closest('[data-t]');i
 const TABS=[['intro','Introductie'],['doelen','Leerdoelen'],['theorie','Theorie'],['video','Video'],['oefenen','Oefenen'],['toets','Toets'],['verdieping','Verdieping']];
 function renderPanel(){const id=S.topic,t=TOP[id],tr=tierOf(id),bt=baseTier();
  const p=S.prof;const pf=p?`${NIV[p.niv].n} ${p.jaar}`:'geen profiel';
- const ref=refFor(id).replace(/\.$/,'');
+ const ref=vd(id)?'<span class="vdt">'+VDI+'verdieping, geen verplichte leerstof</span>':refFor(id).replace(/\.$/,'');updVbar();
  $('#phead').innerHTML=`<div class="ph1">${icon(id)}<div><small>${LVNAME[t.lv]}</small><h2>${t.name}</h2><div class="meta">${pf}${ref?' · '+ref:''}</div></div><button class="hbtn unf" id="unfocus">Hele wereld</button><button class="x" id="closeP" aria-label="Leerpaneel sluiten"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="seg"><span>Uitleg</span><div role="group" aria-label="Uitlegniveau">${[1,2,3].map(n=>`<button data-tier="${n}" aria-pressed="${tr===n}">${TIERN[n]}</button>`).join('')}</div></div>`;
  $('#tabs').innerHTML=TABS.filter(([k])=>k!=='video').map(([k,n])=>`<button role="tab" data-k="${k}" aria-selected="${S.tab===k}">${n}</button>`).join('');
@@ -1559,7 +1729,7 @@ const HV={cel:{y1:'leerdoelen 2.4.7 en 2.4.8 (kerndoelen 1.2.1–1.2.5)'},celmem
  mitochondrion:{h3:'De verbranding hoort bij je PT havo 3: digitaal proefwerk periode 1 (thema 1, paragraaf 1 en 2).'}};
 function extraNote(id,tr){return ''}
 function moreLinks(id){const kids=Object.keys(TOP).filter(k=>(TOP[k].parent===id||(TOP[k].rel||[]).includes(id))&&ok(k));const nx=nextOf(id);const pp=chain(id).filter(ok).slice(-2,-1)[0];const l=[...new Set([...(nx?[nx]:[]),...kids])].filter(k=>k!==pp&&k!==id);
- return `<h3>Verder ontdekken</h3><div class="more">${l.map(k=>`<button data-t="${k}"><span>${k===nx?'Zoom in: ':''}${TOP[k].name}</span><span>›</span></button>`).join('')}${pp?`<button data-t="${pp}"><span>Terug naar: ${TOP[pp].name}</span><span>‹</span></button>`:''}</div>`}
+ return `<h3>Verder ontdekken</h3><div class="more">${l.map(k=>`<button data-t="${k}"${vd(k)?' class="vdi"':''}><span>${k===nx?'Zoom in: ':''}${TOP[k].name}${vd(k)?VDI:''}</span><span>›</span></button>`).join('')}${pp?`<button data-t="${pp}"><span>Terug naar: ${TOP[pp].name}</span><span>‹</span></button>`:''}</div>`}
 function renderTab(){const id=S.topic,t=TOP[id],tr=tierOf(id),i=tr-1,b=$('#pbody');S.markers=null;setTimeout(()=>{if(S.focus)applyVis(cur)},0);let h='';
  if(S.tab==='intro')h=extraNote(id,tr)+P(t.intro[i])+(t.procLink&&ok(t.procLink)?`<div class="more"><button data-t="${t.procLink}" class="plink"><span>▶ Bekijk het proces: ${TOP[t.procLink].name}</span><span>›</span></button></div>`:'')+procList(id)+infoBlocks(id,tr,'intro')+(t.world===S.world&&!tp(id).tipped&&(tp(id).tipped=1)?'<p style="color:var(--mut);font-size:.85em">Tip: sleep om te draaien, scroll of knijp om te zoomen en klik op onderdelen.</p>':'')+moreLinks(id);
  else if(S.tab==='doelen')h=extraNote(id,tr)+'<p>Na dit onderwerp:</p>'+vf(t.goals[i]).map(g=>`<div class="goal">${g}</div>`).join('');
@@ -1645,7 +1815,7 @@ function profileModal(first){const m=$('#modal');let niv=S.prof?S.prof.niv:null,
  draw();m.hidden=false;const f=m.querySelector('button');if(f)f.focus()}
 function profLbl(){$('#profLbl').textContent=S.prof?`${NIV[S.prof.niv].n.replace('VMBO gemengd/theoretisch','VMBO GT')} ${S.prof.jaar}`:'Profiel'}
 $('#setBtn').onclick=()=>profileModal(false);
-$('#progBtn').onclick=()=>{const m=$('#modal');const rows=Object.keys(TOP).filter(ok).map(id=>{const p=S.prog.t[id]||{ex:{}};const tr=tierOf(id);const tot=TOP[id].ex.filter(it=>fitsTier(it,tr)).length;const ok=TOP[id].ex.map((it,i)=>fitsTier(it,tr)&&p.ex&&p.ex[i]).filter(Boolean).length;const pc=tot?Math.round(ok/tot*100):0;
+$('#progBtn').onclick=()=>{const m=$('#modal');const rows=Object.keys(TOP).filter(req).map(id=>{const p=S.prog.t[id]||{ex:{}};const tr=tierOf(id);const tot=TOP[id].ex.filter(it=>fitsTier(it,tr)).length;const ok=TOP[id].ex.map((it,i)=>fitsTier(it,tr)&&p.ex&&p.ex[i]).filter(Boolean).length;const pc=tot?Math.round(ok/tot*100):0;
   return `<div class="prow"><button class="go2" style="min-height:36px;border:0;padding:0;text-align:left" data-t="${id}">${TOP[id].name}</button><span style="margin-left:auto;color:var(--mut);font-size:14px">${ok}/${tot} oefeningen · toets ${p.toets!=null?p.toets+'%':'–'}</span><span class="bar"><i style="width:${pc}%"></i></span></div>`}).join('');
  m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true"><h2>Mijn voortgang</h2><p>${store.mode==='account'?'Opgeslagen in je account.':'Opgeslagen op dit apparaat.'}</p>${rows}<div class="act"><button class="go" id="pclose">Sluiten</button></div></div>`;m.hidden=false;
  m.querySelector('#pclose').onclick=()=>m.hidden=true;m.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{m.hidden=true;go(b.dataset.t)})};
@@ -2263,7 +2433,7 @@ function buildPlant(){const w=newWorld({minD:1.2,maxD:30*MOB,defD:20*MOB,home:[.
     else if(T<4.4){o.push(lab(V(-.9,2.77*s[1],.04),'celmembraan laat los: plasmolyse'));if(T>3.4)o.push(lab(V(2.2,2.62,.08),'zoutoplossing tussen wand en membraan'))}
     else{o.push(lab(V(1.2,3.3,.08),'water gaat de cel in'));if(T>5.7)o.push(lab(V(.9,2.76,.04),'turgor hersteld'))}
     o.push(lab(LV.clone().multiplyScalar(s[0]),'vacuole'));return o}},
-  vacuole:{when:()=>!ok('plasmolyse'),run:T=>pRun(vMap(T)),steps:()=>[{a:0,b:1.2,x:['De vacuole zit vol celvocht. Hij drukt tegen de celwand. Daardoor is de cel stevig.','De vacuole is gevuld met celvocht en drukt de celinhoud tegen de celwand. Daardoor is de cel stevig.']},
+  vacuole:{when:()=>!req('plasmolyse'),run:T=>pRun(vMap(T)),steps:()=>[{a:0,b:1.2,x:['De vacuole zit vol celvocht. Hij drukt tegen de celwand. Daardoor is de cel stevig.','De vacuole is gevuld met celvocht en drukt de celinhoud tegen de celwand. Daardoor is de cel stevig.']},
    {a:1.2,b:3.2,x:['In zout water (paars) gaat er water uit de vacuole. De vacuole krimpt en de cel wordt slap.','In zout water gaat er water uit de vacuole naar buiten. De vacuole krimpt, het celmembraan laat los van de celwand en de cel wordt slap.']},
    {a:3.2,b:4.8,x:['In gewoon water gaat het water terug de vacuole in. De cel is weer stevig.','In gewoon water neemt de vacuole weer water op. De celinhoud drukt weer tegen de celwand: de cel is weer stevig.']}],
    dyn:T=>{const P2=vMap(T),s=pRun.s||[1,1],o=[lab(LO,P2<1.2?'gewoon water':P2<4.4?'zout water':'weer gewoon water'),lab(LV.clone().multiplyScalar(s[0]),'vacuole')];
@@ -3123,7 +3293,189 @@ function buildArm(){const CM=MOB>1?MOB*1.5:1;const TP='armspieren';
  Object.defineProperty(w,'legends',{get:()=>({[TP]:w.legend})});
  return w}
 
-const BUILD=id=>id.startsWith('atoom-')?buildAtom(id.slice(6)):({cel:buildCel,dna:buildDNA,water:buildWater,chromo:buildChromo,nucleo:buildNucleo,bp:buildBP,membraan:buildMembraan,replicatie:buildReplicatie,eiwit:buildEiwit,plant:buildPlant,chloro:buildChloro,foto:buildFoto,blad:buildBlad,orgblad:buildOrgBlad,spier:buildSpier,spiercel:buildSpiercel,bot:buildBot,arm:buildArm})[id]();
+/* ---------- bloem (wereld bloem, meeldraad, stamper, zaadbeginsel; 1 dec, naar de referentie van de docent) ---------- */
+/* blad/kroonblad als oppervlak: P(u,v) geeft het punt; kleur per hoekpunt (u = lengte 0..1, v = breedte -1..1) */
+function fSurf(P,C,nu,nv){const pos=[],col=[],idx=[];const c=new THREE.Color();
+ for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++){const u=i/nu,v=j/nv*2-1;const p=P(u,v);pos.push(p.x,p.y,p.z);c.copy(C(u,v));col.push(c.r,c.g,c.b)}
+ for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const a=i*(nv+1)+j,b=a+nv+1;idx.push(a,b,a+1,b,b+1,a+1)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();return g}
+const fMix=(a,b,t)=>lin(a).lerp(lin(b),Math.max(0,Math.min(1,t)));
+function fTube(pts,r,m,seg){return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),seg||24,r,10,false),m)}
+function fLathe(pts,m,seg){return new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(Math.max(.001,r),y)),seg||40),m)}
+/* helmknop: vier helmhokjes rond de y-as (lengte L), optioneel afgesneden op hoogte yc */
+function antherGeo(L,R,yc){const pts=[];const n=26,h=L/2;for(let i=0;i<=n;i++){const t=i/n,y=-h+t*L;if(yc!==undefined&&y>yc)break;const e=Math.min(1,(h-Math.abs(y))/(R*1.1));pts.push(new THREE.Vector2(Math.max(.001,R*Math.sqrt(Math.max(0,e*(2-e)))),y))}
+ if(yc!==undefined){const last=pts[pts.length-1];if(last.y<yc)pts.push(new THREE.Vector2(last.x,yc))}return new THREE.LatheGeometry(pts,28)}
+function buildBloem(){const CM=MOB>1?MOB*1.5:1;const TP='bloem',MD='meeldraad',ST='stamper';
+ const w=newWorld({minD:1.1,maxD:22*CM,defD:9.5*CM,home:[.35,1.08],has:[TP,MD,ST]});const g=w.group;seed=171;
+ const tw=()=>tierOf(TP);const mat=(c,o)=>std(c,Object.assign({roughness:.55,bump:0},o||{}));
+ const A0=Math.PI/2-.35,N=5;/* kroonblad 0 wijst naar de camera (home) en is doorzichtig */
+ /* bloemsteel en bloembodem */
+ g.add(pickable(w,fTube([V(0,-4.4,0),V(.1,-3.2,.05),V(0,-1.9,0),V(0,-.8,0)],.15,mat('#5f9e3f'),32),TP));
+ g.add(pickable(w,fLathe([[.15,-.95],[.24,-.66],[.42,-.42],[.55,-.25],[.53,-.12],[.3,-.07],[.001,-.06]],mat('#79b04c',{side:THREE.DoubleSide}),32),TP));
+ /* kelkbladen (tussen de kroonbladen) */
+ const kelk=[];for(let k=0;k<N;k++){const a=A0+(k+.5)*2*Math.PI/N,ca=Math.cos(a),sa=Math.sin(a);
+  const P=(u,v)=>{const r=.42+1.15*u,y=-.28-.12*u+.18*u*u+.07*v*v,wd=.3*Math.pow(Math.sin(Math.PI*Math.min(1,u*.92+.08)),.9)*(1-.85*u*u*u);return V(r*ca-sa*v*wd,y,r*sa+ca*v*wd)};
+  const m=new THREE.Mesh(fSurf(P,(u,v)=>fMix('#4f8f32','#86c457',u*.8+Math.abs(v)*.2),14,6),mat('#ffffff',{vertexColors:true,side:THREE.DoubleSide}));g.add(pickable(w,m,TP));kelk.push(P)}
+ /* kroonbladen: trechtervorm, rand iets naar buiten gekruld */
+ const hw=u=>(.26+.56*Math.sin(Math.min(u/.75,1)*Math.PI/2))*(u>.78?Math.sqrt(Math.max(0,1-Math.pow((u-.78)/.22,2))):1);
+ const kroon=[];for(let k=0;k<N;k++){const a0=A0+k*2*Math.PI/N;
+  const P=(u,v)=>{const a=a0+v*hw(u),r=.42+.55*u+1.45*u*u*u+.035*v+.03*Math.sin(6*v+3*u),y=-.15+2.45*u-.35*Math.pow(u,4);return V(r*Math.cos(a),y,r*Math.sin(a))};
+  const tr=k===0;const m=new THREE.Mesh(fSurf(P,(u,v)=>fMix('#7d1a4c','#d6448c',u*.8+Math.abs(v)*.3),22,14),mat('#ffffff',Object.assign({vertexColors:true,side:THREE.DoubleSide,roughness:.6},tr?{transparent:true,opacity:.24,depthWrite:false}:{})));
+  if(tr)m.renderOrder=2;g.add(pickable(w,m,TP));kroon.push(P)}
+ /* nectarklieren */
+ const nm=mat('#f4c430',{roughness:.3});const NK=[];for(let k=0;k<N;k++){const a=A0+k*2*Math.PI/N;const s=new THREE.Mesh(new THREE.SphereGeometry(.085,12,8),nm);s.scale.set(1,.55,1);s.position.set(.27*Math.cos(a),-.05,.27*Math.sin(a));g.add(pickable(w,s,TP));NK.push(s.position.clone())}
+ /* meeldraden */
+ const hd=mat('#d4e39a'),hk=mat('#f2c53d',{roughness:.45});const ag=new THREE.SphereGeometry(1,22,14);{const p=ag.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),f=1+.2*Math.cos(4*Math.atan2(z,x)+Math.PI/4);p.setXYZ(i,x*.1*f,y*.23,z*.1*f)}ag.computeVertexNormals()}
+ const MDp=[];for(let k=0;k<N;k++){const a=A0+(k+.5)*2*Math.PI/N,ca=Math.cos(a),sa=Math.sin(a);const R=(r,y)=>V(r*ca,y,r*sa);
+  const pts=[R(.33,-.05),R(.42,.6),R(.58,1.3),R(.74,1.82)];g.add(pickable(w,fTube(pts,.028,hd,20),MD));
+  const t=pts[3].clone().sub(pts[2]).normalize();const an=new THREE.Mesh(ag,hk);an.position.copy(pts[3]).addScaledVector(t,.16);an.quaternion.setFromUnitVectors(V(0,1,0),t);g.add(pickable(w,an,MD));MDp.push(an.position.clone())}
+ /* stamper */
+ const sp=[];for(let i=0;i<=22;i++){const t=i/22;sp.push([Math.max(.075,.4*Math.pow(Math.sin(Math.PI*t),.8)),-.08+1.05*t])}
+ sp.push([.068,1.12],[.072,1.6],[.08,1.98],[.001,2.0]);
+ g.add(pickable(w,fLathe(sp,mat('#8cc84b'),28),ST));
+ const stp=mat('#b5dd6a',{roughness:.8,bump:.05});[-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.1,14,10),stp);m.scale.set(1.2,.6,.9);m.position.set(s*.08,2.03,0);g.add(pickable(w,m,ST))});
+ /* labels */
+ const nb=()=>S.topic===TP;const kp=kroon[1](.72,.25),kp2=kelk[0](.75,0);
+ const front=MDp.reduce((b,p)=>p.z>b.z?p:b,MDp[0]),side=MDp.reduce((b,p)=>p.x>b.x?p:b,MDp[0]);
+ w.anchors={[MD]:side.clone().add(V(.04,.22,0)),[ST]:V(0,1.3,.05)};
+ w.extra=[{p:kp,x:()=>tw()===1?'kroonblad':'kroonblad (samen: bloemkroon)',t:TP,when:nb},
+  {p:kp2,x:()=>tw()===1?'kelkblad':'kelkblad (samen: bloemkelk)',t:TP,when:nb},
+  {p:V(.08,-2.9,.05),x:'bloemsteel',t:TP,when:nb},
+  {p:NK[0].clone().add(V(0,.05,0)),x:()=>tw()===1?'nectar':'nectarklier (maakt nectar)',t:TP,when:nb},
+  {p:V(.35,-.3,.42),x:'bloembodem',t:TP,when:nb,min:3},
+  {p:V(0,.55,.42),x:'vruchtbeginsel',t:ST,when:()=>S.topic===ST,min:1},
+  {p:V(0,1.55,.08),x:'stijl',t:ST,when:()=>S.topic===ST,min:2},
+  {p:V(.2,2.06,0),x:'stempel',t:ST,when:()=>S.topic===ST,min:2},
+  {p:front.clone().add(V(.12,0,0)),x:'helmknop',t:MD,when:()=>S.topic===MD,min:2},
+  {p:MDp[0].clone().multiplyScalar(.55).setY(.7),x:'helmdraad',t:MD,when:()=>S.topic===MD,min:2}];
+ const ctr=V(0,.6,0);w.focus={[TP]:[ctr,9.5*CM],[MD]:[front.clone().add(V(0,-.35,0)),2.8*CM],[ST]:[V(0,1.0,0),3.6*CM]};
+ w.view={[TP]:V(.35,.5,1),[MD]:V(front.x,.7,front.z).normalize().add(V(0,.2,0)),[ST]:V(.3,.35,1)};
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG([['#e46aa8','kroonblad'],['#6fae45','kelkblad'],['#f2c53d','meeldraad (helmknop)'],['#8cc84b','stamper'],['#f4c430','nectarklier']])});
+ return w}
+
+function buildMeeldraad(){const CM=MOB>1?MOB*1.5:1;const MD='meeldraad',HK='helmknop';
+ const w=newWorld({minD:1.1,maxD:24*CM,defD:12*CM,home:[.3,1.2],has:[MD,HK]});const g=w.group;seed=181;
+ const tw=()=>tierOf(MD),th=()=>tierOf(HK);const mat=(c,o)=>std(c,Object.assign({roughness:.55,bump:0},o||{}));
+ g.add(pickable(w,fTube([V(.2,-5,0),V(.05,-3,0),V(-.15,-1,0),V(-.35,.5,0),V(-.55,1.15,0)],.15,mat('#d4e39a'),40),MD));
+ /* helmknop schuin, zoals in de referentie: as van rechtsonder naar linksboven */
+ const ax=V(-.62,.78,.12).normalize(),q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),ax);const C0=V(-1.3,2.1,0);
+ const L=2.6,Rl=.3,LO=[[.3,.24],[.3,-.24],[-.3,.24],[-.3,-.24]],YC=.25;
+ const ag=new THREE.Group(),gI=new THREE.Group(),gC=new THREE.Group();ag.position.copy(C0);ag.quaternion.copy(q);ag.add(gI,gC);g.add(ag);gC.visible=false;
+ const lm=mat('#f2c84a',{roughness:.45,bump:.015}),wm=mat('#e8ad3c',{roughness:.5});
+ LO.forEach(([x,z])=>{const a=new THREE.Mesh(antherGeo(L,Rl),lm);a.position.set(x,0,z);gI.add(pickable(w,a,HK));const b=new THREE.Mesh(antherGeo(L,Rl,YC),wm.clone());b.material.side=THREE.DoubleSide;b.position.set(x,0,z);gC.add(pickable(w,b,HK))});
+ const cn=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,L*.86,16),wm);gI.add(pickable(w,cn,HK));const cn2=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,L/2+YC-.15,16),wm);cn2.position.y=(-L/2+.15+YC)/2;gC.add(pickable(w,cn2,HK));
+ /* snijvlak met helmhokjes (canvas-textuur) */
+ const S2=512,RR=.68,cv=document.createElement('canvas');cv.width=cv.height=S2;const c=cv.getContext('2d');const px=x=>(x/RR*.5+.5)*S2,pz=z=>(z/RR*.5+.5)*S2,pr=r=>r/RR*.5*S2;
+ c.fillStyle='#e8ad3c';c.beginPath();c.arc(px(0),pz(0),pr(.22),0,6.283);c.fill();
+ LO.forEach(([x,z])=>{c.fillStyle='#e39a2f';c.beginPath();c.arc(px(x),pz(z),pr(Rl),0,6.283);c.fill();c.fillStyle='#f6c95a';c.beginPath();c.arc(px(x),pz(z),pr(Rl*.86),0,6.283);c.fill();c.fillStyle='#fbf0c4';c.beginPath();c.arc(px(x),pz(z),pr(Rl*.66),0,6.283);c.fill()});
+ const cap=new THREE.Mesh(new THREE.PlaneGeometry(RR*2,RR*2),mat('#ffffff',{map:(()=>{const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;return t})(),transparent:true,alphaTest:.5,side:THREE.DoubleSide}));
+ cap.rotation.x=-Math.PI/2;cap.position.y=YC+.002;gC.add(pickable(w,cap,HK));
+ /* stuifmeelkorrels (3D) in de hokjes en een paar los erboven */
+ const pg=new THREE.IcosahedronGeometry(1,1);const pm=mat('#f7d64a',{roughness:.7,bump:.04});const PK=[];
+ LO.forEach(([x,z])=>{for(let i=0;i<11;i++){const a=rnd()*6.283,r=Math.sqrt(rnd())*Rl*.52;PK.push(V(x+Math.cos(a)*r,YC+.02+rnd()*.03,z+Math.sin(a)*r))}});
+ for(let i=0;i<9;i++)PK.push(V((rnd()-.5)*.9,YC+.25+rnd()*.5,(rnd()-.5)*.9));
+ const im=new THREE.InstancedMesh(pg,pm,PK.length);const M=new THREE.Matrix4();PK.forEach((p,i)=>{const s=.045+rnd()*.012;M.compose(p,new THREE.Quaternion(),V(s,s,s));im.setMatrixAt(i,M)});gC.add(pickable(w,im,HK));
+ /* hulplijn: wereldpunt uit een punt in de helmknop */
+ const WP=p=>p.clone().applyQuaternion(q).add(C0);
+ w.tick=()=>{const on=S.topic===HK;if(gC.visible!==on){gC.visible=on;gI.visible=!on;return true}return false};
+ w.anchors={[MD]:V(-.05,-2.2,.16)};
+ w.extra=[{p:WP(V(.3,.6,.3)),x:()=>tw()===1?'knopje met stuifmeel ›':'helmknop ›',t:HK,when:()=>S.topic!==HK,lnk:1},
+  {p:V(-.1,-1,.16),x:'helmdraad',t:MD,when:()=>S.topic===MD,min:2},
+  {p:WP(V(LO[0][0],YC+.05,LO[0][1])),x:()=>th()===1?'hokje met stuifmeel':'helmhokje',t:HK,only:1},
+  {p:WP(PK[PK.length-1]),x:'stuifmeelkorrels',t:HK,only:1},
+  {p:WP(V(.2,-.6,.3)),x:'helmknop (doorgesneden)',t:HK,only:1,min:2}];
+ const capC=WP(V(0,YC,0));
+ w.focus={[MD]:[V(-.4,-.6,0),12*CM],[HK]:[capC,3.4*CM]};
+ w.view={[MD]:V(.3,.3,1),[HK]:ax.clone().multiplyScalar(1.1).add(V(.25,0,.9))};
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG(tw()===1?[['#d4e39a','steeltje'],['#f2c84a','knopje met stuifmeel'],['#f7d64a','stuifmeelkorrels']]:[['#d4e39a','helmdraad'],['#f2c84a','helmknop'],['#fbf0c4','helmhokje'],['#f7d64a','stuifmeelkorrels']])});
+ return w}
+
+function buildStamper(){const CM=MOB>1?MOB*1.5:1;const ST='stamper',VB='vruchtbeginsel',ZB='zaadbeginsel';
+ const w=newWorld({minD:1.0,maxD:26*CM,defD:13*CM,home:[.3,1.2],has:[ST,VB,ZB]});const g=w.group;seed=191;
+ const tw=()=>tierOf(ST),tv=()=>tierOf(VB);const mat=(c,o)=>std(c,Object.assign({roughness:.55,bump:0},o||{}));
+ /* profiel vruchtbeginsel (y -2.2 .. .75) */
+ const Y0=-2.2,Y1=.75,Rv=y=>{const t=(y-Y0)/(Y1-Y0);return Math.max(.23,1.25*Math.pow(Math.sin(Math.PI*Math.min(1,t*.98+.02)),.75)*(1-.25*t))};
+ const vp=[];for(let i=0;i<=30;i++){const y=Y0+(Y1-Y0)*i/30;vp.push([i===0?.3:Rv(y),y])}
+ const ovM=mat('#8cc84b',{bump:.012}),gI=new THREE.Group(),gC=new THREE.Group();g.add(gI,gC);gC.visible=false;
+ gI.add(pickable(w,fLathe(vp,ovM,48),VB));
+ const CUT=[new THREE.Plane(V(0,0,-1),0)];gC.add(pickable(w,fLathe(vp,mat('#8cc84b',{clippingPlanes:CUT,side:THREE.DoubleSide}),48),VB));
+ /* stijl en stempel */
+ g.add(pickable(w,fLathe([[.24,Y1-.05],[.22,1.2],[.22,2.4],[.25,3.5],[.3,3.62],[.001,3.64]],mat('#9fd35a'),28),ST));
+ const stp=mat('#b5dd6a',{roughness:.85,bump:.06});[-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.38,20,14),stp);m.scale.set(1.15,.45,.85);m.position.set(s*.3,3.68,0);m.rotation.z=-s*.25;g.add(pickable(w,m,ST))});
+ /* stukje bloembodem met kelkaanzet en steel */
+ g.add(pickable(w,fTube([V(0,-3.9,0),V(0,-2.9,0),V(0,-2.3,0)],.3,mat('#79b04c'),12),ST));
+ [-1,1].forEach(s=>{const P=(u,v)=>V(s*(.25+1.6*u),-2.35+.25*u*u+.05*v*v,v*.28*Math.sin(Math.PI*Math.min(1,u*.9+.1))*(1-u*u));g.add(pickable(w,new THREE.Mesh(fSurf(P,(u,v)=>fMix('#4f8f32','#86c457',u),12,6),mat('#ffffff',{vertexColors:true,side:THREE.DoubleSide})),ST))});
+ /* snijvlak vruchtbeginsel: wand, holtes, middenschot */
+ const X0=-1.4,X1=1.4,ZY0=Y0-.05,ZY1=Y1+.05,CW=700,CH=Math.round(CW*(ZY1-ZY0)/(X1-X0));const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const c=cv.getContext('2d');
+ const px=x=>(x-X0)/(X1-X0)*CW,py=y=>(ZY1-y)/(ZY1-ZY0)*CH;
+ const prof=(f,a,b)=>{c.beginPath();for(let i=0;i<=80;i++){const y=a+(b-a)*i/80;c.lineTo(px(f(y)),py(y))}for(let i=80;i>=0;i--){const y=a+(b-a)*i/80;c.lineTo(px(-f(y)),py(y))}c.closePath()};
+ prof(Rv,Y0,Y1);c.fillStyle='#86c24a';c.fill();prof(y=>Math.max(0,Rv(y)-.13),Y0+.05,Y1-.02);c.fillStyle='#ecea9a';c.fill();
+ const LY0=-1.95,LY1=.25;const loc=s=>{c.beginPath();const n=60;for(let i=0;i<=n;i++){const y=LY0+(LY1-LY0)*i/n;const r=Math.max(0,Rv(y)-.27);const xo=s*Math.max(.16,Math.min(r,r));c.lineTo(px(xo),py(y))}for(let i=n;i>=0;i--){const y=LY0+(LY1-LY0)*i/n;c.lineTo(px(s*.16),py(y))}c.closePath();c.fillStyle='#a9bde0';c.fill();c.strokeStyle='#c9cf7e';c.lineWidth=3;c.stroke()};
+ loc(-1);loc(1);
+ const fT=new THREE.CanvasTexture(cv);fT.encoding=THREE.sRGBEncoding;
+ const sh=new THREE.Shape();for(let i=0;i<=80;i++){const y=Y0+(Y1-Y0)*i/80;sh.lineTo(Rv(y),y)}for(let i=80;i>=0;i--){const y=Y0+(Y1-Y0)*i/80;sh.lineTo(-Rv(y),y)}
+ const fg=new THREE.ShapeGeometry(sh);const pa=fg.attributes.position,uv=[];for(let i=0;i<pa.count;i++)uv.push((pa.getX(i)-X0)/(X1-X0),(pa.getY(i)-ZY0)/(ZY1-ZY0));fg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ const face=new THREE.Mesh(fg,mat('#ffffff',{map:fT,side:THREE.DoubleSide,roughness:.7}));face.position.z=.003;gC.add(pickable(w,face,VB));
+ /* zaadbeginsels aan het middenschot */
+ const zm=mat('#f3edc0',{roughness:.6}),em=mat('#d6609a',{roughness:.4}),fm=mat('#d9d48a');const ZP=[];
+ [-1,1].forEach(s=>[-1.6,-1.1,-.6,-.12].forEach(y=>{const r=Math.max(.16,Rv(y)-.27);const x=s*(.16+Math.min(.42,r*.55));const o=new THREE.Mesh(new THREE.SphereGeometry(.17,18,12),zm);o.scale.set(1,1.2,.8);o.position.set(x,y,.03);o.rotation.z=s*.4;gC.add(pickable(w,o,ZB));
+  const e=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),em);e.position.set(x+s*.02,y-.08,.16);gC.add(pickable(w,e,ZB));
+  gC.add(pickable(w,fTube([V(s*.16,y+.1,.02),V(x-s*.08,y+.12,.04),V(x,y+.08,.05)],.03,fm,8),ZB));ZP.push(V(x,y,.15))}));
+ w.tick=()=>{const on=S.topic===VB||S.topic===ZB;if(gC.visible!==on){gC.visible=on;gI.visible=!on;return true}return false};
+ const cutOn=()=>S.topic===VB||S.topic===ZB;
+ w.anchors={[ST]:V(.5,3.95,0)};
+ w.extra=[{p:V(.42,3.72,.1),x:()=>tw()===1?'plakkerige bovenkant':'stempel',t:ST,when:()=>S.topic===ST},
+  {p:V(.2,2.2,.1),x:'stijl',t:ST,when:()=>S.topic===ST,min:2},
+  {p:V(.95,-.9,.55),x:'vruchtbeginsel ›',t:VB,when:()=>!cutOn(),lnk:1},
+  {p:ZP[6],x:()=>tv()===1?'hieruit groeit een zaad ›':'zaadbeginsel ›',t:ZB,when:cutOn,lnk:1},
+  {p:V(-1.12,-1.0,.02),x:'wand (wordt de vruchtwand)',t:VB,only:1,min:3},
+  {p:V(-.55,.15,.02),x:'holte',t:VB,only:1,min:3}];
+ w.keepFor={[ST]:[VB],[VB]:[ZB],[ZB]:[VB]};
+ w.focus={[ST]:[V(0,.5,0),13*CM],[VB]:[V(0,-.75,0),6.2*CM],[ZB]:[ZP[6].clone().setZ(0),2.3*CM]};
+ w.view={[ST]:V(.3,.25,1),[VB]:V(0,.12,1),[ZB]:V(.08,.1,1)};
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG(cutOn()?(tv()===1?[['#86c24a','wand'],['#a9bde0','holte'],['#f3edc0','hieruit groeien zaden']]:tv()===2?[['#86c24a','wand van het vruchtbeginsel'],['#a9bde0','holte'],['#f3edc0','zaadbeginsel']]:[['#86c24a','wand van het vruchtbeginsel'],['#a9bde0','holte'],['#f3edc0','zaadbeginsel'],['#d6609a','eicel']]):(tw()===1?[['#b5dd6a','plakkerige bovenkant'],['#8cc84b','vruchtbeginsel']]:[['#b5dd6a','stempel'],['#9fd35a','stijl'],['#8cc84b','vruchtbeginsel']]))});
+ return w}
+
+function buildZaadbeginsel(){const CM=MOB>1?MOB*1.5:1;const ZB='zaadbeginsel';
+ const w=newWorld({minD:1.6,maxD:18*CM,defD:9*CM,home:[.25,1.3],has:[ZB]});const g=w.group;seed=201;
+ const tz=()=>tierOf(ZB);const mat=(c,o)=>std(c,Object.assign({roughness:.6,bump:0},o||{}));
+ const RX=1.5,RY=2.0,CUT=[new THREE.Plane(V(0,0,-1),0)];
+ const body=new THREE.Mesh(new THREE.SphereGeometry(1,40,28),mat('#f1e39a',{clippingPlanes:CUT,side:THREE.DoubleSide,bump:.02}));body.scale.set(RX,RY,1.2);g.add(pickable(w,body,ZB));
+ /* snijvlak: beschermende lagen met cellen, holte, eicel bij de opening (canvas, doorzichtig buiten de vorm) */
+ const S2=768,EX=2.2,cv=document.createElement('canvas');cv.width=cv.height=S2;const c=cv.getContext('2d');const px=x=>(x/EX*.5+.5)*S2,py=y=>(.5-y/EX*.5)*S2,pr=r=>r/EX*.5*S2;
+ const ell=(cx,cy,rx,ry)=>{c.beginPath();c.ellipse(px(cx),py(cy),pr(rx),pr(ry),0,0,6.283)};
+ ell(0,0,RX,RY);c.fillStyle='#f3e7a6';c.fill();
+ c.strokeStyle='rgba(205,180,95,.7)';c.lineWidth=1.4;for(let i=0;i<520;i++){const a=rnd()*6.283,r=Math.sqrt(rnd());const x=Math.cos(a)*r*RX*.96,y=Math.sin(a)*r*RY*.96;const s=.07+rnd()*.03;c.beginPath();c.ellipse(px(x),py(y),pr(s),pr(s*.85),a,0,6.283);c.stroke()}
+ c.strokeStyle='rgba(200,170,80,.9)';c.lineWidth=3;ell(0,0,RX*.97,RY*.97);c.stroke();ell(0,0,RX*.8,RY*.84);c.stroke();
+ ell(0,-.2,.55,1.05);c.fillStyle='#aab9dc';c.fill();c.strokeStyle='#8b9bc4';c.lineWidth=2;c.stroke();
+ c.globalCompositeOperation='destination-out';c.beginPath();c.moveTo(px(-.13),py(-RY-.05));c.lineTo(px(-.06),py(-1.45));c.lineTo(px(.06),py(-1.45));c.lineTo(px(.13),py(-RY-.05));c.closePath();c.fill();c.globalCompositeOperation='source-over';
+ const tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;
+ const face=new THREE.Mesh(new THREE.PlaneGeometry(EX*2,EX*2),mat('#ffffff',{map:tex,transparent:true,alphaTest:.5,side:THREE.DoubleSide,roughness:.75}));face.position.z=.003;g.add(pickable(w,face,ZB));
+ /* eicel met kern, dicht bij de opening */
+ const EI=V(0,-.92,.06);const ei=new THREE.Mesh(new THREE.SphereGeometry(.33,22,16),mat('#e7a3c4',{roughness:.35,transparent:true,opacity:.92}));ei.position.copy(EI);g.add(pickable(w,ei,ZB));
+ const kn=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),mat('#a23b7a',{roughness:.35}));kn.position.copy(EI).add(V(.05,-.06,.24));g.add(pickable(w,kn,ZB));
+ /* steeltje naar de wand van het vruchtbeginsel */
+ g.add(pickable(w,fTube([V(-.9,1.55,0),V(-1.6,2.1,0),V(-2.4,2.5,0),V(-3.0,2.6,0)],.28,mat('#e9dc8f',{clippingPlanes:CUT,side:THREE.DoubleSide}),20),ZB));
+ const wall=new THREE.Mesh(new THREE.BoxGeometry(1.1,3.4,1.6),mat('#e6dc86',{clippingPlanes:CUT}));wall.position.set(-3.55,2.2,-.2);g.add(wall);
+ w.anchors={};
+ w.extra=[{p:V(1.15,1.25,.02),x:'zaadbeginsel',t:ZB},
+  {p:V(1.05,-.6,.02),x:()=>tz()===1?'wordt na bevruchting een zaad':'beschermende lagen',t:ZB,max:2},
+  {p:V(.35,.3,.02),x:'vrouwelijke voortplantingscel',t:ZB,min:2,max:2},
+  {p:EI.clone().add(V(-.3,.2,.1)),x:'eicel',t:ZB,min:3},
+  {p:kn.position.clone().add(V(.13,-.02,.03)),x:'kern',t:ZB,min:3},
+  {p:V(0,-RY,.05),x:'opening (hier komt de stuifmeelbuis binnen)',t:ZB,min:3},
+  {p:V(1.3,.3,.02),x:'beschermende lagen (later zaadhuid)',t:ZB,min:3},
+  {p:V(-1.25,1.78,.1),x:'steeltje',t:ZB,min:2},
+  {p:V(-3.2,3.6,.4),x:'wand van het vruchtbeginsel',t:ZB,min:2}];
+ w.focus={[ZB]:[V(-.4,.1,0),9*CM]};w.view={[ZB]:V(.12,.12,1)};
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG(tz()<3?[['#f3e7a6','zaadbeginsel'],['#aab9dc','holte'],['#e7a3c4','vrouwelijke voortplantingscel']]:[['#f3e7a6','beschermende lagen'],['#aab9dc','holte'],['#e7a3c4','eicel'],['#a23b7a','kern van de eicel']])});
+ return w}
+
+const BUILD=id=>id.startsWith('atoom-')?buildAtom(id.slice(6)):({cel:buildCel,dna:buildDNA,water:buildWater,chromo:buildChromo,nucleo:buildNucleo,bp:buildBP,membraan:buildMembraan,replicatie:buildReplicatie,eiwit:buildEiwit,plant:buildPlant,chloro:buildChloro,foto:buildFoto,blad:buildBlad,orgblad:buildOrgBlad,spier:buildSpier,spiercel:buildSpiercel,bot:buildBot,arm:buildArm,bloem:buildBloem,meeldraad:buildMeeldraad,stamper:buildStamper,zaadbeginsel:buildZaadbeginsel})[id]();
 
 function init3D(){try{if(!window.THREE)throw 0;R=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:!low,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,low?1.25:1.75));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.localClippingEnabled=true}catch(e){$('#noGL').style.display='grid';return false}
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(45,1,.05,200);ray=new THREE.Raycaster();cam.tg=V(0,0,0);
@@ -3142,11 +3494,11 @@ function enterWorld(id,topic,dir,after,from){if(!R){if(after)after();return}if(t
   if(topic){setTopic(topic)}else{applyHi();renderHint();procReset()}if(after)after()};
  if(dir&&!reduce){trans=true;$('#fade').classList.add('on');setTimeout(()=>{doit();$('#fade').classList.remove('on');setTimeout(()=>trans=false,300)},280)}else doit()}
 const worldOf=id=>TOP[id].world==='cel'&&chain(id).includes('plantencel')?'plant':TOP[id].world;
-function go(id){if(!TOP[id])return;if(id==='cel'||id==='bot')delete S.via[id];if(!ok(id)){toast('Dit onderwerp hoort niet bij jouw leerstof.');return}const t=TOP[id];
+function go(id){if(!TOP[id])return;if(id==='cel'||id==='bot')delete S.via[id];const t=TOP[id];
  if(R&&cur&&cur.has.includes(id)&&t.world==='cel'&&id!==cur.has[0])S.via[id]=cur.has[0];
  if(R&&(!cur||!cur.has.includes(id))){const wd=worldOf(id);const dir=cur?(depth(wd)>depth(S.world)?'in':depth(wd)<depth(S.world)?'out':null):null;enterWorld(wd,id,dir);return}
  setTopic(id);if(R&&cur.focus[id])fly(cur.focus[id][0],cur.focus[id][1],null,cur.view&&cur.view[id])}
-const depth=w=>w.startsWith('atoom-')?6:({arm:-3,bot:-2,spier:-2,spiercel:0,orgblad:-2,blad:-1,cel:0,plant:0,chromo:1,chloro:1,foto:2,membraan:1,water:2,nucleo:2,eiwit:2,dna:3,replicatie:3,bp:4})[w];
+const depth=w=>w.startsWith('atoom-')?6:({bloem:-2,meeldraad:-1.5,stamper:-1.5,zaadbeginsel:-1,arm:-3,bot:-2,spier:-2,spiercel:0,orgblad:-2,blad:-1,cel:0,plant:0,chromo:1,chloro:1,foto:2,membraan:1,water:2,nucleo:2,eiwit:2,dna:3,replicatie:3,bp:4})[w];
 function upTarget(){const c=chain(S.topic);for(let i=c.length-2;i>=0;i--){if(ok(c[i])&&!cur.has.includes(c[i]))return c[i]}return null}
 function isoOn(){return S.focus&&!S.markers&&!S.pointTask}
 function applyVis(w){if(!w)return;const iso=isoOn()&&w===cur&&S.topic!==w.has[0]&&!(w.noIso||[]).includes(S.topic);const kf=(w.keepFor||{})[S.topic]||[];w.group.traverse(o=>{if(o.isGroup||o===w.group)return;const t=o.userData.topic;let v=o.userData.decor?FULL():t?!!res(t):true;
@@ -3175,12 +3527,12 @@ function zoomTo(want,user){if(!cur||trans)return;tween=null;
  cam.d=Math.max(cur.minD,Math.min(cur.maxD,want));syncSlider();dirty=true}
 $('#zIn').onclick=()=>zoomTo(cam.d/1.25,true);$('#zOut').onclick=()=>zoomTo(cam.d*1.25,true);
 $('#zr').oninput=e=>{if(!cur)return;const k=e.target.value/100;zoomTo(Math.exp(Math.log(cur.maxD)-k*(Math.log(cur.maxD)-Math.log(cur.minD))),false)};
-$('#upBtn').onclick=()=>{if(!cur)return;if(!goUp()){if(['bot','arm','spier','orgblad'].includes(S.world))toast('Verder uitzoomen komt later.');else go(cur.has[0]==='plantencel'?'plantencel':'cel')}};
+$('#upBtn').onclick=()=>{if(!cur)return;if(!goUp()){if(['bot','arm','spier','orgblad','bloem'].includes(S.world))toast('Verder uitzoomen komt later.');else go(cur.has[0]==='plantencel'?'plantencel':'cel')}};
 $('#legend').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(!b||!R)return;S.pair=b.dataset.pair;delete W.bp;if(S.world==='bp')enterWorld('bp',S.topic,null)});
 $('#labBtn').onclick=e=>{S.labels=!S.labels;e.currentTarget.setAttribute('aria-pressed',S.labels);drawLabels()};
 function drawLabels(){const box=$('#labels');if(!cur||!camera){box.innerHTML='';return}const s=$('#stage'),W2=s.clientWidth,H2=s.clientHeight;let h='';
  const markers=S.markers&&S.world===(S.mworld||'cel')?S.markers:null;
- const list=markers?markers.map((t,i)=>[t,String(i+1),'num']):(S.labels&&!S.pointTask?cur.has.filter(t=>ok(t)&&cur.anchors[t]&&(!isoOn()||t===S.topic)).map(t=>[t,TOP[t].name,t===S.topic?'sel':'']).concat((cur.extra||[]).filter(e=>res(e.t)&&(!isoOn()||res(e.t)===S.topic)&&(!e.only||res(e.t)===S.topic)&&(!e.min||tierOf(e.t)>=e.min)&&(!e.max||tierOf(e.t)<=e.max)&&(!e.when||e.when())).map(e=>[res(e.t),typeof e.x==='function'?e.x():e.x,'lx',e.p])):[]);
+ const list=markers?markers.map((t,i)=>[t,String(i+1),'num']):(S.labels&&!S.pointTask?cur.has.filter(t=>ok(t)&&cur.anchors[t]&&(!isoOn()||t===S.topic)).map(t=>[t,(vd(t)?VDI:'')+TOP[t].name,(t===S.topic?'sel':'')+(vd(t)?' vdl':'')]).concat((cur.extra||[]).filter(e=>res(e.t)&&(!vd(res(e.t))||e.lnk||!cur.has.includes(e.t)||res(e.t)===S.topic)&&(!isoOn()||res(e.t)===S.topic)&&(!e.only||res(e.t)===S.topic)&&(!e.min||tierOf(e.t)>=e.min)&&(!e.max||tierOf(e.t)<=e.max)&&(!e.when||e.when())).map(e=>[res(e.t),typeof e.x==='function'?e.x():e.x,'lx'+(vd(res(e.t))&&res(e.t)!==S.topic&&(e.lnk||!cur.has.includes(e.t))?' vdl':''),e.p])):[]);
  const pr=procOf();if(pr&&pr.dyn&&S.labels&&!S.pointTask&&!markers){list.length=0;pr.dyn(S.pt).forEach(d=>list.push([S.topic,d.x,'lx',d.p]))}
  list.forEach(([t,txt,cl,pp])=>{const a=pp||cur.anchors[t];if(!a)return;const p=a.clone().project(camera);if(p.z>1)return;const x=(p.x+1)/2*W2,y=(1-p.y)/2*H2;if(x<0||x>W2||y<0||y>H2)return;
   h+=`<div class="lab ${cl}" style="left:${x}px;top:${y}px" data-t="${markers?'':t}"><span>${txt}</span><i></i><b></b></div>`});box.innerHTML=h}

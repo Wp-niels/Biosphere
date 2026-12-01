@@ -46,7 +46,15 @@ Iedereen kan inzoomen; diepgang via FS(): 0 = onderbouw, vmbo, havo/vwo 4 (in he
 | Bot, beenweefsel, kraakbeen | Bvj 1 4.2.4/4.2.5; 3B 4.2.1; 3K/3GT 5.1.3, 5.2.1; havo/vwo 4 1.2.2 |
 | Buigspier en strekspier | Bvj 1 4.4.9; 3B 4.4.2; 3K/3GT 5.4.1; havo 4 5.6.2; vwo 5 7.6.2 |
 
-## Volgende: de bloem (voorstel, nog te bouwen)
+## Bloem (gebouwd 1 dec)
+| Onderwerp | Wie (verplicht) | Onderbouwing |
+|---|---|---|
+| Bloem, meeldraad, helmknop en stuifmeel, stamper, vruchtbeginsel | iedereen | Bvj 1 6.1.1–6.4.7; 4B 7.4.2–7.5.3; 4K 8.4.2–8.5.2; 4GT 9.4.2–9.5.2 |
+| Zaadbeginsel | kader, gt, havo, vwo (basis: verdieping) | idem |
+
+Alle onderwerpen zijn voor iedereen bereikbaar; buiten de verplichte leerstof verschijnt het oranje verdiepingsbalkje.
+
+## Bloem: begrippen per uitlegniveau
 Begrippen (Bvj 1 6.1.1–6.4.7 alle niveaus; 4B 7.4.2–7.5.3; 4K 8.4.2–8.5.2; 4GT 9.4.2–9.5.2):
 - basis: kelkblad, kroonblad, meeldraad, stamper, stuifmeel(korrel), vruchtbeginsel, nectar
 - kader/gt/havo/vwo: + bloemkelk, bloemkroon, helmdraad, helmknop, stempel, stijl, zaadbeginsel
