@@ -1,6 +1,6 @@
 # BioSphere – maquette koraalrif (Great Barrier Reef), gebouwd met Blender (bpy).
-# Gebruik: python3 tools/blender/koraalrif.py [uit.png] [samples] [dichtbij]  |  python3 tools/blender/koraalrif.py --web uit.glb
-# Referentie: docs/referenties/koraalrif.webp. Hulpfuncties overgenomen uit amazone.py.
+# Gebruik: python3 tools/blender/koraalrif.py [uit.png] [samples] [onderwater]  |  python3 tools/blender/koraalrif.py --web uit.glb
+# Referenties: docs/referenties/koraalrif.webp en koraalrif-sfeer.webp. Modellen in tools/blender/bronnen/koraalrif (zie BRONNEN.md).
 import bpy, math, random, sys, os
 WEB = '--web' in sys.argv  # lichte versie voor de website (python3 amazone.py --web uit.glb)
 from mathutils import Vector, Matrix, Euler, noise
@@ -141,39 +141,35 @@ def eye(F, c, r=.018, ring=None):
     ell(F, (c[0] + r * .4, c[1], c[2]), (r, r, r), (.03, .03, .03), seg=8, ring=6)
 
 
-# ================= koraalrif =================
-tr.inputs['Color'].default_value = (.62, .86, .97, 1)
-random.seed(11)
-X0, X1, Y0, Y1, ZB = -6.5, 6.5, -4.6, 4.6, -4.4
-WL = 0.0  # wateroppervlak
-# rifbulten: (x, y, rx, ry, top)
-BUMPS = [(-3.4, 3.0, 3.3, 1.7, -.75), (.6, 3.3, 3.0, 1.4, -.95), (3.2, 2.2, 1.6, 1.6, -1.3), (-5.4, .6, 1.3, 2.4, -1.5),
-         (-1.2, -.2, 1.25, 1.0, -1.75), (2.1, -1.4, .9, .8, -2.25), (5.1, 3.7, 2.1, 1.5, .95)]
-ISL = BUMPS[-1]
+# ================= koraalrif (versie 2: diep water, echte modellen) =================
+import numpy as np
+BRON = next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--bron=')), os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bronnen', 'koraalrif'))
+ARGS = [a for a in sys.argv if not a.startswith('--')]
+tr.inputs['Color'].default_value = (.8, .93, 1, 1)
+random.seed(5)
+X0, X1, Y0, Y1, ZB = -7.0, 7.0, -5.0, 5.0, -9.0
+WL = 0.0
+def ccx(y): return .7 * math.sin(y * .45) + .3
+def cw(y): return 1.5 + .3 * (y - Y0) / (Y1 - Y0)
 def sand(x, y):
-    p = (x, y, 0); return -3.05 + .22 * (y / 4.6) + .1 * nz(p, .5, 1) + .03 * math.sin(x * 4 + nz(p, .8) * 3)
-def reefg(x, y):
-    g = 0.0
-    for cx, cy, rx, ry, t in BUMPS:
-        d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2; g = max(g, math.exp(-d * 1.6))
-    return g
+    p = (x, y, 0); return -6.3 - 1.0 * ss(-1.5, 5, y) + .12 * nz(p, .5, 1) + .04 * math.sin(x * 5 + nz(p, .8) * 3)
+def wallt(x, y):
+    d = abs(x - ccx(y)) - cw(y); return ss(-.2, 3.2, d)
+def top(x, y):
+    return (-2.0 if x < ccx(y) else -2.7) + .5 * nz((x, y, 0), .35, 3) - .6 * ss(2, 5, y)
 def H(x, y):
-    s = sand(x, y); best = s
-    for cx, cy, rx, ry, t in BUMPS:
-        d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2; g = math.exp(-d * 1.6) ** (.18 if t > 0 else .55)
-        best = max(best, s + (t - s) * g)
-    return best + .18 * reefg(x, y) * nz((x, y, 0), 1.7, 5)
-def isReef(x, y): return H(x, y) > sand(x, y) + .35
+    s = sand(x, y); t = wallt(x, y)
+    return s + (top(x, y) - s) * t + .35 * t * nz((x, y, 0), 1.3, 5)
+def isReef(x, y): return wallt(x, y) > .1
 def topcol(x, y, z):
     p = (x, y, z)
-    if z > WL + .05:  # eiland
-        return lin((.32, .52, .2)) if z > .75 + .15 * nz(p, 2) else lin(mix((.62, .56, .46), (.48, .43, .36), .5 + .5 * nz(p, 4)))
     if isReef(x, y):
-        return lin(mix((.56, .46, .5), (.7, .6, .52), .5 + .5 * nz(p, 3.2, 2)))
-    return lin(mix((.86, .8, .64), (.76, .7, .55), .5 + .5 * nz(p, 2.5, 7)))
+        a = nz(p, 3.1, 8)
+        return lin(mix((.3, .4, .26), (.44, .5, .3), .5 + .5 * a)) if a > .25 else lin(mix((.36, .3, .36), (.55, .47, .44), .5 + .5 * nz(p, 2.6, 2)))
+    return lin(mix((.9, .85, .7), (.8, .74, .6), .5 + .5 * nz(p, 2.5, 7)))
 
-# ---------- bodem ----------
-NX, NY = (64, 46) if WEB else (130, 92)
+# ---------- bodem en wanden ----------
+NX, NY = (70, 50) if WEB else (150, 108)
 gm = MB(); V, Fc, C = [], [], []
 for j in range(NY + 1):
     for i in range(NX + 1):
@@ -187,240 +183,175 @@ def edge_pts(k):
     for i in range(n + 1):
         t = i / n
         yield ((X0 + (X1 - X0) * t, Y0) if k == 0 else (X1, Y0 + (Y1 - Y0) * t) if k == 1 else (X1 - (X1 - X0) * t, Y1) if k == 2 else (X0, Y1 - (Y1 - Y0) * t))
-def strat(p, top):
-    d = top - p.z
-    if d < .12: return lin((.8, .74, .58))
-    b = math.sin(p.z * 7 + nz(p, 1.2) * 2)
-    return lin(mix((.72, .66, .54), (.6, .54, .45), .5 + .5 * b))
+def strat(p, tp):
+    if tp - p.z < .15: return topcol(p.x, p.y, tp)
+    b = math.sin(p.z * 6 + .4 * nz(p, .4))
+    return lin(mix((.74, .68, .56), (.6, .54, .45), .5 + .5 * b))
 water = MB()
 for k in range(4):
     pts = list(edge_pts(k)); n = len(pts); V, Fc, C = [], [], []; WV, WF = [], []
     for (x, y) in pts:
-        top = H(x, y)
-        for r in range(6):
-            z = ZB + (top - ZB) * r / 5; p = Vector((x, y, z)); V.append(p); C.append(strat(p, top))
-        WV += [Vector((x, y, min(top, WL))), Vector((x, y, WL))]
+        tp = H(x, y)
+        for r in range(7):
+            z = ZB + (tp - .2 - ZB) * r / 5 if r < 6 else tp; p = Vector((x, y, z)); V.append(p); C.append(strat(p, tp))
+        WV += [Vector((x, y, tp)), Vector((x, y, WL))]
     for i in range(n - 1):
-        for r in range(5):
-            a = i * 6 + r; Fc.append((a, a + 6, a + 7, a + 1))
+        for r in range(6):
+            a = i * 7 + r; Fc.append((a, a + 7, a + 8, a + 1))
         a = i * 2; WF.append((a, a + 2, a + 3, a + 1))
     gm.add(V, Fc, C); water.add(WV, WF, [lin((.4, .7, .85))] * len(WV))
 gm.add([Vector((X0, Y0, ZB)), Vector((X1, Y0, ZB)), Vector((X1, Y1, ZB)), Vector((X0, Y1, ZB))], [(0, 3, 2, 1)], [lin((.5, .45, .38))] * 4)
-# wateroppervlak met golfjes (gat bij het eiland wordt door het eiland bedekt)
-WN = 40 if WEB else 90; V, Fc = [], []
+WN = 40 if WEB else 110; V, Fc = [], []
 for j in range(WN + 1):
     for i in range(WN + 1):
         x = X0 + (X1 - X0) * i / WN; y = Y0 + (Y1 - Y0) * j / WN
-        V.append(Vector((x, y, WL + .035 * nz((x, y, 0), 1.6, 9) + .02 * math.sin(x * 3 + y))))
+        V.append(Vector((x, y, WL + .04 * nz((x, y, 0), 1.4, 9) + .02 * math.sin(x * 3 + y))))
 for j in range(WN):
     for i in range(WN):
         a = j * (WN + 1) + i; Fc.append((a, a + 1, a + WN + 2, a + WN + 1))
 water.add(V, Fc, [lin((.4, .7, .85))] * len(V))
 
-# ---------- rotsboog (grot) ----------
-rock = MB()
-def rockcol(p, t): return lin(mix((.5, .42, .46), (.64, .55, .5), .5 + .5 * nz(p, 3.5)))
-ARCH = []
-for i in range(15):
-    a = math.pi * i / 14; x = 4.55 - 1.15 * math.cos(a); y = -.15 + .25 * math.sin(a * 2); z = sand(x, y) - .1 + 1.55 * math.sin(a)
-    ARCH.append(Vector((x, y, z)))
-tube(rock, ARCH, [.55 + .12 * nz(p, 2) for p in ARCH], rockcol, k=12)
-for p in ARCH[2:13:2]:
-    blob(rock, p + Vector((R(-.1, .1), R(-.15, .15), .1)), .45, .5, .4, None, rough=.35, colf=lambda q, d: rockcol(q, 0))
+# ---------- echte modellen inlezen ----------
+def load(name, size, decim=None):
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(BRON, name + '.glb'))
+    new = [o for o in bpy.data.objects if o not in before]
+    ms = [o for o in new if o.type == 'MESH']
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in ms: o.select_set(True)
+    bpy.context.view_layer.objects.active = ms[0]
+    for o in ms: o.parent = None if False else o.parent
+    bpy.ops.object.parent_clear(type='CLEAR_KEEP_TRANSFORM')
+    if len(ms) > 1: bpy.ops.object.join()
+    ob = bpy.context.view_layer.objects.active
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    for o in new:
+        if o != ob and o.name in bpy.data.objects: bpy.data.objects.remove(o)
+    bb = [Vector(c) for c in ob.bound_box]
+    lo = Vector([min(v[i] for v in bb) for i in range(3)]); hi = Vector([max(v[i] for v in bb) for i in range(3)])
+    k = size / max(hi - lo)
+    ob.data.transform(Matrix.Translation(-Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))))
+    ob.data.transform(Matrix.Scale(k, 4))
+    if decim and WEB:
+        m = ob.modifiers.new('d', 'DECIMATE'); m.ratio = decim
+        bpy.ops.object.modifier_apply(modifier='d')
+    ob.location = (0, 0, -50); ob.hide_render = True
+    return ob
+def tinted(ob, col, lift=.12, tag=''):
+    me = ob.data.copy(); mt = me.materials[0].copy(); me.materials[0] = mt
+    b = next(n for n in mt.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    ln = b.inputs['Base Color'].links
+    if ln and ln[0].from_node.type == 'TEX_IMAGE':
+        tn = ln[0].from_node; im = tn.image.copy(); im.name = ob.name + tag
+        px = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(px); px = px.reshape(-1, 4)
+        g = px[:, :3].mean(axis=1, keepdims=True)
+        px[:, :3] = np.clip(lift + g * np.array(lin(col), dtype=np.float32) * 1.25, 0, 1)
+        im.pixels.foreach_set(px.ravel()); im.pack(); tn.image = im
+    else:
+        b.inputs['Base Color'].default_value = (*lin(col), 1)
+    return me
+def place(me, name, p, yaw=0.0, sc=1.0, tilt=0.0, pitch=0.0):
+    o = bpy.data.objects.new(name, me); sc_ = bpy.context.scene; sc_.collection.objects.link(o)
+    o.location = p; o.rotation_euler = (tilt, pitch, yaw); o.scale = (sc, sc, sc); return o
 
-# ---------- koraal ----------
-cor = MB(); show = MB()
-PAL = [(.95, .35, .55), (.75, .35, .85), (1., .55, .2), (.98, .82, .3), (.95, .45, .35), (.55, .4, .9), (.35, .8, .7)]
-def branchy(mb, p, s, col, depth=2, d=Vector((0, 0, 1))):
-    cl = lin(col); tip = lin(mix(col, (1, 1, .9), .35))
-    def grow(o, d, L, r, k):
-        pts = [o + d * L * t + Vector((0, 0, .05 * L * t)) for t in (0, .35, .7, 1)]
-        tube(mb, pts, [r, r * .9, r * .8, r * .7], lambda q, t: cl if t < .7 else tip, k=6)
-        if k:
-            for _ in range(2 if WEB else 3):
-                nd = (d + Vector((R(-.8, .8), R(-.8, .8), R(.1, .7)))).normalized(); grow(pts[-1], nd, L * .7, r * .72, k - 1)
-    for _ in range(3 if WEB else 5):
-        grow(p, (d + Vector((R(-.6, .6), R(-.6, .6), 0))).normalized(), .45 * s, .07 * s, depth)
-def brain(mb, p, s, col):
-    c1, c2 = lin(col), lin(mix(col, (.2, .25, .15), .45))
-    blob(mb, p, .42 * s, .38 * s, .3 * s, None, rough=.1, seg=18, ring=12, top_only=True,
-         colf=lambda q, d: c1 if math.sin((q.x * 9 + nz(q, 3) * 4) * 3 / s) > 0 else c2)
-def table(mb, p, s, col):
-    tube(mb, [p, p + Vector((0, 0, .3 * s))], [.08 * s, .06 * s], lin(mix(col, (.4, .3, .3), .4)), k=6)
-    blob(mb, p + Vector((0, 0, .34 * s)), .42 * s, .36 * s, .06 * s, lin(col), rough=.15, seg=16, ring=6)
-def fan(mb, p, s, col):
-    for k in range(2):
-        a = R(0, 6.28); ax = Vector((R(-.2, .2), R(-.2, .2), 1)).normalized()
-        leaf(mb, p, ax, Vector((math.cos(a), math.sin(a), 0)), .75 * s, .5 * s, lin(col), bend=.05, fold=0, tip=lin(mix(col, (1, 1, 1), .25)))
-def fingers(mb, p, s, col):
-    for _ in range(9 if WEB else 14):
-        d = Vector((R(-.5, .5), R(-.5, .5), 1)).normalized(); o = p + Vector((R(-.15, .15) * s, R(-.15, .15) * s, 0)); L = R(.2, .4) * s
-        tube(mb, [o, o + d * L * .5, o + d * L], [.06 * s, .055 * s, .045 * s], lin(col), k=6)
-KINDS = [branchy, branchy, branchy, brain, brain, table, fan, fingers, fingers]
-KEEP = [(-2.0, -1.3, 1.1), (-.6, -.9, .9), (2.6, -.9, .8), (.4, -2.6, .9), (1.9, -2.3, .7), (3.6, -.3, 1.2), (1.3, -.6, .6)]
-def free_spot(x, y, used, m):
-    return all((x - a) ** 2 + (y - b) ** 2 > m * m for a, b in used)
-used = []
-n_c = 70 if WEB else 140
-tries = 0
-while len([1 for u in used]) < n_c and tries < 4000:
-    tries += 1; x, y = R(X0 + .3, X1 - .3), R(Y0 + .3, Y1 - .3); z = H(x, y)
-    if not isReef(x, y) or z > WL - .35 or (x - ISL[0]) ** 2 + (y - ISL[1]) ** 2 < 3.2: continue
-    if not free_spot(x, y, used, .42) or any((x - a) ** 2 + (y - b) ** 2 < r * r for a, b, r in KEEP): continue
-    used.append((x, y)); kind = random.choice(KINDS); s = R(.7, 1.25)
-    kind(cor, Vector((x, y, z - .05)), s, random.choice(PAL))
-for p in ARCH[3:12:3]:
-    branchy(cor, p + Vector((0, 0, .45)), .7, random.choice(PAL))
-# showstuk vooraan (klikbaar als koraal)
-branchy(show, Vector((-.9, -1.0, H(-.9, -1.0) - .05)), 1.6, (.98, .38, .6), depth=2)
-brain(show, Vector((-1.75, -.6, H(-1.75, -.6) - .08)), 1.3, (.7, .78, .38))
-fingers(show, Vector((-.2, -.35, H(-.2, -.35))), 1.2, (1., .6, .22))
+PAL = [(.95, .45, .62), (.62, .42, .88), (1., .58, .32), (.95, .85, .42), (.62, .74, .42), (.45, .62, .95), (.95, .55, .5)]
+CORS = [('Acropora_cervicornis', 1.0, .06), ('Pocillopora_meandrina', .8, .06), ('Pocillopora_damicornis', .8, .06),
+        ('Porites_compressa', .9, .06), ('Goniastrea', .8, .06), ('Acropora_palmerae', .9, .06), ('Fungia', .5, .06)]
+VAR = []
+for nm, sz, dc in CORS:
+    t = load(nm, sz, dc)
+    for c in random.sample(PAL, 3): VAR.append((tinted(t, c, tag=str(c)), nm))
+FAN = load('Stylaster', 1.3, .06); FANV = [tinted(FAN, c) for c in ((.92, .3, .32), (.95, .45, .55))]
+KEEP = [(2.9, -2.4, 1.0), (-2.6, -3.0, .9), (1.9, -3.3, .9), (.5, -4.2, .8), (3.7, -.6, .9), (-4.6, -3.6, 1.4)]
+used = []; n_c = 0; tries = 0; N_C = 120 if WEB else 260
+while n_c < N_C and tries < 6000:
+    tries += 1; x, y = R(X0 + .35, X1 - .35), R(Y0 + .35, Y1 - .35)
+    if wallt(x, y) < .18: continue
+    if any((x - a) ** 2 + (y - b) ** 2 < r * r for a, b, r in KEEP) or any((x - a) ** 2 + (y - b) ** 2 < .42 ** 2 for a, b in used): continue
+    used.append((x, y)); n_c += 1
+    if random.random() < .14: place(random.choice(FANV), 'Koraal', Vector((x, y, H(x, y) - .05)), R(0, 6.28), R(.8, 1.3), R(-.1, .1)); continue
+    me, nm = random.choice(VAR); s = R(.75, 1.5) * (1.4 if y > 2 else 1)
+    place(me, 'Koraal', Vector((x, y, H(x, y) - .06)), R(0, 6.28), s, R(-.15, .15), R(-.15, .15))
+# showstukken vooraan (klikbaar als koraal)
+for (x, y, k, s) in ((-1.6, -2.2, 0, 1.6), (3.9, -3.4, 3, 1.4), (-3.4, -1.0, 6, 1.5)):
+    me, nm = VAR[k]; place(me, 'org_koraal__%d' % k, Vector((x, y, H(x, y) - .06)), R(0, 6.28), s)
 
 # ---------- zeegras ----------
 grass = MB()
-for k in range(160 if WEB else 420):
-    x, y = R(-6.2, -2.4), R(-4.4, -2.0)
-    if isReef(x, y): continue
-    p = Vector((x, y, H(x, y) - .02)); a = R(0, 6.28)
-    leaf(grass, p, Vector((R(-.25, .25), R(-.25, .25), 1)), Vector((math.cos(a), math.sin(a), 0)), R(.6, 1.15), .07, lin((.3, .6, .2)), bend=R(.1, .35), fold=0, tip=lin((.55, .75, .3)))
+for k in range(240 if WEB else 600):
+    x, y = R(-6.7, -3.4), R(-4.8, -2.4); p = Vector((x, y, H(x, y) - .03)); a = R(0, 6.28)
+    leaf(grass, p, Vector((R(-.2, .2), R(-.2, .2), 1)), Vector((math.cos(a), math.sin(a), 0)), R(.7, 1.4), .07, lin((.3, .6, .22)), bend=R(.1, .35), fold=0, tip=lin((.6, .78, .32)))
+grass.obj('org_zeegras', M_LEAF)
 
-# ---------- dieren ----------
-def fin(F, base, d, L, W, col, tip=None, n=(0, 1, 0)): feather(F, base, d, n, L, W, col, tip=tip, bend=.05)
-def clownvis(o, yaw, sc):
-    F = Fr(o, yaw, sc)
-    def cc(lp, d):
-        x = lp.x
-        for a, b in ((.1, .14), (-.02, .03), (-.15, -.12)):
-            if a - .012 < x < b + .012: return (.05, .05, .05) if (x < a or x > b) else (1, 1, 1)
-        return (1, .42, .05)
-    ell(F, (0, 0, 0), (.2, .065, .11), None, colf=cc, seg=20, ring=12)
-    eye(F, (.14, .045, .025), .018, (1, .6, .2)); eye(F, (.14, -.045, .025), .018, (1, .6, .2))
-    fin(F, (-.18, 0, 0), (-1, 0, .15), .12, .15, (1, .42, .05), (.05, .05, .05))
-    fin(F, (.02, 0, .09), (-.6, 0, 1), .08, .17, (1, .42, .05), (.05, .05, .05))
-    for s_ in (1, -1): fin(F, (.07, .05 * s_, -.03), (-.6, .5 * s_, -.4), .07, .06, (1, .5, .1), n=(0, 0, 1))
+# ---------- zeeanemoon (zelf gebouwd) ----------
 def anemoon(p, sc):
     F = Fr(p, 0, sc)
     ell(F, (0, 0, .06), (.22, .22, .09), (.55, .3, .4))
-    for i in range(60 if WEB else 110):
+    for i in range(90 if WEB else 200):
         a = R(0, 6.28); r = R(0, .2); b = Vector((math.cos(a) * r, math.sin(a) * r, .12))
-        d = Vector((math.cos(a) * (.3 + r * 2), math.sin(a) * (.3 + r * 2), 1)).normalized(); L = R(.18, .3)
-        pts = [b, b + d * L * .5 + Vector((R(-.03, .03), R(-.03, .03), 0)), b + d * L]
-        limb(F, pts, (.028, .025, .022), lambda q, t: mix((.95, .55, .25), (1, .8, .55), t), k=6)
-def vis(F, body, colf, fincol, tipcol=None, tail=.16, dors=.14):
-    ell(F, (0, 0, 0), body, None, colf=colf, seg=22, ring=12)
-    fin(F, (-body[0] * .92, 0, 0), (-1, 0, .3), tail, tail * .9, fincol, tipcol); fin(F, (-body[0] * .92, 0, 0), (-1, 0, -.3), tail, tail * .9, fincol, tipcol)
-    fin(F, (0, 0, body[2] * .9), (-.5, 0, 1), dors * .6, dors * 1.3, fincol, tipcol)
-    for s_ in (1, -1): fin(F, (body[0] * .3, body[1] * .9 * s_, -body[2] * .2), (-.6, .6 * s_, -.3), body[0] * .3, body[2] * .4, fincol, n=(0, 0, 1))
-def papegaaivis(o, yaw, sc):
-    F = Fr(o, yaw, sc)
-    vis(F, (.3, .09, .15), lambda lp, d: mix((.2, .75, .7), (.3, .45, .9), .5 + .5 * math.sin(lp.x * 25)) if nz(lp, 30) < .25 else (.95, .5, .7), (.3, .55, .85), (.95, .5, .7))
-    ell(F, (.29, 0, -.01), (.05, .05, .045), (.85, .9, .85)); eye(F, (.22, .055, .04), .02, (1, .8, .3)); eye(F, (.22, -.055, .04), .02, (1, .8, .3))
-def rifhaai(o, yaw, sc):
-    F = Fr(o, yaw, sc, pitch=.05)
-    ell(F, (0, 0, 0), (.7, .12, .13), None, colf=lambda lp, d: (.92, .92, .9) if d.z < -.2 else (.48, .52, .56), seg=24, ring=12)
-    ell(F, (.66, 0, -.01), (.14, .1, .08), (.48, .52, .56))
-    eye(F, (.68, .07, .02), .016); eye(F, (.68, -.07, .02), .016)
-    W_ = (.97, .97, .97)
-    fin(F, (.05, 0, .1), (-.4, 0, 1), .26, .22, (.48, .52, .56), W_)
-    fin(F, (-.68, 0, 0), (-.8, 0, .7), .34, .14, (.48, .52, .56), W_); fin(F, (-.68, 0, 0), (-.8, 0, -.5), .22, .12, (.48, .52, .56))
-    for s_ in (1, -1): fin(F, (.3, .1 * s_, -.06), (-.4, 1 * s_, -.3), .3, .14, (.48, .52, .56), n=(0, 0, 1))
-def schildpad(o, yaw, sc):
-    F = Fr(o, yaw, sc, pitch=-.1)
-    def shell(lp, d):
-        if d.z < -.3: return (.85, .78, .55)
-        v = noise.voronoi(lp * 7)[0][0]; return (.2, .15, .08) if v < .12 else mix((.42, .36, .18), (.58, .48, .25), .5 + .5 * nz(lp, 9))
-    ell(F, (0, 0, 0), (.45, .35, .13), None, colf=shell, seg=28, ring=14)
-    skin = lambda lp, d: mix((.45, .48, .35), (.6, .62, .48), .5 + .5 * nz(lp, 20))
-    ell(F, (.52, 0, .02), (.13, .09, .08), None, colf=skin); eye(F, (.6, .06, .05), .016); eye(F, (.6, -.06, .05), .016)
-    for s_ in (1, -1):
-        fin(F, (.25, .3 * s_, -.02), (.2, 1 * s_, -.15), .62, .22, (.35, .4, .28), (.5, .55, .4), n=(0, 0, 1))
-        fin(F, (-.38, .22 * s_, -.02), (-.6, .7 * s_, -.1), .22, .14, (.5, .52, .38), n=(0, 0, 1))
-def doejong(o, yaw, sc):
-    F = Fr(o, yaw, sc, pitch=.15)
-    gr = lambda lp, d: mix((.6, .55, .5), (.5, .45, .42), .5 + .5 * nz(lp, 6)) if d.z > -.3 else (.72, .66, .6)
-    ell(F, (0, 0, 0), (.72, .27, .25), None, colf=gr, seg=28, ring=14); ell(F, (.7, 0, -.04), (.19, .17, .16), None, colf=gr)
-    ell(F, (.84, 0, -.13), (.08, .13, .08), (.62, .55, .5)); eye(F, (.8, .1, .03), .014); eye(F, (.8, -.1, .03), .014)
-    for s_ in (1, -1): fin(F, (.42, .2 * s_, -.12), (.2, 1 * s_, -.6), .25, .12, (.52, .47, .44), n=(0, 0, 1))
-    fin(F, (-.7, 0, 0), (-.6, 1, 0), .38, .2, (.52, .47, .44), n=(0, 0, 1)); fin(F, (-.7, 0, 0), (-.6, -1, 0), .38, .2, (.52, .47, .44), n=(0, 0, 1))
-def zeester(o, yaw, sc):
-    F = Fr(o, yaw, sc); cc = lambda q, t: mix((.95, .5, .2), (1, .72, .4), t)
-    ell(F, (0, 0, .03), (.09, .09, .04), (.95, .5, .2))
-    for k in range(5):
-        a = 2 * math.pi * k / 5; c, s_ = math.cos(a), math.sin(a)
-        limb(F, [(c * .03, s_ * .03, .03), (c * .15, s_ * .15, .03), (c * .28, s_ * .28 + .01, .02), (c * .36, s_ * .36, .015)], (.06, .045, .028, .012), cc)
-def zeeegel(o, sc):
-    F = Fr(o, 0, sc); ell(F, (0, 0, .06), (.1, .1, .07), (.12, .05, .15))
-    for k in range(40 if WEB else 70):
-        a = R(0, 6.28); e = R(.05, 1.4); d = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)))
-        limb(F, [Vector((0, 0, .06)) + d * .08, Vector((0, 0, .06)) + d * .36], (.012, .004), (.1, .05, .12), k=4)
-def octopus(o, yaw, sc):
-    F = Fr(o, yaw, sc); rc = lambda lp, d: mix((.8, .3, .2), (.9, .45, .3), .5 + .5 * nz(lp, 18))
-    ell(F, (-.05, 0, .2), (.2, .16, .18), None, colf=rc, rot=(0, -.5, 0)); ell(F, (.08, 0, .1), (.11, .12, .09), None, colf=rc)
-    eye(F, (.12, .09, .14), .022, (.95, .85, .4)); eye(F, (.12, -.09, .14), .022, (.95, .85, .4))
-    for k in range(8):
-        a = 2 * math.pi * (k + .5) / 8; c, s_ = math.cos(a), math.sin(a); cu = R(.6, 1.4) * (1 if k % 2 else -1)
-        pts = [(c * .08 + .05, s_ * .08, .05)]
-        for i in range(1, 6):
-            t = i / 5; aa = a + cu * t * t; pts.append((math.cos(aa) * (.1 + .35 * t) + .05, math.sin(aa) * (.1 + .35 * t), .02 + .05 * t * t))
-        limb(F, pts, (.045, .04, .032, .024, .015, .006), lambda q, t: (.85, .38, .26), k=6)
-def mossel(o, yaw, sc):
-    F = Fr(o, yaw, sc)
-    sh = lambda lp, d: mix((.82, .8, .74), (.6, .58, .52), .5 + .5 * math.sin(lp.x * 60))
-    for s_ in (1, -1): ell(F, (0, .08 * s_, .1), (.32, .07, .16), None, colf=sh, rot=(.25 * s_, 0, 0))
-    ell(F, (0, 0, .2), (.3, .07, .06), None, colf=lambda lp, d: (.1, .7, .75) if nz(lp, 40) > -.1 else (.2, .35, .85))
-def garnaal(o, yaw, sc):
-    F = Fr(o, yaw, sc, pitch=-.2)
-    for i in range(6):
-        x = .12 - i * .05; ell(F, (x, 0, .02 * math.sin(i * .6)), (.04, .028, .03), None, colf=lambda lp, d: (1, 1, 1) if abs(d.y) < .25 and d.z > 0 else (.9, .15, .12))
-    fin(F, (-.18, 0, .02), (-1, 0, 0), .07, .07, (.9, .15, .12), (1, 1, 1), n=(0, 0, 1))
-    for s_ in (1, -1):
-        limb(F, [(.15, .015 * s_, .03), (.3, .08 * s_, .12), (.48, .15 * s_, .1)], (.005, .004, .003), (1, 1, 1), k=4)
-        for i in range(3): limb(F, [(.08 - i * .05, .02 * s_, -.01), (.09 - i * .05, .07 * s_, -.06)], (.006, .004), (.95, .9, .9), k=4)
-def visjes(c, n):
-    for _ in range(n):
-        F = Fr(c + Vector((R(-.8, .8), R(-.5, .5), R(-.35, .35))), R(.2, .6), .35)
-        ell(F, (0, 0, 0), (.1, .03, .045), (1, .5, .25), seg=8, ring=6); fin(F, (-.09, 0, 0), (-1, 0, 0), .06, .06, (1, .55, .3))
+        d = Vector((math.cos(a) * (.35 + r * 2.5), math.sin(a) * (.35 + r * 2.5), 1)).normalized(); L = R(.22, .38)
+        sw = Vector((R(-.06, .06), R(-.06, .06), 0))
+        pts = [b, b + d * L * .35, b + d * L * .7 + sw * .6, b + d * L + sw]
+        limb(F, pts, (.017, .016, .014, .008), lambda q, t: mix((.7, .35, .55), (1, .6, .45), min(1, t * 1.3)), k=7)
+AP = Vector((2.9, -2.4, H(2.9, -2.4) - .03)); anemoon(AP, 1.0); done('zeeanemoon')
 
-def on(x, y, dz=0): return Vector((x, y, H(x, y) + dz))
-ap = on(-2.0, -1.3, -.02); anemoon(ap, 1.6); done('zeeanemoon')
-clownvis(ap + Vector((.15, -.75, .7)), -.6, 1.6); clownvis(ap + Vector((.6, -.3, 1.0)), -1.0, 1.3); done('clownvis')
-garnaal(on(-1.3, -1.55, .02), -.6, 1.8); done('poetsgarnaal')
-schildpad(Vector((-.5, -1.0, -.75)), -.5, 1.4); done('zeeschildpad')
-rifhaai(Vector((3.6, -.3, -1.75)), 2.6, 1.3); done('rifhaai')
-papegaaivis(Vector((1.3, -.6, -1.55)), -2.4, 1.4); done('papegaaivis')
-doejong(Vector((-5.4, -3.1, -1.6)), .15, 1.1); done('doejong')
-zeester(on(1.0, -3.6, .01), .4, 1.6); done('zeester')
-zeeegel(on(1.75, -2.2, -.02), 1.3); zeeegel(on(2.15, -2.5, -.02), 1.0); done('zee_egel')
-octopus(on(.4, -2.6, -.02), .5, 1.5); done('octopus')
-mossel(on(2.6, -.9, -.06), -.4, 1.5); done('reuzenmossel')
-visjes(Vector((.3, 1.2, -.75)), 18 if WEB else 30); visjes(Vector((-3.4, 1.4, -.5)), 10 if WEB else 18)
-ani.obj('Visjes', M_ANI); ani = MB()
+# ---------- dieren (modellen) ----------
+def dier(name, size, p, heading, tag='', pitch=0.0, fwd_x=False, decim=None, tint=None):
+    o = load(name, size, decim); o.hide_render = False; o.name = 'org_' + name + tag
+    if tint: o.data = tinted(o, tint, lift=.05)
+    o.location = p; o.rotation_euler = (0, pitch, heading + (0 if fwd_x else math.pi / 2)); return o
+def mid(o):
+    bb = [o.matrix_world @ Vector(c) for c in o.bound_box]; return sum(bb, Vector()) / 8
+dier('clownvis', .3, AP + Vector((-.2, -.42, .5)), -.4)
+dier('clownvis', .26, AP + Vector((.25, -.25, .72)), .5, tag='__2')
+dier('paletdoktersvis', .5, Vector((3.9, -.5, -2.6)), 2.6)
+dier('paletdoktersvis', .42, Vector((3.4, -1.1, -2.3)), 2.9, tag='__2')
+dier('paletdoktersvis', .46, Vector((4.3, -1.2, -2.0)), 2.4, tag='__3')
+dier('karetschildpad', 1.7, Vector((.3, -.9, -3.4)), .35, pitch=-.08)
+dier('egelvis', .55, Vector((-2.6, -3.0, H(-2.6, -3.0) + .85)), .9)
+dier('hamerhaai', 2.6, Vector((1.0, 2.6, -4.9)), 3.4)
+dier('manta', 3.0, Vector((-2.2, 1.4, -1.5)), -.5, fwd_x=True, pitch=.05)
+dier('zeepaardje', .55, Vector((-4.6, -3.6, H(-4.6, -3.6) + .55)), .6)
+dier('Tridacna', .8, Vector((1.9, -3.3, H(1.9, -3.3) - .12)), .3, tint=(.72, .75, .7))
+dier('Linckia_laevigata', .7, Vector((.5, -4.2, H(.5, -4.2) + .01)), .8, tint=(.25, .45, 1.0))
+dier('Acanthaster', .75, Vector((3.7, -.6, H(3.7, -.6) + .05)), .2, tint=(.78, .35, .45))
+for o in list(bpy.data.objects):
+    if o.name.startswith('org_Tridacna'): o.name = 'org_reuzenmossel'
+    if o.name.startswith('org_Linckia'): o.name = 'org_blauwezeester'
+    if o.name.startswith('org_Acanthaster'): o.name = 'org_doornenkroon'
+for o in list(bpy.data.objects):
+    if o.hide_render and o.location.z < -40: bpy.data.objects.remove(o)
 
-gm.obj('Bodem', M_SOIL); rock.obj('Rots', M_SOIL); cor.obj('Koraal', M_LEAF); show.obj('org_koraal', M_LEAF); grass.obj('org_zeegras', M_LEAF)
-water.obj('Water', M_WATER)
+gm.obj('Bodem', M_SOIL); water.obj('Water', M_WATER)
 if WEB:
-    kw = dict(filepath=sys.argv[-1], export_format='GLB', export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
-              export_vertex_color='ACTIVE', export_cameras=False, export_lights=False)
-    try: bpy.ops.export_scene.gltf(**kw)
-    except TypeError: kw.pop('export_vertex_color'); bpy.ops.export_scene.gltf(**kw)
-    print('glb', sys.argv[-1], os.path.getsize(sys.argv[-1])); sys.exit(0)
+    bpy.ops.export_scene.gltf(filepath=ARGS[-1], export_format='GLB', export_cameras=False, export_lights=False)
+    print('glb', ARGS[-1], os.path.getsize(ARGS[-1])); sys.exit(0)
 
-# ---------- licht, camera, render ----------
+# ---------- water als volume (alleen voor plaatjes) ----------
+bpy.ops.mesh.primitive_cube_add(size=1); vb = bpy.context.active_object; vb.name = 'Watervolume'
+vb.scale = (X1 - X0 - .02, Y1 - Y0 - .02, -ZB - .02); vb.location = ((X0 + X1) / 2, (Y0 + Y1) / 2, ZB / 2)
+mv = bpy.data.materials.new('vol'); mv.use_nodes = True; nt2 = mv.node_tree; nt2.nodes.clear()
+ou = nt2.nodes.new('ShaderNodeOutputMaterial'); pv = nt2.nodes.new('ShaderNodeVolumePrincipled')
+pv.inputs['Color'].default_value = (.15, .5, .85, 1); pv.inputs['Density'].default_value = .03
+pv.inputs['Absorption Color'].default_value = (.15, .55, .8, 1)
+nt2.links.new(pv.outputs[0], ou.inputs['Volume']); vb.data.materials.append(mv)
+
 w = bpy.data.worlds.new('lucht'); sc.world = w; w.use_nodes = True
-bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (.55, .72, .9, 1); bg.inputs['Strength'].default_value = 1.0
-sd = bpy.data.lights.new('zon', 'SUN'); sd.energy = 4.0; sd.angle = .1; sd.color = (1, .97, .9)
-so = bpy.data.objects.new('zon', sd); so.rotation_euler = (math.radians(35), 0, math.radians(-30)); sc.collection.objects.link(so)
-cd = bpy.data.cameras.new('cam'); cd.lens = 38
+bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (.6, .74, .9, 1); bg.inputs['Strength'].default_value = 1.0
+sd = bpy.data.lights.new('zon', 'SUN'); sd.energy = 5.0; sd.angle = .04; sd.color = (1, .97, .9)
+so = bpy.data.objects.new('zon', sd); so.rotation_euler = (math.radians(22), 0, math.radians(-20)); sc.collection.objects.link(so)
+cd = bpy.data.cameras.new('cam'); cd.lens = 34
 co = bpy.data.objects.new('cam', cd); sc.collection.objects.link(co); sc.camera = co
-co.location = (-9.8, -14.8, 6.8)
-tgt = Vector((-.2, -.2, -1.6)); co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler()
-sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(sys.argv[2]) if len(sys.argv) > 2 else 32
+def shot(loc, tg, fn, lens=34):
+    cd.lens = lens; co.location = loc; co.rotation_euler = (Vector(tg) - co.location).to_track_quat('-Z', 'Y').to_euler()
+    sc.render.filepath = fn; bpy.ops.render.render(write_still=True); print('klaar', fn)
+sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(ARGS[2]) if len(ARGS) > 2 else 40
 sc.cycles.use_denoising = True; sc.render.resolution_x = 1400; sc.render.resolution_y = 950
-sc.cycles.transparent_max_bounces = 16
+sc.cycles.transparent_max_bounces = 16; sc.cycles.volume_bounces = 1
 sc.view_settings.view_transform = 'AgX' if 'AgX' in [i.identifier for i in sc.view_settings.bl_rna.properties['view_transform'].enum_items] else 'Filmic'
-out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/koraalrif.png'
-sc.render.filepath = out; bpy.ops.render.render(write_still=True); print('klaar', out)
-if len(sys.argv) > 3:
-    for nm, loc, tg in (('dichtbij1', (-5.5, -8.5, -.6), (-2.0, -1.6, -1.9)), ('dichtbij2', (3.0, -8.0, -.5), (2.5, -.8, -1.9))):
-        co.location = loc; co.rotation_euler = (Vector(tg) - co.location).to_track_quat('-Z', 'Y').to_euler()
-        sc.render.filepath = out.replace('.png', '_' + nm + '.png'); bpy.ops.render.render(write_still=True)
+out = ARGS[1] if len(ARGS) > 1 else '/tmp/koraalrif.png'
+shot((-11.5, -16.5, 5.0), (.2, -.2, -4.6), out)
+if len(ARGS) > 3:
+    bg.inputs['Color'].default_value = (.05, .3, .55, 1)
+    shot((.4, -4.85, -4.6), (.8, 3.0, -3.9), out.replace('.png', '_onderwater.png'), 20)
+    shot(tuple(AP + Vector((-1.2, -2.0, .9))), tuple(AP + Vector((0, 0, .35))), out.replace('.png', '_anemoon.png'), 35)
