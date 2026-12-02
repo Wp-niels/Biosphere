@@ -12,6 +12,7 @@ Bijwerken na elke stap. Kort houden.
 - Indeling van organismen fase 1 (wacht op beoordeling docent).
 - Biosfeer: aarde (NASA-kaarten, dampkring, zon) met zes klikgebieden.
 - Regenwoud (Amazone): Blender-maquette met boslagen en 15 klikbare organismen (rijk en groep). Werkt alleen online.
+- Ontwerp savanne (Serengeti): Blender-maquette `tools/blender/savanne.py` (droge tijd: gras, 3 schermacacia's, drinkplaats, termietenheuvel, rotsen; giraf, olifant, zebra, gnoe, leeuw, gier, mestkever). Wacht op akkoord docent, nog niet ingebouwd.
 - Ontwerp BioNieuws: `docs/bionieuws-ontwerp.md` (nog niet gebouwd, wacht op antwoorden docent).
 
 ## Werkwijze (afgesproken)
