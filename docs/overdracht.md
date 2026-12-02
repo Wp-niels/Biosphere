@@ -166,3 +166,9 @@ Nog open uit de prompt: onderdelen tijdelijk uitlichten of transparant maken. Ad
 - Route: Mens › Bewegingsstelsel › Bot / Spier / Buigspier en strekspier › weefsels › cellen; `armspieren`, `spier`, `bot` hebben nu parent `bewegingsstelsel`.
 - Menu Orgaanstelsels: Bewegingsstelsel; spijsverterings-, ademhalings-, bloedvatenstelsel, zenuwstelsel, bebladering en bloeiwijze ‘binnenkort’. Planten bewust niet via orgaanstelsels (Bvj behandelt plantenorganen direct bij de plant).
 - Nieuw orgaanstelsel: regel in STEL + model in TAXM + TOP-tekst, en naam in `sys` van het organisme.
+
+## Menu in blokken (2 dec)
+- `const LVGROUP=` + `g` per niveau in `LEVELS`: Leven op aarde (biosfeer → organismen), Binnen een organisme (orgaanstelsels → celonderdelen, met schakelaar **Plant | Mens & dier**), Kleinste bouwstenen (moleculen, atomen), Processen (apart blok met tussenkopjes Transport, Energie, Erfelijkheid en eiwitten, Voortplanting bloemplant).
+- Menu-item: `[naam, onderwerp, binnenkort, {k:'p'|'d', i, h, hi, n}]` – k = alleen plant / mens & dier, i = ingesprongen, h = tussenkopje, hi = kopje alleen tonen als er ingesprongen items onder staan, n = notitie. De schakelaar springt automatisch naar de kant van het gekozen onderwerp (`navKFor`), keuze onthouden in localStorage `bs_navK`.
+- Organismen: Mens + ‘Indeling van organismen ▸’ (rijken); Boom, Schaap, Schapenteek, Eencelligen ‘binnenkort’. Bestuiving, bevruchting, kieming staan nu onder Processen › Voortplanting bloemplant; vrucht en zaad bij Organen (plant). ‘Organellen’ heet in het menu ‘Celonderdelen’ (id blijft `organellen`).
+- Nog te bouwen in dit blok: Aarde, ecosystemen/levensgemeenschappen (Ven, Hooiland, Regenwoud, Oceaan), populaties (kudde schapen, mierenkolonie), Boom/Schaap/Schapenteek/Amoebe, Zenuwstelsel, Hersenen, CO₂, Ureum, celademhaling, ER en Golgi.

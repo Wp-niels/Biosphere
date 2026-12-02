@@ -49,6 +49,15 @@ body.navmin .brand .bt{display:none}
 #navMin{background:none;border:0;color:var(--mut);width:36px;height:36px;border-radius:8px}
 #levels{overflow-y:auto;flex:1;padding:0 10px 10px}
 .lv{border-radius:12px;margin-bottom:2px}
+.lvg{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 6px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7fa3b8}
+.lvg:first-child{margin-top:2px}
+.lvg-proc{border-top:1px solid #23384c;padding-top:14px;margin-top:18px}
+.kseg{display:inline-flex;border:1px solid #2a4a5c;border-radius:10px;overflow:hidden;text-transform:none;letter-spacing:0}
+.kseg button{background:none;border:0;color:#9fb3c4;font-size:13px;padding:4px 10px;min-height:30px}
+.kseg button.on{background:rgba(47,208,200,.18);color:#5fe0d6;font-weight:600}
+.lv li.ind{padding-left:16px}
+.lv li.sub{font-size:12px;font-weight:700;color:#7fa3b8;padding:8px 8px 2px;text-transform:uppercase;letter-spacing:.04em}
+.lv li.note{font-size:13px;color:#6f8396;font-style:italic;padding:2px 8px 4px}
 .lv>button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;background:none;border:1px solid transparent;border-radius:12px;padding:6px 10px;text-align:left}
 .lv>button:hover{background:#112233}
 .lv.cur>button{border-color:var(--grn);background:rgba(75,216,138,.08)}
@@ -362,20 +371,26 @@ const UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const T=w=>`<span class="term">${w}</span>`;
 
 /* ---------- organisatieniveaus ---------- */
+/* menu in blokken (g); item = [naam, onderwerp, binnenkort, {k:'p'|'d' (plant / mens & dier), i: inspringen, h: tussenkopje, n: notitie}] */
+const LVGROUP={leven:'Leven op aarde',binnen:'Binnen een organisme',klein:'Kleinste bouwstenen',proc:'Processen'};
 const LEVELS=[
- {id:'biosfeer',n:'Biosfeer',c:'#3a8fd8',it:[['Aarde']]},
- {id:'ecosystemen',n:'Ecosystemen',c:'#2fae6a',it:[['Regenwoud'],['Savanne'],['Oceaan']]},
- {id:'levensgemeenschappen',n:'Levensgemeenschappen',c:'#5bb85c',it:[['Moeras'],['Hooiland'],['Ven']]},
- {id:'populaties',n:'Populaties',c:'#e59a45',it:[['Kudde'],['Kolonie']]},
- {id:'organismen',n:'Organismen',c:'#c9884a',it:[['Amoebe'],['Boom'],['Schapenteek'],['Mens']]},
- {id:'orgaanstelsels',n:'Orgaanstelsels',c:'#e0505a',it:[['Bebladering'],['Bloeiwijze'],['Zenuwstelsel']]},
- {id:'organen',n:'Organen',c:'#6cc04a',it:[['Blad','bladorgaan'],['Spier (skeletspier)','spier'],['Bot (pijpbeen)','bot'],['Buigspier en strekspier','armspieren'],['Bloem','bloem'],['Meeldraad','meeldraad'],['Helmknop en stuifmeel','helmknop'],['Stamper','stamper'],['Vruchtbeginsel','vruchtbeginsel'],['Zaadbeginsel','zaadbeginsel'],['Bestuiving','bestuiving'],['Bevruchting','bevruchting'],['Vrucht (peul)','vrucht'],['Zaad (boon)','zaad'],['Kieming','kieming'],['Hersenen',null,1],['Ledemaat',null,1]]},
- {id:'weefsels',n:'Weefsels',c:'#9a7be0',it:[['Bladmoes (parenchym)','bladmoes'],['Huidmondje','huidmondje'],['Beenweefsel (botweefsel)','botweefsel'],['Kraakbeenweefsel','kraakbeen'],['Spierweefsel','spierweefsel']]},
- {id:'cellen',n:'Cellen',c:'#7d6ff0',it:[['Dierlijke cel','cel'],['Plantencel','plantencel'],['Spiercel (spiervezel)','spiercel'],['Eencellige']]},
- {id:'organellen',n:'Organellen',c:'#f08a4b',it:[['Celmembraan','celmembraan'],['Cytoplasma','cytoplasma'],['Celkern','celkern'],['Mitochondrion','mitochondrion'],['Ribosomen','ribosoom'],['Endoplasmatisch reticulum','er'],['Golgi-systeem','golgi'],['Celwand','celwand'],['Vacuole','vacuole'],['Bladgroenkorrels','bladgroenkorrel'],['Bladgroenkorrel van dichtbij','chloroplast'],['Kleurstof- en zetmeelkorrels','plastiden']]},
- {id:'moleculen',n:'Moleculen',c:'#2fd0c8',it:[['Chromosoom','chromosoom'],['Gen','gen'],['Nucleosoom (chromatine)','nucleosoom'],['DNA','dna'],['Basenparen','basenparen'],['Nucleotide: atomen en bindingen','nucleotide'],['Membraan: fosfolipiden','membraan'],['Water','water'],['CO₂'],['Ureum']]},
- {id:'atomen',n:'Atomen',c:'#e5484d',it:[['Zuurstof','zuurstof'],['Waterstof','waterstof'],['Koolstof','koolstof'],['Stikstof','stikstof'],['Fosfor','fosfor'],['Silicium','silicium']]},
- {id:'processen',n:'Processen in de cel',c:'#f5c542',it:[['Fotosynthese','fotosynthese'],['Celademhaling (dissimilatie)',null,1],['Eiwitsynthese','eiwitsynthese'],['Processen bij ER en Golgi-systeem',null,1],['DNA-replicatie','replicatie'],['Diffusie','diffusie'],['Osmose','osmose'],['Turgor en plasmolyse','plasmolyse'],['Actief transport','actief'],['Endo- en exocytose','exocytose']]}
+ {id:'biosfeer',g:'leven',n:'Biosfeer',c:'#3a8fd8',it:[['Aarde',null,1]]},
+ {id:'ecosystemen',g:'leven',n:'Ecosystemen',c:'#2fae6a',it:[['Ven',null,1],['Hooiland',null,1],['Regenwoud',null,1],['Oceaan',null,1]]},
+ {id:'levensgemeenschappen',g:'leven',n:'Levensgemeenschappen',c:'#5bb85c',it:[['Dezelfde plekken, zonder abiotische factoren',null,0,{n:1}],['Ven',null,1],['Hooiland',null,1],['Regenwoud',null,1],['Oceaan',null,1]]},
+ {id:'populaties',g:'leven',n:'Populaties',c:'#e59a45',it:[['Kudde schapen',null,1],['Mierenkolonie',null,1]]},
+ {id:'organismen',g:'leven',n:'Organismen',c:'#c9884a',it:[]},
+ {id:'orgaanstelsels',g:'binnen',n:'Orgaanstelsels',c:'#e0505a',it:[]},
+ {id:'organen',g:'binnen',n:'Organen',c:'#6cc04a',it:[['Blad','bladorgaan',0,{k:'p'}],['Bloem ▸','bloem',0,{k:'p'}],['Meeldraad','meeldraad',0,{k:'p',i:1}],['Helmknop','helmknop',0,{k:'p',i:1}],['Stamper','stamper',0,{k:'p',i:1}],['Vruchtbeginsel','vruchtbeginsel',0,{k:'p',i:1}],['Zaadbeginsel','zaadbeginsel',0,{k:'p',i:1}],['Vrucht (peul)','vrucht',0,{k:'p'}],['Zaad (boon)','zaad',0,{k:'p'}],
+  ['Spier (skeletspier)','spier',0,{k:'d'}],['Bot (pijpbeen)','bot',0,{k:'d'}],['Hersenen',null,1,{k:'d'}]]},
+ {id:'weefsels',g:'binnen',n:'Weefsels',c:'#9a7be0',it:[['Bladmoes','bladmoes',0,{k:'p'}],['Opperhuid met huidmondjes','huidmondje',0,{k:'p'}],['Spierweefsel','spierweefsel',0,{k:'d'}],['Beenweefsel','botweefsel',0,{k:'d'}],['Kraakbeen','kraakbeen',0,{k:'d'}]]},
+ {id:'cellen',g:'binnen',n:'Cellen',c:'#7d6ff0',it:[['Dierlijke cel','cel',0,{k:'d'}],['Plantencel','plantencel',0,{k:'p'}],['Spiercel','spiercel',0,{k:'d'}]]},
+ {id:'organellen',g:'binnen',n:'Celonderdelen',c:'#f08a4b',it:[['Celmembraan','celmembraan'],['Cytoplasma','cytoplasma'],['Celkern','celkern'],['Mitochondrium','mitochondrion'],['Ribosomen','ribosoom'],['Endoplasmatisch reticulum (ER)','er'],['Golgi-systeem','golgi'],['Alleen bij planten',null,0,{k:'p',h:1}],['Celwand','celwand',0,{k:'p'}],['Vacuole','vacuole',0,{k:'p'}],['Bladgroenkorrels','bladgroenkorrel',0,{k:'p'}],['Bladgroenkorrel van dichtbij','chloroplast',0,{k:'p',i:1}],['Plastiden','plastiden',0,{k:'p'}]]},
+ {id:'moleculen',g:'klein',n:'Moleculen',c:'#2fd0c8',it:[['Erfelijk materiaal ▸',null,0,{h:1,hi:1}],['Chromosoom','chromosoom',0,{i:1}],['Gen','gen',0,{i:1}],['Nucleosoom','nucleosoom',0,{i:1}],['DNA','dna',0,{i:1}],['Basenpaar','basenparen',0,{i:1}],['Nucleotide','nucleotide',0,{i:1}],['Fosfolipiden','membraan'],['Water','water'],['CO₂',null,1],['Ureum',null,1]]},
+ {id:'atomen',g:'klein',n:'Atomen',c:'#e5484d',it:[['Zuurstof (O)','zuurstof'],['Waterstof (H)','waterstof'],['Koolstof (C)','koolstof'],['Stikstof (N)','stikstof'],['Fosfor (P)','fosfor'],['Silicium (Si)','silicium']]},
+ {id:'processen',g:'proc',n:'Processen',c:'#f5c542',it:[['Transport',null,0,{h:1}],['Diffusie','diffusie'],['Osmose','osmose'],['Turgor en plasmolyse','plasmolyse'],['Actief transport','actief'],['Endo- en exocytose','exocytose'],
+  ['Energie',null,0,{h:1}],['Fotosynthese','fotosynthese'],['Celademhaling',null,1],
+  ['Erfelijkheid en eiwitten',null,0,{h:1}],['DNA-replicatie','replicatie'],['Eiwitsynthese','eiwitsynthese'],['ER en Golgi-systeem',null,1],
+  ['Voortplanting bloemplant',null,0,{h:1}],['Bestuiving','bestuiving'],['Bevruchting','bevruchting'],['Kieming','kieming']]}
 ];
 const LVNAME=Object.fromEntries(LEVELS.map(l=>[l.id,l.n]));
 
@@ -1738,8 +1753,7 @@ TAXIDS.forEach(id=>{const d=TAX[id],nm=d.name.toLowerCase();const kids=(d.kids||
   th,deep:d.deep||'',ex:ex.filter(e=>e.t!=='match'||e.pairs.length>=2),toets:tb};
  ICONX[id]=ICONX[id]||`<circle cx="25" cy="25" r="17" fill="${d.col}" opacity=".85"/><text x="25" y="31" text-anchor="middle" font-size="17" font-weight="700" fill="#0e1a26">${d.name[0]}</text>`});
 /* menu Organismen: rijken, dierenrijk, diergroepen en organismen (in volgorde van de boom) */
-(function(){const L=LEVELS.find(l=>l.id==='organismen');const it=[];const walk=id=>{it.push([TAX[id].name,id]);(TAX[id].kids||[]).forEach(k=>TAX[k]&&walk(k))};walk('rijken');
- TAXIDS.forEach(id=>{if(!it.some(x=>x[1]===id))it.push([TAX[id].name,id])});L.it=it.concat([['Amoebe',null,1],['Boom',null,1],['Schapenteek',null,1]])})();
+(function(){const L=LEVELS.find(l=>l.id==='organismen');L.it=[['Mens','mens'],['Boom',null,1],['Schaap',null,1],['Schapenteek',null,1],['Eencelligen (amoebe)',null,1],['Indeling van organismen ▸','rijken']]})();
 /* bestaande organen hangen nu onder de mens (uitzoomen gaat naar de mens) */
 ['armspieren','spier','bot'].forEach(t=>{if(TOP[t]&&!TOP[t].parent)TOP[t].parent='bewegingsstelsel'});
 /* ---------- orgaanstelsels (tussen organisme en organen; datagedreven, 1 dec) ----------
@@ -1772,7 +1786,7 @@ Object.assign(INFO,{bewegingsstelsel:{look:['Je ziet het skelet van een mens. Aa
   err:'Spieren duwen nooit: ze kunnen alleen trekken. Daarom zijn er altijd minstens twee spieren nodig om een gewricht heen en terug te bewegen.',
   terms:[['bewegingsstelsel','botten en spieren samen',1],['skelet','alle botten samen',1],['pees','verbindt een spier met een bot',1],['orgaanstelsel','groep organen die samenwerken',2],['gewricht','plek waar twee botten beweeglijk verbonden zijn',2]]}});
 ICONX.bewegingsstelsel='<circle cx="25" cy="8" r="5" fill="#ece2cb"/><path d="M25 13v18M15 18h20M25 31l-6 14M25 31l6 14M15 18l-3 12M35 18l3 12" stroke="#ece2cb" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M12 22l-2 8" stroke="#b4524d" stroke-width="5" stroke-linecap="round"/>';
-(function(){const L=LEVELS.find(l=>l.id==='orgaanstelsels');L.it=[['Bewegingsstelsel','bewegingsstelsel'],['Spijsverteringsstelsel',null,1],['Ademhalingsstelsel',null,1],['Bloedvatenstelsel',null,1],['Zenuwstelsel',null,1],['Bebladering',null,1],['Bloeiwijze',null,1]]})();
+(function(){const L=LEVELS.find(l=>l.id==='orgaanstelsels');L.it=[['Mens',null,0,{k:'d',h:1}],['Bewegingsstelsel ▸','bewegingsstelsel',0,{k:'d'}],['Buigspier en strekspier','armspieren',0,{k:'d',i:1}],['Zenuwstelsel',null,1,{k:'d'}]]})();
 TAX.mens.sys=['bewegingsstelsel'];
 TAXD.beweging=-3.5;
 function infoBlocks(id,tr,part){const I=INFO[id];if(!I)return'';const k=tr>=2?1:0;
@@ -1891,9 +1905,19 @@ function icon(id){const b='<svg viewBox="0 0 50 50" aria-hidden="true">';const m
 function lvIcon(c){return `<svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="${c}" opacity=".25"/><circle cx="15" cy="15" r="7" fill="${c}"/></svg>`}
 
 /* ---------- navigatie ---------- */
-function renderNav(){const cur=TOP[S.topic].lv;
- $('#levels').innerHTML=LEVELS.map(l=>({...l,it:l.it.filter(([n,id,soon])=>soon||id&&ok(id))})).filter(l=>l.it.length).map(l=>{const open=l.id===cur||l.open;return `<div class="lv${l.id===cur?' cur':''}${open?' open':''}" data-l="${l.id}"><button aria-expanded="${open}">${lvIcon(l.c)}<span>${l.n}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><ul>${l.it.map(([n,id])=>id?`<li><button data-t="${id}" class="${id===S.topic?'on':''}"><span>${n}</span>${S.prog.t[id]&&S.prog.t[id].toets!=null?'<span class="done">✓ toets</span>':''}</button></li>`:`<li><span class="na">${n}<span class="tag">binnenkort</span></span></li>`).join('')}</ul></div>`}).join('')}
-$('#levels').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){go(t.dataset.t);document.body.classList.remove('navopen');return}
+let navK=(()=>{try{return localStorage.getItem('bs_navK')||'d'}catch(e){return 'd'}})();
+function navKFor(id){let p=0,d=0;LEVELS.forEach(l=>l.it.forEach(([n,t,s,o])=>{if(t===id&&o&&o.k){o.k==='p'?p++:d++}}));return p&&!d?'p':d&&!p?'d':null}
+let navTop=null;
+function renderNav(){const cur=TOP[S.topic].lv;if(navTop!==S.topic){navTop=S.topic;const kk=navKFor(S.topic);if(kk)navK=kk}let g0='';
+ const vis=([n,id,soon,o])=>(!o||!o.k||o.k===navK)&&(soon||(o&&(o.h||o.n))||id&&ok(id));
+ const clean=it=>it.filter((x,i)=>{const o=x[3];if(!o||!(o.h||o.n))return true;const nx=it[i+1],no=nx&&nx[3]||{};return nx&&!no.h&&(!o.hi||no.i)});
+ $('#levels').innerHTML=LEVELS.map(l=>({...l,it:clean(l.it.filter(vis))})).filter(l=>l.it.some(x=>!(x[3]&&(x[3].h||x[3].n)))).map(l=>{const open=l.id===cur||l.open;
+  let hd='';if(l.g!==g0){g0=l.g;hd=`<div class="lvg lvg-${l.g}"><span>${LVGROUP[l.g]}</span>${l.g==='binnen'?`<span class="kseg" role="group" aria-label="Plant of mens en dier"><button data-k="p" class="${navK==='p'?'on':''}">Plant</button><button data-k="d" class="${navK==='d'?'on':''}">Mens &amp; dier</button></span>`:''}</div>`}
+  return hd+`<div class="lv${l.id===cur?' cur':''}${open?' open':''}" data-l="${l.id}"><button aria-expanded="${open}">${lvIcon(l.c)}<span>${l.n}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><ul>${l.it.map(([n,id,soon,o])=>{o=o||{};const ic=o.i?' class="ind"':'';
+   if(o.h)return `<li class="sub">${n}</li>`;if(o.n)return `<li class="note">${n}</li>`;
+   return id&&!soon?`<li${ic}><button data-t="${id}" class="${id===S.topic?'on':''}"><span>${n}</span>${S.prog.t[id]&&S.prog.t[id].toets!=null?'<span class="done">✓ toets</span>':''}</button></li>`:`<li${ic}><span class="na">${n}<span class="tag">binnenkort</span></span></li>`}).join('')}</ul></div>`}).join('')}
+$('#levels').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){navK=k.dataset.k;try{localStorage.setItem('bs_navK',navK)}catch(_){}LEVELS.forEach(l=>{if(l.g==='binnen')l.open=true});renderNav();return}
+ const t=e.target.closest('[data-t]');if(t){go(t.dataset.t);document.body.classList.remove('navopen');return}
  const b=e.target.closest('.lv>button');if(b){const lv=b.parentElement;const L=LEVELS.find(x=>x.id===lv.dataset.l);lv.classList.toggle('open');L.open=lv.classList.contains('open');b.setAttribute('aria-expanded',L.open)}});
 $('#navMin').onclick=()=>{document.body.classList.toggle('navmin');setTimeout(resize,30)};
 $('#navBtn').onclick=()=>document.body.classList.toggle('navopen');
@@ -1902,7 +1926,7 @@ $('#homeBtn').onclick=()=>{go(chain(S.topic)[0]==='plantencel'?'plantencel':'cel
 /* ---------- zoeken ---------- */
 function lev(a,b){const m=[];for(let i=0;i<=b.length;i++)m[i]=[i];for(let j=0;j<=a.length;j++)m[0][j]=j;for(let i=1;i<=b.length;i++)for(let j=1;j<=a.length;j++)m[i][j]=b[i-1]===a[j-1]?m[i-1][j-1]:Math.min(m[i-1][j-1],m[i][j-1],m[i-1][j])+1;return m[b.length][a.length]}
 const IDX=[];for(const id in TOP){for(const w of [TOP[id].name,...TOP[id].syn])IDX.push({w:norm(w),id})}
-const NA=[];LEVELS.forEach(l=>l.it.forEach(([n,id])=>{if(!id)NA.push({w:norm(n),n,l:l.n})}));
+const NA=[];LEVELS.forEach(l=>l.it.forEach(([n,id,soon,o])=>{if(!id&&!(o&&(o.h||o.n)))NA.push({w:norm(n),n,l:l.n})}));
 function search(q){q=norm(q);if(!q)return{hits:[],na:[]};const sc={};
  for(const e of IDX){let s=99;if(e.w===q)s=0;else if(q.length>=3&&e.w.startsWith(q))s=1;else if(q.length>=3&&e.w.includes(q))s=2;else if(q.length>=5&&Math.abs(e.w.length-q.length)<=2&&lev(e.w,q)<=2)s=3;if(s<99&&(sc[e.id]==null||s<sc[e.id]))sc[e.id]=s}
  const hits=Object.keys(sc).filter(ok).sort((a,b)=>sc[a]-sc[b]).slice(0,7);
