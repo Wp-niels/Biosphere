@@ -1753,7 +1753,9 @@ TAXIDS.forEach(id=>{const d=TAX[id],nm=d.name.toLowerCase();const kids=(d.kids||
   th,deep:d.deep||'',ex:ex.filter(e=>e.t!=='match'||e.pairs.length>=2),toets:tb};
  ICONX[id]=ICONX[id]||`<circle cx="25" cy="25" r="17" fill="${d.col}" opacity=".85"/><text x="25" y="31" text-anchor="middle" font-size="17" font-weight="700" fill="#0e1a26">${d.name[0]}</text>`});
 /* menu Organismen: rijken, dierenrijk, diergroepen en organismen (in volgorde van de boom) */
-(function(){const L=LEVELS.find(l=>l.id==='organismen');L.it=[['Mens','mens'],['Boom',null,1],['Schaap',null,1],['Schapenteek',null,1],['Eencelligen (amoebe)',null,1],['Indeling van organismen ▸','rijken']]})();
+(function(){const L=LEVELS.find(l=>l.id==='organismen');L.it=[['Mens','mens'],['Boom',null,1],['Schaap',null,1],['Schapenteek',null,1],['Eencelligen (amoebe)',null,1],['Indeling van organismen ▸','rijken']];
+ const walk=(id,d)=>(TAX[id].kids||[]).forEach(k=>{if(!TAX[k])return;L.it.push([TAX[k].name,k,0,{i:d}]);walk(k,d+1)});walk('rijken',1);
+ TAXIDS.forEach(id=>{if(id!=='rijken'&&!L.it.some(x=>x[1]===id))L.it.push([TAX[id].name,id,0,{i:1}])})})();
 /* bestaande organen hangen nu onder de mens (uitzoomen gaat naar de mens) */
 ['armspieren','spier','bot'].forEach(t=>{if(TOP[t]&&!TOP[t].parent)TOP[t].parent='bewegingsstelsel'});
 /* ---------- orgaanstelsels (tussen organisme en organen; datagedreven, 1 dec) ----------
@@ -1913,7 +1915,7 @@ function renderNav(){const cur=TOP[S.topic].lv;if(navTop!==S.topic){navTop=S.top
  const clean=it=>it.filter((x,i)=>{const o=x[3];if(!o||!(o.h||o.n))return true;const nx=it[i+1],no=nx&&nx[3]||{};return nx&&!no.h&&(!o.hi||no.i)});
  $('#levels').innerHTML=LEVELS.map(l=>({...l,it:clean(l.it.filter(vis))})).filter(l=>l.it.some(x=>!(x[3]&&(x[3].h||x[3].n)))).map(l=>{const open=l.id===cur||l.open;
   let hd='';if(l.g!==g0){g0=l.g;hd=`<div class="lvg lvg-${l.g}"><span>${LVGROUP[l.g]}</span>${l.g==='binnen'?`<span class="kseg" role="group" aria-label="Plant of mens en dier"><button data-k="p" class="${navK==='p'?'on':''}">Plant</button><button data-k="d" class="${navK==='d'?'on':''}">Mens &amp; dier</button></span>`:''}</div>`}
-  return hd+`<div class="lv${l.id===cur?' cur':''}${open?' open':''}" data-l="${l.id}"><button aria-expanded="${open}">${lvIcon(l.c)}<span>${l.n}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><ul>${l.it.map(([n,id,soon,o])=>{o=o||{};const ic=o.i?' class="ind"':'';
+  return hd+`<div class="lv${l.id===cur?' cur':''}${open?' open':''}" data-l="${l.id}"><button aria-expanded="${open}">${lvIcon(l.c)}<span>${l.n}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><ul>${l.it.map(([n,id,soon,o])=>{o=o||{};const ic=o.i?` class="ind" style="padding-left:${16*o.i}px"`:'';
    if(o.h)return `<li class="sub">${n}</li>`;if(o.n)return `<li class="note">${n}</li>`;
    return id&&!soon?`<li${ic}><button data-t="${id}" class="${id===S.topic?'on':''}"><span>${n}</span>${S.prog.t[id]&&S.prog.t[id].toets!=null?'<span class="done">✓ toets</span>':''}</button></li>`:`<li${ic}><span class="na">${n}<span class="tag">binnenkort</span></span></li>`}).join('')}</ul></div>`}).join('')}
 $('#levels').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){navK=k.dataset.k;try{localStorage.setItem('bs_navK',navK)}catch(_){}LEVELS.forEach(l=>{if(l.g==='binnen')l.open=true});renderNav();return}
