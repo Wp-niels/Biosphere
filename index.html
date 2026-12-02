@@ -49,6 +49,15 @@ body.navmin .brand .bt{display:none}
 #navMin{background:none;border:0;color:var(--mut);width:36px;height:36px;border-radius:8px}
 #levels{overflow-y:auto;flex:1;padding:0 10px 10px}
 .lv{border-radius:12px;margin-bottom:2px}
+.lvg{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 6px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7fa3b8}
+.lvg:first-child{margin-top:2px}
+.lvg-proc{border-top:1px solid #23384c;padding-top:14px;margin-top:18px}
+.kseg{display:inline-flex;border:1px solid #2a4a5c;border-radius:10px;overflow:hidden;text-transform:none;letter-spacing:0}
+.kseg button{background:none;border:0;color:#9fb3c4;font-size:13px;padding:4px 10px;min-height:30px}
+.kseg button.on{background:rgba(47,208,200,.18);color:#5fe0d6;font-weight:600}
+.lv li.ind{padding-left:16px}
+.lv li.sub{font-size:12px;font-weight:700;color:#7fa3b8;padding:8px 8px 2px;text-transform:uppercase;letter-spacing:.04em}
+.lv li.note{font-size:13px;color:#6f8396;font-style:italic;padding:2px 8px 4px}
 .lv>button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;background:none;border:1px solid transparent;border-radius:12px;padding:6px 10px;text-align:left}
 .lv>button:hover{background:#112233}
 .lv.cur>button{border-color:var(--grn);background:rgba(75,216,138,.08)}
@@ -362,20 +371,26 @@ const UL=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const T=w=>`<span class="term">${w}</span>`;
 
 /* ---------- organisatieniveaus ---------- */
+/* menu in blokken (g); item = [naam, onderwerp, binnenkort, {k:'p'|'d' (plant / mens & dier), i: inspringen, h: tussenkopje, n: notitie}] */
+const LVGROUP={leven:'Leven op aarde',binnen:'Binnen een organisme',klein:'Kleinste bouwstenen',proc:'Processen'};
 const LEVELS=[
- {id:'biosfeer',n:'Biosfeer',c:'#3a8fd8',it:[['Aarde']]},
- {id:'ecosystemen',n:'Ecosystemen',c:'#2fae6a',it:[['Regenwoud'],['Savanne'],['Oceaan']]},
- {id:'levensgemeenschappen',n:'Levensgemeenschappen',c:'#5bb85c',it:[['Moeras'],['Hooiland'],['Ven']]},
- {id:'populaties',n:'Populaties',c:'#e59a45',it:[['Kudde'],['Kolonie']]},
- {id:'organismen',n:'Organismen',c:'#c9884a',it:[['Amoebe'],['Boom'],['Schapenteek'],['Mens']]},
- {id:'orgaanstelsels',n:'Orgaanstelsels',c:'#e0505a',it:[['Bebladering'],['Bloeiwijze'],['Zenuwstelsel']]},
- {id:'organen',n:'Organen',c:'#6cc04a',it:[['Blad','bladorgaan'],['Spier (skeletspier)','spier'],['Bot (pijpbeen)','bot'],['Buigspier en strekspier','armspieren'],['Bloem','bloem'],['Meeldraad','meeldraad'],['Helmknop en stuifmeel','helmknop'],['Stamper','stamper'],['Vruchtbeginsel','vruchtbeginsel'],['Zaadbeginsel','zaadbeginsel'],['Hersenen',null,1],['Ledemaat',null,1]]},
- {id:'weefsels',n:'Weefsels',c:'#9a7be0',it:[['Bladmoes (parenchym)','bladmoes'],['Huidmondje','huidmondje'],['Beenweefsel (botweefsel)','botweefsel'],['Kraakbeenweefsel','kraakbeen'],['Spierweefsel','spierweefsel']]},
- {id:'cellen',n:'Cellen',c:'#7d6ff0',it:[['Dierlijke cel','cel'],['Plantencel','plantencel'],['Spiercel (spiervezel)','spiercel'],['Eencellige']]},
- {id:'organellen',n:'Organellen',c:'#f08a4b',it:[['Celmembraan','celmembraan'],['Cytoplasma','cytoplasma'],['Celkern','celkern'],['Mitochondrion','mitochondrion'],['Ribosomen','ribosoom'],['Endoplasmatisch reticulum','er'],['Golgi-systeem','golgi'],['Celwand','celwand'],['Vacuole','vacuole'],['Bladgroenkorrels','bladgroenkorrel'],['Bladgroenkorrel van dichtbij','chloroplast'],['Kleurstof- en zetmeelkorrels','plastiden']]},
- {id:'moleculen',n:'Moleculen',c:'#2fd0c8',it:[['Chromosoom','chromosoom'],['Gen','gen'],['Nucleosoom (chromatine)','nucleosoom'],['DNA','dna'],['Basenparen','basenparen'],['Nucleotide: atomen en bindingen','nucleotide'],['Membraan: fosfolipiden','membraan'],['Water','water'],['CO₂'],['Ureum']]},
- {id:'atomen',n:'Atomen',c:'#e5484d',it:[['Zuurstof','zuurstof'],['Waterstof','waterstof'],['Koolstof','koolstof'],['Stikstof','stikstof'],['Fosfor','fosfor'],['Silicium','silicium']]},
- {id:'processen',n:'Processen in de cel',c:'#f5c542',it:[['Fotosynthese','fotosynthese'],['Celademhaling (dissimilatie)',null,1],['Eiwitsynthese','eiwitsynthese'],['Processen bij ER en Golgi-systeem',null,1],['DNA-replicatie','replicatie'],['Diffusie','diffusie'],['Osmose','osmose'],['Turgor en plasmolyse','plasmolyse'],['Actief transport','actief'],['Endo- en exocytose','exocytose']]}
+ {id:'biosfeer',g:'leven',n:'Biosfeer',c:'#3a8fd8',it:[['Aarde',null,1]]},
+ {id:'ecosystemen',g:'leven',n:'Ecosystemen',c:'#2fae6a',it:[['Ven',null,1],['Hooiland',null,1],['Regenwoud',null,1],['Oceaan',null,1]]},
+ {id:'levensgemeenschappen',g:'leven',n:'Levensgemeenschappen',c:'#5bb85c',it:[['Dezelfde plekken, zonder abiotische factoren',null,0,{n:1}],['Ven',null,1],['Hooiland',null,1],['Regenwoud',null,1],['Oceaan',null,1]]},
+ {id:'populaties',g:'leven',n:'Populaties',c:'#e59a45',it:[['Kudde schapen',null,1],['Mierenkolonie',null,1]]},
+ {id:'organismen',g:'leven',n:'Organismen',c:'#c9884a',it:[]},
+ {id:'orgaanstelsels',g:'binnen',n:'Orgaanstelsels',c:'#e0505a',it:[]},
+ {id:'organen',g:'binnen',n:'Organen',c:'#6cc04a',it:[['Blad','bladorgaan',0,{k:'p'}],['Bloem ▸','bloem',0,{k:'p'}],['Meeldraad','meeldraad',0,{k:'p',i:1}],['Helmknop','helmknop',0,{k:'p',i:1}],['Stamper','stamper',0,{k:'p',i:1}],['Vruchtbeginsel','vruchtbeginsel',0,{k:'p',i:1}],['Zaadbeginsel','zaadbeginsel',0,{k:'p',i:1}],['Vrucht (peul)','vrucht',0,{k:'p'}],['Zaad (boon)','zaad',0,{k:'p'}],
+  ['Spier (skeletspier)','spier',0,{k:'d'}],['Bot (pijpbeen)','bot',0,{k:'d'}],['Hersenen',null,1,{k:'d'}]]},
+ {id:'weefsels',g:'binnen',n:'Weefsels',c:'#9a7be0',it:[['Bladmoes','bladmoes',0,{k:'p'}],['Opperhuid met huidmondjes','huidmondje',0,{k:'p'}],['Spierweefsel','spierweefsel',0,{k:'d'}],['Beenweefsel','botweefsel',0,{k:'d'}],['Kraakbeen','kraakbeen',0,{k:'d'}]]},
+ {id:'cellen',g:'binnen',n:'Cellen',c:'#7d6ff0',it:[['Dierlijke cel','cel',0,{k:'d'}],['Plantencel','plantencel',0,{k:'p'}],['Spiercel','spiercel',0,{k:'d'}]]},
+ {id:'organellen',g:'binnen',n:'Celonderdelen',c:'#f08a4b',it:[['Celmembraan','celmembraan'],['Cytoplasma','cytoplasma'],['Celkern','celkern'],['Mitochondrium','mitochondrion'],['Ribosomen','ribosoom'],['Endoplasmatisch reticulum (ER)','er'],['Golgi-systeem','golgi'],['Alleen bij planten',null,0,{k:'p',h:1}],['Celwand','celwand',0,{k:'p'}],['Vacuole','vacuole',0,{k:'p'}],['Bladgroenkorrels','bladgroenkorrel',0,{k:'p'}],['Bladgroenkorrel van dichtbij','chloroplast',0,{k:'p',i:1}],['Plastiden','plastiden',0,{k:'p'}]]},
+ {id:'moleculen',g:'klein',n:'Moleculen',c:'#2fd0c8',it:[['Erfelijk materiaal ▸',null,0,{h:1,hi:1}],['Chromosoom','chromosoom',0,{i:1}],['Gen','gen',0,{i:1}],['Nucleosoom','nucleosoom',0,{i:1}],['DNA','dna',0,{i:1}],['Basenpaar','basenparen',0,{i:1}],['Nucleotide','nucleotide',0,{i:1}],['Fosfolipiden','membraan'],['Water','water'],['CO₂',null,1],['Ureum',null,1]]},
+ {id:'atomen',g:'klein',n:'Atomen',c:'#e5484d',it:[['Zuurstof (O)','zuurstof'],['Waterstof (H)','waterstof'],['Koolstof (C)','koolstof'],['Stikstof (N)','stikstof'],['Fosfor (P)','fosfor'],['Silicium (Si)','silicium']]},
+ {id:'processen',g:'proc',n:'Processen',c:'#f5c542',it:[['Transport',null,0,{h:1}],['Diffusie','diffusie'],['Osmose','osmose'],['Turgor en plasmolyse','plasmolyse'],['Actief transport','actief'],['Endo- en exocytose','exocytose'],
+  ['Energie',null,0,{h:1}],['Fotosynthese','fotosynthese'],['Celademhaling',null,1],
+  ['Erfelijkheid en eiwitten',null,0,{h:1}],['DNA-replicatie','replicatie'],['Eiwitsynthese','eiwitsynthese'],['ER en Golgi-systeem',null,1],
+  ['Voortplanting bloemplant',null,0,{h:1}],['Bestuiving','bestuiving'],['Bevruchting','bevruchting'],['Kieming','kieming']]}
 ];
 const LVNAME=Object.fromEntries(LEVELS.map(l=>[l.id,l.n]));
 
@@ -1527,6 +1542,255 @@ Object.assign(ICONX,{bloem:'<path d="M25 46V30" stroke="#5f9e3f" stroke-width="3
  stamper:'<ellipse cx="25" cy="36" rx="10" ry="10" fill="#8cc84b"/><rect x="23" y="10" width="4" height="20" fill="#9fd35a"/><ellipse cx="25" cy="8" rx="8" ry="4" fill="#b5dd6a"/>',
  vruchtbeginsel:'<ellipse cx="25" cy="26" rx="16" ry="20" fill="#9fcf5f"/><ellipse cx="25" cy="26" rx="12" ry="16" fill="#ecea9a"/><rect x="13" y="14" width="10" height="24" rx="5" fill="#a9bde0"/><rect x="27" y="14" width="10" height="24" rx="5" fill="#a9bde0"/><g fill="#f3edc0"><circle cx="19" cy="20" r="3"/><circle cx="19" cy="30" r="3"/><circle cx="31" cy="20" r="3"/><circle cx="31" cy="30" r="3"/></g>',
  zaadbeginsel:'<ellipse cx="26" cy="24" rx="15" ry="19" fill="#f6eea8"/><ellipse cx="26" cy="26" rx="7" ry="11" fill="#aab9dc"/><circle cx="26" cy="33" r="4" fill="#e7a3c4"/><circle cx="26" cy="34" r="1.8" fill="#a23b7a"/><path d="M23 43h6" stroke="#0e1a26" stroke-width="2"/>'});
+/* processen bij de bloem: bestuiving en bevruchting (1 dec) */
+Object.assign(TOP,{
+bestuiving:{name:'Bestuiving',lv:'organen',world:'bestuiving',core:1,rel:['bloem','meeldraad','stamper'],syn:['bestuiving','bestuiven','bestoven','kruisbestuiving','zelfbestuiving','insectenbestuiving','insect','bij','hommel','stuifmeel overbrengen','stuifmeel op de stempel','nectar'],
+ intro:['Bij bestuiving komt stuifmeel op de stamper van een bloem. Speel de animatie af: een insect brengt stuifmeel van de ene bloem naar de andere.',
+  'Bestuiving is het overbrengen van stuifmeel van een helmknop naar een stempel. Bij een insectenbloem doet een insect dat. Speel de animatie af en volg het stuifmeel.',
+  'Bestuiving: stuifmeelkorrels komen van een helmknop op een stempel van een bloem van dezelfde soort. In de animatie zie je kruisbestuiving door een insect en daarna zelfbestuiving.'],
+ goals:[['Je kunt uitleggen wat bestuiving is.','Je kunt beschrijven hoe een insect een bloem bestuift.'],
+  ['Je kunt uitleggen wat bestuiving is en hoe insecten daarbij helpen.','Je kunt het verschil uitleggen tussen kruisbestuiving en zelfbestuiving.'],
+  ['Je kunt bestuiving door insecten beschrijven met de begrippen helmknop, stuifmeel en stempel.','Je kunt kruisbestuiving en zelfbestuiving onderscheiden en uitleggen waarom kruisbestuiving voordeel heeft.']],
+ th:[P(T('Bestuiving')+' betekent: '+T('stuifmeel')+' komt op de plakkerige bovenkant van de '+T('stamper')+', de '+T('stempel')+'.','Bij veel bloemen helpt een insect, zoals een bij. Het insect komt af op de kleur, de geur en de '+T('nectar')+'. Als het nectar drinkt, blijft er stuifmeel aan zijn haren plakken. In de volgende bloem komt dat stuifmeel op de stempel.','Na de bestuiving kan er een zaad ontstaan.'),
+  P(T('Bestuiving')+' is het overbrengen van stuifmeel van een '+T('helmknop')+' naar een '+T('stempel')+' van een bloem van dezelfde soort.','Bij een '+T('insectenbloem')+' doen insecten dat. Ze worden gelokt door kleur, geur en nectar. Stuifmeelkorrels blijven aan hun haren plakken en komen in een volgende bloem op de kleverige stempel.')+UL([T('Kruisbestuiving')+': het stuifmeel komt van een bloem van een andere plant van dezelfde soort.',T('Zelfbestuiving')+': het stuifmeel komt van dezelfde bloem of van een andere bloem van dezelfde plant.'])+P('Na de bestuiving kan de '+T('bevruchting')+' volgen.'),
+  P(T('Bestuiving')+' is het overbrengen van stuifmeelkorrels van een '+T('helmknop')+' naar de '+T('stempel')+' van een bloem van dezelfde soort.','Een '+T('insectenbloem')+' lokt insecten met opvallende kroonbladen, geur en '+T('nectar')+'. Het stuifmeel is kleverig en blijft aan de haren van het insect hangen. Plant en insect hebben allebei voordeel.')+UL([T('Kruisbestuiving')+': stuifmeel van een andere plant van dezelfde soort. Erfelijke eigenschappen van twee planten worden gecombineerd, waardoor de nakomelingen meer verschillen. Dat vergroot de kans dat sommige nakomelingen overleven als de omstandigheden veranderen.',T('Zelfbestuiving')+': stuifmeel van dezelfde bloem of van dezelfde plant. Dat lukt ook zonder bezoeker, maar de nakomelingen lijken meer op elkaar.'])+P('Bestuiving is nog geen bevruchting: daarvoor moet eerst een '+T('stuifmeelbuis')+' naar de eicel groeien.')],
+ deep:'Bij windbloemen, zoals grassen, brengt de wind het stuifmeel over. Ze hebben geen opvallende kroonbladen en geen nectar, maar wel veel licht, droog stuifmeel en grote, veervormige stempels. Sommige planten voorkomen zelfbestuiving: hun meeldraden en stempels worden op verschillende momenten rijp.',
+ ex:[MC('Wat is bestuiving?',['Stuifmeel komt op de stempel','De kernen van twee voortplantingscellen versmelten','Een insect drinkt nectar','Uit een zaad groeit een plant'],0,['Goed.','Dat is bevruchting; die komt pas na de bestuiving.','Het insect drinkt nectar, maar bestuiving gaat over het stuifmeel.','Dat is kieming.']),
+  {t:'order',q:'Zet de stappen van bestuiving door een insect in de goede volgorde.',items:['Het insect wordt gelokt door kleur, geur en nectar','Stuifmeel blijft aan het insect plakken','Het insect vliegt naar een andere bloem','Stuifmeel komt op de stempel'],why:'Eerst lokt de bloem het insect, dan neemt het insect stuifmeel mee en brengt het naar de stempel van een volgende bloem.'},
+  MC('Waarom is de stempel kleverig?',['Zodat stuifmeel eraan blijft plakken','Om insecten te vangen','Om nectar te maken','Om de bloem te beschermen'],0,['Goed.','De stempel vangt stuifmeel, geen insecten.','Nectar komt uit nectarklieren onderin de bloem.','Bescherming is de taak van de kelkbladen.']),
+  MC('Stuifmeel van een appelboom komt op de stempel van een bloem van een andere appelboom. Hoe heet dit?',['Kruisbestuiving','Zelfbestuiving','Bevruchting','Windbestuiving'],0,['Goed: het stuifmeel komt van een andere plant van dezelfde soort.','Bij zelfbestuiving komt het stuifmeel van dezelfde plant.','Bevruchting komt pas daarna.','Er staat niet dat de wind het stuifmeel bracht.'],{min:2}),
+  {t:'open',q:'Leg uit waarom een bloem nectar maakt, terwijl de plant zelf de nectar niet gebruikt.',keys:[{l:'nectar lokt insecten',w:['lok','insect','bij']},{l:'insecten brengen stuifmeel over / bestuiving',w:['stuifmeel','bestuiv']}],model:'De nectar lokt insecten. Als een insect nectar haalt, neemt het stuifmeel mee en brengt het naar de stempel van een andere bloem. Zo zorgt de nectar voor bestuiving.',min:2}],
+ toets:[MC('Waar komt het stuifmeel terecht bij bestuiving?',['Op de stempel','In het zaadbeginsel','Op de helmknop','In de nectarklier'],0,['Goed.','Daar gebeurt later de bevruchting.','Op de helmknop ontstaat het stuifmeel juist.','Daar ontstaat nectar.']),
+  MC('Wat is zelfbestuiving?',['Stuifmeel komt op de stempel van dezelfde bloem of dezelfde plant','Stuifmeel komt op de stempel van een andere plant van dezelfde soort','De plant maakt zelf nectar','Een bloem heeft meeldraden én een stamper'],0,['Goed.','Dat is kruisbestuiving.','Dat heeft niets met bestuiving te maken.','Dat heet tweeslachtig.'],{min:2})]},
+bevruchting:{name:'Bevruchting',lv:'organen',world:'bevruchting',core:1,rel:['stamper','vruchtbeginsel','zaadbeginsel'],syn:['bevruchting','bevruchten','bevrucht','stuifmeelbuis','stuifmeelbuizen','bevruchte eicel','mannelijke voortplantingscel','versmelting','kernen versmelten','zaad','zaadvorming'],
+ intro:['Na de bestuiving groeit er uit de stuifmeelkorrel een buisje naar binnen. Speel de animatie af en zie hoe de mannelijke en de vrouwelijke voortplantingscel samenkomen.',
+  'Bij bevruchting versmelt de kern van een mannelijke voortplantingscel met de kern van een vrouwelijke voortplantingscel. Je kijkt in een doorgesneden stamper en volgt de stuifmeelbuis.',
+  'De stamper is in de lengte doorgesneden. Volg hoe de stuifmeelbuis door de stijl naar een zaadbeginsel groeit en hoe de mannelijke kern met de kern van de eicel versmelt.'],
+ goals:[['Je kunt uitleggen wat bevruchting is.','Je kunt zeggen dat na de bevruchting een zaad en een vrucht ontstaan.'],
+  ['Je kunt beschrijven hoe de stuifmeelbuis naar het zaadbeginsel groeit.','Je kunt het verschil tussen bestuiving en bevruchting uitleggen.','Je kunt zeggen waaruit het zaad en de vrucht ontstaan.'],
+  ['Je kunt de weg van de stuifmeelbuis beschrijven: stempel, stijl, vruchtbeginsel, opening van het zaadbeginsel, eicel.','Je kunt uitleggen wat er bij de bevruchting met de kernen gebeurt.','Je kunt uitleggen waaruit kiem, zaadhuid, zaad en vrucht ontstaan.']],
+ th:[P('Na de bestuiving ligt er stuifmeel op de stempel. In een stuifmeelkorrel zit een mannelijke voortplantingscel.','Uit de stuifmeelkorrel groeit een lang buisje naar beneden: de '+T('stuifmeelbuis')+'. De mannelijke voortplantingscel gaat mee door de buis.','In het vruchtbeginsel ligt een vrouwelijke voortplantingscel. De kernen van de twee voortplantingscellen versmelten. Dat heet '+T('bevruchting')+'.','Daarna groeit er een '+T('zaad')+'. Het vruchtbeginsel wordt een '+T('vrucht')+'.'),
+  P('Na de bestuiving groeit uit een stuifmeelkorrel een '+T('stuifmeelbuis')+'. De buis groeit door de '+T('stijl')+' naar het '+T('vruchtbeginsel')+' en daar naar een '+T('zaadbeginsel')+'. De mannelijke voortplantingscel gaat mee in de buis.','Door een kleine opening komt de stuifmeelbuis in het zaadbeginsel. Daar versmelt de kern van de mannelijke voortplantingscel met de kern van de vrouwelijke voortplantingscel: '+T('bevruchting')+'.','Voor elk zaadbeginsel is een eigen stuifmeelkorrel nodig. Na de bevruchting groeit het zaadbeginsel uit tot een '+T('zaad')+' en het vruchtbeginsel tot een '+T('vrucht')+'.'),
+  P('Na de bestuiving ontkiemt een stuifmeelkorrel op de stempel: er groeit een '+T('stuifmeelbuis')+' uit. Die groeit tussen de cellen van de '+T('stijl')+' naar het '+T('vruchtbeginsel')+'. Vlak achter de top van de buis reist de kern van de mannelijke voortplantingscel mee.','De buis groeit door de kleine opening van een '+T('zaadbeginsel')+' naar de '+T('eicel')+'. De kern van de mannelijke voortplantingscel versmelt met de kern van de eicel: '+T('bevruchting')+'. Er ontstaat een bevruchte eicel.','Uit de bevruchte eicel groeit de '+T('kiem')+'. De beschermende lagen van het zaadbeginsel worden de '+T('zaadhuid')+'. Zo wordt het zaadbeginsel een zaad. De wand van het vruchtbeginsel groeit uit tot de '+T('vruchtwand')+'. Elk zaad in een vrucht is dus het gevolg van een eigen stuifmeelkorrel.')],
+ deep:'Bij bloemplanten zitten er in de stuifmeelbuis twee mannelijke kernen. De ene versmelt met de eicel en wordt de kiem. De andere versmelt met twee kernen in het midden van het zaadbeginsel. Daaruit ontstaat reservevoedsel voor de kiem: het kiemwit. Dit heet dubbele bevruchting.',
+ ex:[MC('Wat is bevruchting bij een bloem?',['De kernen van een mannelijke en een vrouwelijke voortplantingscel versmelten','Stuifmeel komt op de stempel','Een insect brengt stuifmeel naar een andere bloem','Een stuifmeelkorrel ontstaat in de helmknop'],0,['Goed.','Dat is bestuiving.','Dat is ook bestuiving.','Dat gebeurt al vóór de bestuiving.']),
+  {t:'order',q:'Zet in de goede volgorde.',items:['Stuifmeel komt op de stempel','Er groeit een stuifmeelbuis door de stijl','De stuifmeelbuis bereikt het zaadbeginsel','De kernen versmelten','Er groeit een zaad'],why:'Eerst bestuiving, dan groeit de stuifmeelbuis naar het zaadbeginsel. Daarna volgen de bevruchting en de groei van het zaad.',min:2},
+  {t:'order',q:'Zet in de goede volgorde.',items:['Stuifmeel komt op de stamper','Er groeit een buisje naar beneden','De kernen versmelten','Er groeit een zaad'],why:'Eerst bestuiving, dan groeit de stuifmeelbuis naar binnen. Daarna volgen de bevruchting en de groei van het zaad.',max:1},
+  MC('Een vrucht heeft twaalf zaden. Hoeveel stuifmeelkorrels waren er minstens nodig?',['Twaalf','Eén','Zes','Vierentwintig'],0,['Goed: voor elk zaadbeginsel is een eigen stuifmeelkorrel nodig.','Eén stuifmeelbuis bevrucht maar één zaadbeginsel.','Dan worden maar zes zaadbeginsels bevrucht.','Eén stuifmeelkorrel per zaadbeginsel is genoeg.'],{min:2}),
+  {t:'open',q:'Leg het verschil uit tussen bestuiving en bevruchting.',keys:[{l:'bestuiving: stuifmeel op de stempel',w:['stempel']},{l:'bevruchting: kernen versmelten',w:['versmelt','kern','eicel']}],model:'Bij bestuiving komt stuifmeel op de stempel. Bij bevruchting versmelt de kern van de mannelijke voortplantingscel met de kern van de vrouwelijke voortplantingscel in het zaadbeginsel.',min:2}],
+ toets:[MC('Waardoor groeit de stuifmeelbuis naar het vruchtbeginsel?',['Door de stijl','Door de helmdraad','Door de bloemsteel','Door een kroonblad'],0,['Goed.','De helmdraad hoort bij de meeldraad.','De bloemsteel zit onder de bloem.','Een kroonblad hoort niet bij de stamper.']),
+  MC('Waaruit ontstaat het zaad?',['Uit het zaadbeginsel','Uit het vruchtbeginsel','Uit de stuifmeelkorrel','Uit de stempel'],0,['Goed.','Uit het vruchtbeginsel groeit de vrucht.','De stuifmeelkorrel levert de mannelijke voortplantingscel.','De stempel verdort na de bloei.'],{min:2})]}});
+TOP.bloem.procLink='bestuiving';TOP.meeldraad.procLink='bestuiving';TOP.helmknop.procLink='bestuiving';
+TOP.stamper.procLink='bevruchting';TOP.vruchtbeginsel.procLink='bevruchting';TOP.zaadbeginsel.procLink='bevruchting';
+Object.assign(INFO,{bestuiving:{look:['Je ziet twee bloemen van dezelfde soort en een insect. Het voorste kroonblad is doorzichtig, zodat je de helmknoppen en de stempel ziet.','Speel de animatie af: de gele korrels zijn stuifmeel. Let op waar ze vandaan komen en waar ze terechtkomen.'],
+  cmp:'Een insect is als een postbode: bij elke bloem krijgt het een beloning (nectar) en ondertussen bezorgt het pakketjes stuifmeel bij de volgende bloem.',
+  life:'Kijk in de zomer naar een hommel op een bloem: vaak zie je gele klompjes stuifmeel aan zijn poten.',
+  err:'Bestuiving is nog geen bevruchting. Bij bestuiving komt stuifmeel alleen op de stempel.',
+  terms:[['bestuiving','stuifmeel komt op de stempel',1],['stempel','plakkerige bovenkant van de stamper',1],['insectenbloem','bloem die door insecten wordt bestoven',1],['kruisbestuiving','stuifmeel van een andere plant van dezelfde soort',2],['zelfbestuiving','stuifmeel van dezelfde bloem of dezelfde plant',2]]},
+ bevruchting:{look:['De stamper is in de lengte doorgesneden. Bovenaan ligt een gele stuifmeelkorrel op de stempel.','Speel de animatie af: het gele buisje is de stuifmeelbuis. Het blauwe bolletje is de kern van de mannelijke voortplantingscel, het roze bolletje de vrouwelijke voortplantingscel.'],
+  cmp:'De stuifmeelbuis is als een tunnel die vanaf de stempel naar beneden wordt gegraven: door de tunnel reist de mannelijke voortplantingscel naar de eicel.',
+  life:'Elke pit in een appel en elk zaadje in een tomaat is ontstaan na een eigen bevruchting.',
+  err:'Het stuifmeel zelf gaat niet naar het vruchtbeginsel: er groeit een buisje uit de stuifmeelkorrel, en daardoor reist de mannelijke voortplantingscel.',
+  terms:[['bevruchting','de kernen van een mannelijke en een vrouwelijke voortplantingscel versmelten',1],['stuifmeelbuis','buisje dat uit een stuifmeelkorrel naar het zaadbeginsel groeit',1],['zaad','ontstaat uit een zaadbeginsel na de bevruchting',1],['vrucht','ontstaat uit het vruchtbeginsel',1],['eicel','vrouwelijke voortplantingscel in het zaadbeginsel',3],['kiem','jong plantje in het zaad, gegroeid uit de bevruchte eicel',3],['zaadhuid','beschermende laag om het zaad',3]]}});
+Object.assign(ICONX,{bestuiving:'<path d="M14 46V30" stroke="#5f9e3f" stroke-width="3"/><path d="M14 30C7 30 3 22 4 14c4 1 7 5 8 9 1-5 1-9 2-11 1 2 2 6 2 11 1-4 4-8 8-9 1 8-3 16-10 16z" fill="#e46aa8"/><circle cx="14" cy="21" r="2.5" fill="#f2c53d"/><ellipse cx="35" cy="14" rx="7" ry="4.5" fill="#e8b43a"/><path d="M31 10.5v7M35 9.5v9" stroke="#3a2a1a" stroke-width="1.6"/><ellipse cx="33" cy="8" rx="4" ry="2.5" fill="#e8f4ff" opacity=".8"/><g fill="#f7d64a"><circle cx="26" cy="20" r="1.6"/><circle cx="21" cy="23" r="1.6"/><circle cx="30" cy="20" r="1.4"/></g>',
+ bevruchting:'<ellipse cx="25" cy="36" rx="11" ry="11" fill="#8cc84b"/><rect x="23" y="8" width="4" height="24" fill="#9fd35a"/><ellipse cx="25" cy="7" rx="8" ry="3.5" fill="#b5dd6a"/><circle cx="29" cy="5" r="2.6" fill="#f7d64a"/><ellipse cx="30" cy="36" rx="4" ry="5" fill="#f3edc0"/><circle cx="29" cy="38" r="1.6" fill="#d6609a"/><path d="M28 6C25 10 25 26 25 30c0 3 2 7 4 8" stroke="#f5e27a" stroke-width="1.6" fill="none"/>'});
+/* vrucht (peul), zaad (boon) en kieming (1 dec) */
+Object.assign(TOP,{
+vrucht:{name:'Vrucht (peul)',lv:'organen',world:'peul',core:1,rel:['vruchtbeginsel','zaad','bevruchting'],syn:['vrucht','vruchten','peul','peulen','boon','bonen','vruchtwand','vruchtvlees','zaden','vruchtbeginsel wordt vrucht','sperzieboon','erwt'],
+ intro:['Na de bevruchting groeit het vruchtbeginsel uit tot een vrucht. Dit is een peul van een boon, opengemaakt. Binnenin zie je de zaden: de bonen.',
+  'Een vrucht ontstaat uit het vruchtbeginsel van een bloem. Deze peul is in de lengte opengemaakt. De zaden (bonen) zitten met een steeltje vast aan de vruchtwand. Dubbelklik op een boon om in te zoomen.',
+  'De peul is een vrucht: het uitgegroeide vruchtbeginsel. De wand van het vruchtbeginsel werd de vruchtwand, elk bevrucht zaadbeginsel werd een zaad. Aan de punt zit nog een restje van de stijl, aan de steel een restje van de kelk. Dubbelklik op een boon om in te zoomen.'],
+ goals:[['Je kunt zeggen dat een vrucht ontstaat uit het vruchtbeginsel.','Je kunt de zaden in een vrucht aanwijzen.'],
+  ['Je kunt uitleggen hoe na de bevruchting een vrucht met zaden ontstaat.','Je kunt de vruchtwand en de zaden aanwijzen.'],
+  ['Je kunt uitleggen welke delen van de bloem de vruchtwand en de zaden worden.','Je kunt aan een vrucht laten zien dat hij uit een bloem is ontstaan (restje van stijl en kelk).']],
+ th:[P('Na de bevruchting verwelken de kroonbladen en de meeldraden. Ze vallen af.','Het '+T('vruchtbeginsel')+' groeit uit tot een '+T('vrucht')+'. In de vrucht zitten '+T('zaden')+'.','Bij een boon is de vrucht een '+T('peul')+'. De bonen in de peul zijn de zaden. Uit een zaad kan weer een nieuwe plant groeien.'),
+  P('Na de bevruchting verwelken kroonbladen, meeldraden, stempel en stijl. Het '+T('vruchtbeginsel')+' groeit uit tot een '+T('vrucht')+'.')+UL(['De wand van het vruchtbeginsel wordt de '+T('vruchtwand')+'.','Elk bevrucht zaadbeginsel wordt een '+T('zaad')+'. Het zaad zit met een steeltje vast aan de vruchtwand.'])+P('Een peul van een boon of erwt is een vrucht. Ook een tomaat, appel en paprika zijn vruchten: ze bevatten zaden.'),
+  P('Na de bevruchting verwelken de bloemdelen die niet meer nodig zijn: kroonbladen, meeldraden, stempel en stijl. Het '+T('vruchtbeginsel')+' groeit uit tot de '+T('vrucht')+'.')+UL(['De wand van het vruchtbeginsel wordt de '+T('vruchtwand')+'.','Elk bevrucht '+T('zaadbeginsel')+' wordt een '+T('zaad')+'. Het steeltje van het zaadbeginsel blijft het zaad vasthouden.','Aan veel vruchten zie je nog resten van de bloem: hier het restje van de stijl aan de punt en het restje van de kelk bij de steel.'])+P('De vrucht beschermt de zaden en helpt bij de verspreiding. Een peul springt open als hij droog is; vlezige vruchten worden door dieren gegeten.')],
+ deep:'In het dagelijks leven noemen we alleen zoete vruchten ‘fruit’. In de biologie is alles wat uit een vruchtbeginsel groeit een vrucht: ook een sperzieboon, een komkommer, een tomaat en een eikel.',
+ ex:[MC('Waaruit groeit een vrucht?',['Uit het vruchtbeginsel','Uit het zaadbeginsel','Uit de helmknop','Uit de kroonbladen'],0,['Goed.','Uit het zaadbeginsel groeit een zaad.','In de helmknop ontstaat stuifmeel.','De kroonbladen verwelken en vallen af.']),
+  {t:'point',q:'Klik in de peul op een zaad.',target:'zaad',why:'De zaden zijn de lichte bonen in de peul.'},
+  {t:'match',q:'Koppel het deel van de bloem aan wat het wordt.',pairs:[['Vruchtbeginsel','Vrucht','Het hele vruchtbeginsel groeit uit tot de vrucht.'],['Zaadbeginsel','Zaad','Na de bevruchting wordt elk zaadbeginsel een zaad.'],['Wand van het vruchtbeginsel','Vruchtwand','De wand groeit mee en wordt de vruchtwand.']],min:2},
+  MC('Is een sperzieboon (de hele peul) in de biologie een vrucht?',['Ja, want hij groeit uit een vruchtbeginsel en bevat zaden','Nee, want hij is niet zoet','Nee, want het is een groente','Ja, want hij is groen'],0,['Goed.','Zoet of niet maakt niet uit.','‘Groente’ is een woord uit de keuken, niet uit de biologie.','De kleur maakt niet uit.'],{min:2})],
+ toets:[MC('Wat zit er in een vrucht?',['Zaden','Stuifmeel','Nectar','Kroonbladen'],0,['Goed.','Stuifmeel zit in de helmknop.','Nectar maakt de bloem.','Kroonbladen vallen af na de bloei.']),
+  MC('Waaruit ontstaat de vruchtwand?',['Uit de wand van het vruchtbeginsel','Uit de kroonbladen','Uit de zaadhuid','Uit de stempel'],0,['Goed.','Kroonbladen vallen af.','De zaadhuid hoort bij het zaad.','De stempel verdort.'],{min:2})]},
+zaad:{name:'Zaad (boon)',lv:'organen',world:'zaad',parent:'vrucht',core:1,rel:['kieming','zaadbeginsel'],syn:['zaad','zaden','boon','bonen','zaadhuid','zaadlob','zaadlobben','kiem','kiemwortel','kiemstengel','eerste blaadjes','pluimpje','navel','reservevoedsel'],
+ intro:['Een boon is een zaad. Hij is opengemaakt: je ziet de zaadhuid, de zaadlobben en de kiem.',
+  'Een zaad bestaat uit een zaadhuid, twee zaadlobben met reservevoedsel en een kiem. De boon is opengeklapt, zodat je de kiem kunt zien.',
+  'De boon is opengeklapt langs de rand. Om het zaad zit de zaadhuid. Binnenin liggen twee zaadlobben vol reservevoedsel en de kiem, met kiemwortel, kiemstengel en eerste blaadjes.'],
+ goals:[['Je kunt de zaadhuid, de zaadlobben en de kiem aanwijzen.','Je kunt zeggen dat uit de kiem een nieuwe plant groeit.'],
+  ['Je kunt de delen van een zaad benoemen en hun functie beschrijven.','Je kunt de delen van de kiem aanwijzen: kiemwortel, kiemstengel en eerste blaadjes.'],
+  ['Je kunt bouw en functie van zaadhuid, zaadlobben en kiem beschrijven.','Je kunt uitleggen waaruit de delen van het zaad zijn ontstaan.']],
+ th:[P('Een boon is een '+T('zaad')+'. Een zaad bestaat uit drie delen:')+UL([T('Zaadhuid')+': beschermt het zaad.',T('Zaadlobben')+': hierin zit voedsel voor de kiem.',T('Kiem')+': hieruit groeit een nieuwe plant.']),
+  P('Een '+T('zaad')+' bestaat uit:')+UL([T('Zaadhuid')+': een stevige laag die het zaad beschermt tegen uitdrogen en beschadiging.',T('Zaadlobben')+': twee dikke delen met '+T('reservevoedsel')+' (vooral zetmeel). Daarvan leeft de kiem tot hij zelf voedsel kan maken.',T('Kiem')+': het jonge plantje, met een '+T('kiemwortel')+', een '+T('kiemstengel')+' en de '+T('eerste blaadjes')+'.']),
+  P('Een '+T('zaad')+' is ontstaan uit een bevrucht zaadbeginsel. De beschermende lagen van het zaadbeginsel werden de '+T('zaadhuid')+'; uit de bevruchte eicel groeide de '+T('kiem')+'.')+UL([T('Zaadhuid')+': beschermt tegen uitdrogen, beschadiging en ziekteverwekkers. Op de '+T('navel')+' zat het steeltje vast.',T('Zaadlobben')+': bij de boon twee dikke zaadlobben vol '+T('reservevoedsel')+' (zetmeel en eiwitten).',T('Kiem')+': '+T('kiemwortel')+', '+T('kiemstengel')+' en '+T('eerste blaadjes')+'. De zaadlobben zitten aan de kiemstengel vast.'])+P('Een droog zaad is in rust. Pas bij kieming komt de groei weer op gang.')],
+ deep:'Planten met twee zaadlobben (zoals de boon) heten tweezaadlobbigen. Grassen, zoals maïs en tarwe, hebben één zaadlob; daar zit het reservevoedsel in het kiemwit (het meel van de graankorrel).',
+ ex:[{t:'match',q:'Koppel het deel van het zaad aan de functie.',pairs:[['Zaadhuid','Beschermt het zaad','De zaadhuid is een stevige buitenlaag.'],['Zaadlob','Bevat voedsel voor de kiem','In de zaadlobben zit reservevoedsel.'],['Kiem','Groeit uit tot een nieuwe plant','De kiem is het jonge plantje.']]},
+  MC('Waarvoor dienen de zaadlobben van een boon?',['Ze bevatten voedsel voor de kiem','Ze beschermen het zaad tegen uitdrogen','Ze nemen water op uit de grond','Ze maken stuifmeel'],0,['Goed.','Dat doet de zaadhuid.','Dat doet later de wortel.','Stuifmeel ontstaat in de helmknop.']),
+  {t:'order',q:'Zet de delen van de kiem van onder naar boven.',items:['Kiemwortel','Kiemstengel','Eerste blaadjes'],why:'De kiemwortel groeit naar beneden, de kiemstengel omhoog, en bovenaan zitten de eerste blaadjes.',min:2},
+  MC('Waaruit is de zaadhuid ontstaan?',['Uit de beschermende lagen van het zaadbeginsel','Uit de vruchtwand','Uit de stuifmeelkorrel','Uit de kroonbladen'],0,['Goed.','De vruchtwand vormt de peul.','De stuifmeelkorrel levert de mannelijke voortplantingscel.','Kroonbladen vallen af.'],{min:3})],
+ toets:[MC('Uit welk deel van het zaad groeit de nieuwe plant?',['De kiem','De zaadhuid','De zaadlob','De navel'],0,['Goed.','De zaadhuid beschermt.','De zaadlob levert voedsel.','Op de navel zat het steeltje vast.']),
+  MC('Welk deel van de kiem groeit als eerste naar beneden?',['De kiemwortel','De kiemstengel','De eerste blaadjes','De zaadlob'],0,['Goed.','De kiemstengel groeit omhoog.','De eerste blaadjes komen boven de grond.','De zaadlob is geen deel van de wortel.'],{min:2})]},
+kieming:{name:'Kieming',lv:'organen',world:'kieming',core:1,rel:['zaad','fotosynthese'],syn:['kieming','kiemen','ontkiemen','kiemplant','kiemplantje','zaad kiemt','voorwaarden kieming','zwellen','water opnemen','zaadlobben boven de grond','boon kiemen'],
+ intro:['Zo groeit uit een zaad een nieuw plantje. Speel de animatie af en kijk wat er eerst groeit.',
+  'Bij kieming groeit de kiem in het zaad uit tot een kiemplant. Speel de animatie af. Let op wat er eerst gebeurt en wat de zaadlobben doen.',
+  'Kieming van een boon, in de grond gezien als door glas. Volg wat het zaad nodig heeft, wat er eerst uitgroeit en waarom de zaadlobben kleiner worden.'],
+ goals:[['Je kunt zeggen wat een zaad nodig heeft om te kiemen.','Je kunt beschrijven wat er bij kieming gebeurt.'],
+  ['Je kunt de voorwaarden voor kieming noemen: water, zuurstof en een geschikte temperatuur.','Je kunt de stappen van de kieming in de goede volgorde zetten.','Je kunt uitleggen waarom de zaadlobben kleiner worden.'],
+  ['Je kunt de voorwaarden voor kieming verklaren.','Je kunt uitleggen waarom een kiemplant in het begin geen licht nodig heeft en later wel.']],
+ th:[P(T('Kieming')+' is het uitgroeien van een zaad tot een jong plantje: een '+T('kiemplant')+'.','Een zaad heeft nodig: '+T('water')+', '+T('zuurstof')+' (lucht) en een goede '+T('temperatuur')+'.')+UL(['Het zaad neemt water op en zwelt.','De zaadhuid scheurt. De '+T('kiemwortel')+' groeit naar beneden.','De '+T('kiemstengel')+' groeit omhoog en neemt de zaadlobben mee.','De eerste blaadjes worden groen. De zaadlobben worden kleiner: het voedsel is op.']),
+  P(T('Kieming')+' is het uitgroeien van de kiem tot een '+T('kiemplant')+'. Voorwaarden: '+T('water')+', '+T('zuurstof')+' en een geschikte '+T('temperatuur')+'. Licht is niet nodig.')+UL(['Het zaad neemt water op en zwelt op. De groei komt op gang.','De zaadhuid scheurt. Eerst groeit de '+T('kiemwortel')+' naar beneden; daarna groeien er zijwortels.','De '+T('kiemstengel')+' groeit in een boog omhoog en trekt de zaadlobben boven de grond.','De eerste blaadjes vouwen open en worden groen. Nu kan de plant zelf voedsel maken door fotosynthese.'])+P('Tot dat moment leeft de kiem van het '+T('reservevoedsel')+' in de zaadlobben. Daarom worden ze kleiner.'),
+  P(T('Kieming')+': de kiem groeit uit tot een '+T('kiemplant')+'. Voorwaarden zijn '+T('water')+' (om te zwellen en stoffen te vervoeren), '+T('zuurstof')+' (voor de verbranding van reservevoedsel, waarbij energie vrijkomt) en een geschikte '+T('temperatuur')+'. Licht is voor de meeste zaden niet nodig.')+UL(['Het zaad neemt water op en zwelt; het reservevoedsel in de zaadlobben wordt afgebroken.','De zaadhuid scheurt; de '+T('kiemwortel')+' groeit als eerste en zet de plant vast. Er volgen zijwortels.','De '+T('kiemstengel')+' groeit in een haak omhoog; zo wordt de kwetsbare top beschermd tegen de grond. Bij de boon komen de zaadlobben boven de grond.','In het licht ontvouwen de '+T('eerste blaadjes')+' en vormen ze bladgroen. Vanaf dan maakt de kiemplant zelf glucose door fotosynthese. De zaadlobben schrompelen.'])],
+ deep:'Niet bij alle planten komen de zaadlobben boven de grond. Bij de erwt en de tuinboon blijven ze onder de grond en groeit alleen de stengel met de eerste blaadjes omhoog. Sommige zaden kiemen pas na een koude periode, zodat ze niet midden in de winter opkomen.',
+ ex:[MC('Wat heeft een zaad NIET nodig om te kiemen?',['Licht','Water','Zuurstof','Een geschikte temperatuur'],0,['Goed: de meeste zaden kiemen ook in het donker. Licht is pas nodig als de eerste blaadjes boven de grond komen.','Zonder water zwelt het zaad niet.','Zonder zuurstof kan het zaad geen energie vrijmaken.','Bij kou kiemt een zaad niet of heel langzaam.']),
+  {t:'order',q:'Zet de stappen van de kieming in de goede volgorde.',items:['Het zaad neemt water op en zwelt','De zaadhuid scheurt en de kiemwortel groeit naar beneden','De kiemstengel groeit omhoog','De eerste blaadjes worden groen'],why:'Eerst opnemen van water, dan de kiemwortel, dan de kiemstengel en ten slotte de groene blaadjes.'},
+  MC('Waarom worden de zaadlobben tijdens de kieming kleiner?',['Het reservevoedsel wordt opgebruikt door de kiem','Ze verliezen water aan de grond','Ze worden opgegeten door dieren','Ze veranderen in wortels'],0,['Goed.','Het zaad neemt juist water op.','Dat kan gebeuren, maar is niet de reden.','De wortels groeien uit de kiemwortel.'],{min:2}),
+  {t:'open',q:'Een leerling legt bonen op nat watten in een donkere kast. Ze kiemen toch. Leg uit hoe dat kan.',keys:[{l:'licht is niet nodig voor kieming',w:['licht']},{l:'water, zuurstof en temperatuur zijn er wel',w:['water','zuurstof','lucht','temperatuur','warm']}],model:'Voor kieming zijn water, zuurstof en een geschikte temperatuur nodig, geen licht. Die zijn er in de kast wel: het watten is nat, er is lucht en het is niet te koud. Het kiemplantje leeft van het reservevoedsel in de zaadlobben.',min:2}],
+ toets:[MC('Wat groeit er bij de kieming als eerste uit het zaad?',['De kiemwortel','De kiemstengel','De eerste blaadjes','Een bloem'],0,['Goed.','De kiemstengel komt daarna.','De blaadjes komen pas boven de grond als de stengel omhoog is gegroeid.','Een bloem komt pas veel later.']),
+  MC('Vanaf wanneer maakt een kiemplant zelf voedsel?',['Als de eerste blaadjes groen zijn en licht krijgen','Zodra het zaad water opneemt','Zodra de kiemwortel groeit','Al in de peul'],0,['Goed: dan begint de fotosynthese.','Dan gebruikt de kiem nog het reservevoedsel.','De wortel maakt geen voedsel.','In de peul is het zaad in rust.'],{min:2})]}});
+TOP.zaad.procLink='kieming';TOP.bevruchting.rel.push('vrucht');TOP.vruchtbeginsel.rel=(TOP.vruchtbeginsel.rel||[]).concat(['vrucht']);
+Object.assign(INFO,{vrucht:{look:['Je ziet een peul van een boon. De voorkant van de peul is weggesneden, zodat je de bonen ziet liggen.','Elke boon hangt met een steeltje aan de bovenrand. Aan de punt zit nog een restje van de stijl, bij de steel een restje van de kelk.'],
+  cmp:'Een peul is als een etui met potloden: de vruchtwand beschermt de zaden die erin liggen.',
+  life:'Maak thuis een peul van een sperzieboon of doperwt open: je ziet de zaden aan de naad vastzitten.',
+  err:'Een vrucht hoeft niet zoet te zijn. Alles wat uit een vruchtbeginsel groeit, is een vrucht.',
+  terms:[['vrucht','uitgegroeid vruchtbeginsel met zaden',1],['peul','vrucht van een boon of erwt',1],['zaad','ontstaat uit een bevrucht zaadbeginsel',1],['vruchtwand','wand van de vrucht, gegroeid uit de wand van het vruchtbeginsel',2]]},
+ zaad:{look:['De boon is opengeklapt. Onderaan zie je één zaadlob met de bruine zaadhuid eromheen, bovenaan de tweede zaadlob.','Aan de rand, bij het scharnier, ligt de kiem: een klein wortelpuntje, een stengeltje en twee piepkleine blaadjes.'],
+  cmp:'Een zaad is als een lunchpakket met een slapende baby erin: de zaadhuid is het trommeltje, de zaadlobben zijn de boterhammen en de kiem is de baby.',
+  life:'Week een paar bonen een nacht in water. Dan kun je de zaadhuid eraf halen en de boon openklappen.',
+  err:'Een zaad is niet dood: de kiem leeft, maar is in rust tot de omstandigheden goed zijn.',
+  terms:[['zaadhuid','beschermende laag om het zaad',1],['zaadlob','deel van het zaad met voedsel voor de kiem',1],['kiem','jong plantje in het zaad',1],['reservevoedsel','opgeslagen voedsel in de zaadlobben',2],['kiemwortel','worteltje van de kiem',2],['kiemstengel','stengeltje van de kiem',2],['eerste blaadjes','blaadjes van de kiem, worden groen boven de grond',2],['navel','plek op de zaadhuid waar het steeltje vastzat',3]]},
+ kieming:{look:['Je kijkt in de grond, alsof er een glazen wand is. In het midden ligt een boon.','Speel de animatie af: de blauwe bolletjes zijn water. Kijk wat er eerst uit het zaad groeit.'],
+  cmp:'Een kiemend zaad is als een astronaut die uit zijn capsule stapt: tot hij zelf voedsel kan maken, leeft hij van de proviand die hij bij zich heeft (de zaadlobben).',
+  life:'Leg een boon op nat keukenpapier in een glas. Na een paar dagen zie je de kiemwortel naar beneden groeien.',
+  err:'Een zaad heeft voor de kieming geen licht nodig. De kiemplant heeft pas licht nodig als de blaadjes boven de grond komen.',
+  terms:[['kieming','uitgroeien van een zaad tot een kiemplant',1],['kiemplant','jong plantje dat net uit een zaad is gegroeid',1],['kiemwortel','groeit als eerste, naar beneden',1],['kiemstengel','groeit omhoog en draagt de zaadlobben',2],['zijwortel','wortel die uit de kiemwortel groeit',2],['reservevoedsel','voedsel in de zaadlobben waarvan de kiem leeft',2]]}});
+Object.assign(ICONX,{vrucht:'<path d="M6 30C10 18 30 12 44 16c-2 10-20 20-38 14z" fill="#6fae45"/><g fill="#e6d3a8"><ellipse cx="16" cy="24" rx="4" ry="3"/><ellipse cx="25" cy="21" rx="4" ry="3"/><ellipse cx="34" cy="19" rx="4" ry="3"/></g><path d="M44 16l4-4" stroke="#8aa850" stroke-width="2"/>',
+ zaad:'<ellipse cx="25" cy="27" rx="19" ry="13" fill="#8a4b32"/><ellipse cx="25" cy="27" rx="17" ry="11" fill="#f1e4b8"/><path d="M14 22h14" stroke="#f6f0d4" stroke-width="4" stroke-linecap="round"/><path d="M28 22l8 4M28 22l7-1" stroke="#b9cf6a" stroke-width="2.5" stroke-linecap="round"/>',
+ kieming:'<rect x="2" y="26" width="46" height="22" fill="#5a3d24"/><path d="M25 34V14" stroke="#c9dc8a" stroke-width="3"/><path d="M25 34c-1 4 0 8-1 12M25 38l-5 4M25 40l5 4" stroke="#f1ead6" stroke-width="2" fill="none"/><ellipse cx="19" cy="12" rx="6" ry="3" fill="#5fae3f" transform="rotate(-20 19 12)"/><ellipse cx="31" cy="12" rx="6" ry="3" fill="#5fae3f" transform="rotate(20 31 12)"/><ellipse cx="21" cy="18" rx="4" ry="2.5" fill="#d8d38a"/><ellipse cx="29" cy="18" rx="4" ry="2.5" fill="#d8d38a"/>'});
+/* ---------- indeling van organismen: rijken, diergroepen en organismen (datagedreven, 1 dec) ----------
+   Nieuwe groep of nieuw organisme toevoegen = één regel in TAX (geen nieuwe code):
+   name, parent, kids (onderliggende groepen/organismen), world (eigen 3D-wereld: dan kun je erin inzoomen),
+   show (modellen uit TAXM die de groep laat zien; mag ook een GLB-pad zijn), col (kleur eiland), niv (alleen voor deze niveaus; leeg = iedereen),
+   lead [eenvoudig, standaard, verdiepend], k (kenmerken: [tekst, vanaf uitlegniveau]), vb (voorbeelden), links (organisme: labels naar bestaande werelden) */
+const TAX={
+ rijken:{name:'Vier rijken',world:'rijken',kids:['bacterien','schimmels','planten','dierenrijk'],col:'#43c6db',
+  lead:['Alle organismen zijn ingedeeld in groepen. De grootste groepen heten rijken. Je ziet hier vier rijken: bacteriën, schimmels, planten en dieren.','Biologen delen organismen in op grond van hun kenmerken. De grootste groepen zijn de rijken. Hier zie je er vier: bacteriën, schimmels, planten en dieren. Klik op een rijk voor de kenmerken; dubbelklik om in te zoomen.','Organismen worden ingedeeld op grond van overeenkomsten in bouw en kenmerken. De hoogste indeling is die in rijken. In deze methode gebruiken we vier rijken: bacteriën, schimmels, planten en dieren. Binnen elk rijk volgen steeds kleinere groepen.'],
+  k:[['Een rijk is de grootste groep in de indeling van organismen.',1],['Hoe meer kenmerken organismen gemeenschappelijk hebben, hoe kleiner de groep waarin ze samen zitten.',2],['Bij de indeling kijk je onder andere naar: wel of geen celkern, celwand, bladgroenkorrels en hoe een organisme aan voedsel komt.',2]],syn:['rijk','rijken','indeling','ordenen','classificatie','organismen indelen','determineren']},
+ bacterien:{name:'Bacteriën',parent:'rijken',show:['bacStaaf','bacBol','bacSpiraal'],col:'#5fc7d8',
+  lead:['Bacteriën zijn heel kleine organismen van één cel. Je ziet ze alleen met een microscoop.','Bacteriën zijn eencellige organismen zonder celkern. Ze zijn er in verschillende vormen: bolletjes, staafjes en spiraaltjes.','Bacteriën zijn eencellig en hebben geen celkern: het DNA ligt los in het cytoplasma. Ze hebben een celwand en vermenigvuldigen zich door deling.'],
+  k:[['Ze bestaan uit één cel.',1],['Ze hebben geen celkern.',1],['Ze hebben een celwand.',2],['Vormen: bol, staaf of spiraal.',1],['Het DNA ligt los in het cytoplasma; veel bacteriën bewegen met een zweepdraad.',3]],vb:'melkzuurbacteriën in yoghurt, bacteriën die ziekten veroorzaken, bacteriën in je darmen',syn:['bacterie','bacteriën','bacterien','kokken','staafbacterie','prokaryoot']},
+ schimmels:{name:'Schimmels',parent:'rijken',show:['paddenstoel','broodschimmel','gist'],col:'#d9a25f',
+  lead:['Schimmels hebben geen bladgroen. Ze halen hun voedsel uit dode of levende resten van andere organismen.','Schimmels hebben cellen met een celkern en een celwand, maar geen bladgroenkorrels. Ze leven van stoffen uit andere organismen. Paddenstoel, broodschimmel en gist zijn schimmels.','Schimmels zijn heterotroof: ze nemen voedingsstoffen op uit dode of levende organismen. De meeste bestaan uit schimmeldraden die samen een zwamvlok vormen; ze planten zich voort met sporen. Gist is een eencellige schimmel.'],
+  k:[['Ze hebben geen bladgroen.',1],['Ze leven van dode of levende resten.',1],['Cellen met een celkern en een celwand.',2],['Ze bestaan meestal uit schimmeldraden; samen heten die een zwamvlok.',2],['Voortplanting met sporen; gist deelt door knopvorming.',3]],vb:'champignon, vliegenzwam, broodschimmel, gist',syn:['schimmel','schimmels','paddenstoel','paddenstoelen','zwam','gist','broodschimmel','schimmeldraden','zwamvlok','sporen']},
+ planten:{name:'Planten',parent:'rijken',show:['bloemplant','varen','mos'],col:'#6cc04a',links:[{t:'bloem',x:'bloem ›'},{t:'bladorgaan',x:'blad ›'}],
+  lead:['Planten zijn groen. Ze maken zelf hun voedsel met behulp van licht.','Planten hebben cellen met een celwand, een vacuole en bladgroenkorrels. Met licht maken ze zelf glucose: fotosynthese. Hier zie je een bloemplant, een varen en een mos.','Planten zijn meercellig en autotroof: met bladgroenkorrels maken ze door fotosynthese zelf glucose. Zaadplanten (bloemplanten) planten zich voort met zaden; varens en mossen met sporen.'],
+  k:[['Ze zijn groen door bladgroen.',1],['Ze maken zelf voedsel met licht (fotosynthese).',1],['Cellen met een celwand, een vacuole en bladgroenkorrels.',2],['Bloemplanten vormen zaden; varens en mossen vormen sporen.',2],['Mossen hebben geen echte wortels en geen vaten.',3]],vb:'tulp, eik, gras, varen, mos',syn:['plant','planten','plantenrijk','bloemplant','varen','varens','mos','mossen','zaadplant','sporenplant']},
+ dierenrijk:{name:'Dierenrijk',parent:'rijken',world:'dierenrijk',kids:['gewervelden','ongewervelden'],show:['zoogdier','vogel','vis','insect','slak'],col:'#e0605a',
+  lead:['Dieren eten andere organismen. De meeste dieren kunnen zich verplaatsen. Dubbelklik om de groepen te zien.','Dieren zijn meercellig. Hun cellen hebben geen celwand en geen bladgroenkorrels. Dieren eten planten of andere dieren. Je deelt ze in in gewervelde en ongewervelde dieren.','Dieren zijn meercellig en heterotroof: ze eten andere organismen. Dierlijke cellen hebben geen celwand, vacuole en bladgroenkorrels. De eerste indeling is die in gewervelde dieren (met wervelkolom) en ongewervelde dieren.'],
+  k:[['Ze eten andere organismen.',1],['De meeste dieren kunnen zich verplaatsen.',1],['Cellen zonder celwand en zonder bladgroenkorrels.',2],['Indeling: gewervelde en ongewervelde dieren.',1]],vb:'mens, mus, kikker, vlinder, slak',syn:['dier','dieren','dierenrijk','dierlijk']},
+ gewervelden:{name:'Gewervelde dieren',parent:'dierenrijk',world:'gewerveld',kids:['zoogdieren','vogels','reptielen','amfibieen','vissen'],show:['zoogdier','vogel','vis'],col:'#e08a5a',
+  lead:['Gewervelde dieren hebben een wervelkolom: een rij wervels in hun rug.','Gewervelde dieren hebben een inwendig skelet met een wervelkolom. Er zijn vijf groepen: zoogdieren, vogels, reptielen, amfibieën en vissen.','Gewervelden hebben een inwendig skelet met een schedel en een wervelkolom. Ze worden ingedeeld in vijf klassen: zoogdieren, vogels, reptielen, amfibieën en vissen.'],
+  k:[['Ze hebben een wervelkolom.',1],['Ze hebben een inwendig skelet.',2],['Vijf groepen: zoogdieren, vogels, reptielen, amfibieën en vissen.',1]],syn:['gewerveld','gewervelde dieren','gewervelden','wervelkolom','wervels','vertebraten']},
+ ongewervelden:{name:'Ongewervelde dieren',parent:'dierenrijk',world:'ongewerveld',kids:['geleedpotigen','weekdieren','stekelhuidigen','neteldieren','sponzen','wormen'],show:['insect','slak','worm'],col:'#a78bfa',
+  lead:['Ongewervelde dieren hebben geen wervelkolom.','Ongewervelde dieren hebben geen wervelkolom. Sommige hebben een uitwendig skelet of een schelp, andere zijn helemaal zacht.','Ongewervelden hebben geen wervelkolom. Het zijn heel verschillende groepen: sommige hebben een uitwendig skelet (geleedpotigen), een schelp (veel weekdieren) of kalkplaatjes (stekelhuidigen), andere hebben geen stevig skelet.'],
+  k:[['Ze hebben geen wervelkolom.',1],['Sommige hebben een uitwendig skelet of een schelp.',2]],syn:['ongewerveld','ongewervelde dieren','ongewervelden','invertebraten']},
+ zoogdieren:{name:'Zoogdieren',parent:'gewervelden',world:'zoogdieren',kids:['mens'],show:['zoogdier'],col:'#e08a5a',
+  lead:['Zoogdieren hebben haren. De jongen drinken melk bij de moeder.','Zoogdieren hebben haren en zogen hun jongen met melk. De meeste zijn levendbarend en hun lichaamstemperatuur blijft gelijk.','Zoogdieren hebben haren, melkklieren en zijn (bijna allemaal) levendbarend. Ze zijn warmbloedig (constante lichaamstemperatuur) en ademen met longen. De mens is ook een zoogdier.'],
+  k:[['Ze hebben haren.',1],['De jongen drinken melk (zogen).',1],['Bijna altijd levendbarend.',1],['Warmbloedig: de lichaamstemperatuur blijft gelijk.',2],['Ademhaling met longen.',2]],vb:'mens, hond, koe, walvis, vleermuis',syn:['zoogdier','zoogdieren','zogen','melkklieren','haren','levendbarend']},
+ vogels:{name:'Vogels',parent:'gewervelden',show:['vogel'],col:'#e08a5a',
+  lead:['Vogels hebben veren en een snavel. Ze leggen eieren met een harde schaal.','Vogels hebben veren, een snavel zonder tanden en vleugels. Ze leggen eieren met een harde kalkschaal en zijn warmbloedig.','Vogels hebben veren, een snavel zonder tanden en voorpoten die vleugels zijn. Ze zijn warmbloedig, ademen met longen en leggen eieren met een harde kalkschaal.'],
+  k:[['Ze hebben veren.',1],['Ze hebben een snavel.',1],['Eieren met een harde schaal.',1],['Warmbloedig.',2],['Voorpoten zijn vleugels.',2]],vb:'mus, merel, pinguïn, struisvogel',syn:['vogel','vogels','veren','snavel','vleugels']},
+ reptielen:{name:'Reptielen',parent:'gewervelden',show:['reptiel'],col:'#e08a5a',
+  lead:['Reptielen hebben een droge huid met schubben. Ze leggen eieren op het land.','Reptielen hebben een droge huid met hoornschubben of schilden. Ze leggen eieren met een leerachtige schaal op het land. Hun lichaamstemperatuur hangt af van de omgeving.','Reptielen hebben een droge huid met hoornschubben. Ze zijn koudbloedig, ademen met longen en leggen eieren met een leerachtige schaal op het land.'],
+  k:[['Droge huid met schubben.',1],['Eieren op het land.',1],['Koudbloedig: de lichaamstemperatuur hangt af van de omgeving.',2],['Ademhaling met longen.',2]],vb:'hagedis, slang, schildpad, krokodil',syn:['reptiel','reptielen','schubben','hagedis','slang','schildpad','krokodil']},
+ amfibieen:{name:'Amfibieën',parent:'gewervelden',show:['amfibie'],col:'#e08a5a',
+  lead:['Amfibieën hebben een kale, vochtige huid. Ze leggen eieren in het water.','Amfibieën hebben een kale, slijmerige huid. Ze leggen eieren zonder schaal in het water. De larven (zoals kikkervisjes) leven in het water en ademen met kieuwen.','Amfibieën hebben een kale, vochtige huid, zijn koudbloedig en leggen eieren in het water. De larven ademen met kieuwen; na een gedaanteverwisseling ademen de volwassen dieren met longen en via de huid.'],
+  k:[['Kale, vochtige huid.',1],['Eieren in het water.',1],['Larven leven in het water en ademen met kieuwen.',2],['Koudbloedig.',2],['Gedaanteverwisseling van larve tot volwassen dier.',3]],vb:'kikker, pad, salamander',syn:['amfibie','amfibieën','amfibieen','kikker','pad','salamander','kikkervisje']},
+ vissen:{name:'Vissen',parent:'gewervelden',show:['vis'],col:'#e08a5a',
+  lead:['Vissen leven in het water. Ze hebben schubben en vinnen en ademen met kieuwen.','Vissen hebben schubben en vinnen en ademen met kieuwen. Ze zijn koudbloedig en leggen eitjes (kuit) in het water.','Vissen leven in water, hebben schubben en vinnen, ademen met kieuwen en zijn koudbloedig. Met de zijlijn voelen ze trillingen in het water.'],
+  k:[['Ze hebben schubben en vinnen.',1],['Ze ademen met kieuwen.',1],['Koudbloedig.',2],['Eitjes in het water.',2],['Zijlijn voor trillingen in het water.',3]],vb:'haring, karper, haai',syn:['vis','vissen','kieuwen','vinnen','schubben']},
+ geleedpotigen:{name:'Geleedpotigen',parent:'ongewervelden',show:['insect'],col:'#a78bfa',
+  lead:['Geleedpotigen hebben poten met gewrichten en een hard pantser.','Geleedpotigen hebben een uitwendig skelet en gelede poten. Insecten, spinnen, kreeftachtigen en duizendpoten zijn geleedpotigen.','Geleedpotigen hebben een uitwendig skelet (pantser) en gelede poten. Om te groeien moeten ze vervellen. Groepen: insecten (6 poten), spinnen (8 poten), kreeftachtigen en duizendpoten.'],
+  k:[['Poten met gewrichten (geleed).',1],['Een uitwendig skelet.',1],['Insecten hebben 6 poten, spinnen 8.',1],['Ze vervellen om te groeien.',3]],vb:'bij, spin, krab, duizendpoot',syn:['geleedpotige','geleedpotigen','insect','insecten','spin','spinnen','kreeftachtige','duizendpoot','uitwendig skelet']},
+ weekdieren:{name:'Weekdieren',parent:'ongewervelden',show:['slak'],col:'#a78bfa',
+  lead:['Weekdieren hebben een zacht lichaam. Veel weekdieren hebben een schelp.','Weekdieren hebben een zacht lichaam zonder poten. Veel hebben een schelp. Ze bewegen met een gespierde voet.','Weekdieren hebben een zacht, ongeleed lichaam met een gespierde voet. Veel soorten hebben een kalkschelp. Slakken, mosselen en inktvissen zijn weekdieren.'],
+  k:[['Zacht lichaam.',1],['Vaak een schelp.',1],['Een gespierde voet.',2]],vb:'slak, mossel, inktvis',syn:['weekdier','weekdieren','slak','slakken','mossel','inktvis','schelp']},
+ stekelhuidigen:{name:'Stekelhuidigen',parent:'ongewervelden',niv:['gt','havo','vwo'],show:['zeester'],col:'#a78bfa',
+  lead:['Stekelhuidigen leven in zee en hebben een stekelige huid.','Stekelhuidigen leven in zee. Hun huid heeft stekels of kalkplaatjes. Hun lichaam is vijfdelig, zoals bij een zeester.','Stekelhuidigen leven in zee, hebben een huidskelet van kalkplaatjes met stekels en een vijfstralige bouw. Ze bewegen met zuigvoetjes.'],
+  k:[['Leven in zee.',1],['Stekels of kalkplaatjes in de huid.',1],['Vijfdelige bouw.',2],['Zuigvoetjes.',3]],vb:'zeester, zee-egel',syn:['stekelhuidige','stekelhuidigen','zeester','zee-egel']},
+ neteldieren:{name:'Neteldieren',parent:'ongewervelden',niv:['gt','havo','vwo'],show:['kwal'],col:'#a78bfa',
+  lead:['Neteldieren leven in het water. Ze hebben tentakels met netelcellen.','Neteldieren leven in het water. Ze hebben een zakvormig lichaam met één opening en tentakels met netelcellen.','Neteldieren hebben een zakvormig lichaam met één opening (mond) en tentakels met netelcellen waarmee ze prooi verlammen. Ze komen voor als kwal of als vastzittende poliep.'],
+  k:[['Leven in het water.',1],['Tentakels met netelcellen.',1],['Lichaam met één opening.',2]],vb:'kwal, zeeanemoon, koraal',syn:['neteldier','neteldieren','kwal','kwallen','zeeanemoon','koraal','poliep','netelcellen']},
+ sponzen:{name:'Sponzen',parent:'ongewervelden',niv:['gt','havo','vwo'],show:['spons'],col:'#a78bfa',
+  lead:['Sponzen zijn eenvoudige dieren die vastzitten in het water.','Sponzen zitten vast op de bodem van het water. Hun lichaam zit vol gaatjes. Ze filteren voedsel uit het water.','Sponzen zijn de eenvoudigste dieren: ze zitten vast, hebben geen echte weefsels of organen en filteren voedseldeeltjes uit het water dat door de poriën stroomt.'],
+  k:[['Zitten vast in het water.',1],['Lichaam vol gaatjes (poriën).',1],['Filteren voedsel uit het water.',2],['Geen echte weefsels en organen.',3]],vb:'badspons, broodspons',syn:['spons','sponzen','poriën']},
+ wormen:{name:'Wormen',parent:'ongewervelden',show:['worm'],col:'#a78bfa',
+  lead:['Wormen hebben een lang, zacht lichaam zonder poten.','Wormen hebben een lang, zacht lichaam zonder poten. Een regenworm bestaat uit ringen (segmenten).','Wormen hebben een langgerekt, zacht lichaam zonder poten. Er zijn ringwormen (zoals de regenworm, met segmenten en borstels), platwormen en rondwormen.'],
+  k:[['Lang, zacht lichaam.',1],['Geen poten.',1],['Een regenworm heeft ringen (segmenten).',2],['Ringwormen, platwormen en rondwormen.',3]],vb:'regenworm, bloedzuiger, lintworm',syn:['worm','wormen','regenworm','ringworm','platworm','rondworm']},
+ mens:{name:'Mens',parent:'zoogdieren',world:'mens',org:1,show:['mens'],col:'#e08a5a',
+  lead:['De mens is een zoogdier. Klik op het bewegingsstelsel om de botten en spieren in het lichaam te zien.','De mens is een zoogdier: we hebben haren, zijn levendbarend en baby’s drinken melk. Je kunt inzoomen op een orgaanstelsel, zoals het bewegingsstelsel, en verder tot organen, weefsels en cellen.','De mens (Homo sapiens) is een zoogdier. Het lichaam is opgebouwd uit orgaanstelsels, die bestaan uit organen; organen bestaan uit weefsels en weefsels uit cellen. Zoom via het bewegingsstelsel in om die organisatieniveaus te volgen.'],
+  k:[['Een zoogdier: haren, levendbarend, zoogt de jongen.',1],['Loopt rechtop op twee benen.',1],['Lichaam opgebouwd uit orgaanstelsels, organen, weefsels en cellen.',2]],syn:['mens','mensen','menselijk lichaam','lichaam','homo sapiens']}};
+const TAXIDS=Object.keys(TAX);
+/* wereld → hoofdgroep; diepte van een wereld (voor de inzoom-/uitzoomrichting) */
+const TAXW={},TAXD={};
+(function(){const lvl=id=>{let n=0,x=id;while(TAX[x]&&TAX[x].parent){n++;x=TAX[x].parent}return n};TAXIDS.forEach(id=>{const d=TAX[id];if(d.world){TAXW[d.world]=id;TAXD[d.world]=-6+.5*lvl(id)}})})();
+const taxWorld=id=>{const d=TAX[id];return d.world||(d.parent?taxWorld(d.parent):'rijken')};
+const taxNiv=(id,n)=>{let x=id;while(TAX[x]){if(TAX[x].niv&&!TAX[x].niv.includes(n))return false;x=TAX[x].parent}return true};
+/* onderwerpen (leerpaneel) automatisch uit de gegevens */
+TAXIDS.forEach(id=>{const d=TAX[id],nm=d.name.toLowerCase();const kids=(d.kids||[]).filter(k=>TAX[k]);
+ const sib=d.parent?(TAX[d.parent].kids||[]).filter(k=>k!==id&&TAX[k]&&!TAX[k].niv&&TAX[k].k):[];
+ const kidTxt=kids.length?(d.org?'':'Hieronder vallen: '+kids.map(k=>TAX[k].name.toLowerCase()).join(', ')+'.'):'';
+ const th=[0,1,2].map(i=>P(d.lead[i])+UL(d.k.filter(x=>x[1]<=i+1).map(x=>x[0]))+(d.vb?P('Voorbeelden: '+d.vb+'.'):'')+(kidTxt?P(kidTxt):''));
+ const ex=[];const tb=[];
+ if(d.parent)ex.push({t:'point',world:taxWorld(d.parent),q:'Klik in de 3D-wereld op: '+nm+'.',target:id,why:'Kijk naar de namen bij de groepen in de 3D-wereld.'});
+ if(sib.length>=2){const s=sib.slice(0,3);
+  ex.push(MC('Welk kenmerk hoort bij '+nm+'?',[d.k[0][0]].concat(s.map(x=>TAX[x].k[0][0])),0,['Goed.'].concat(s.map(x=>'Dat hoort bij '+TAX[x].name.toLowerCase()+'.'))));
+  const kk=d.k[1]||d.k[0];tb.push(MC('Een organisme heeft dit kenmerk: '+kk[0].replace(/\.$/,'').toLowerCase()+'. Bij welke groep hoort het?',[d.name].concat(s.map(x=>TAX[x].name)),0,['Goed.'].concat(s.map(x=>'Kijk nog eens naar de kenmerken van '+TAX[x].name.toLowerCase()+'.'))))}
+ if(kids.length>=2&&!d.org)ex.push({t:'match',q:'Koppel de groep aan een kenmerk.',pairs:kids.filter(k=>TAX[k].k&&!TAX[k].niv).slice(0,4).map(k=>[TAX[k].name,TAX[k].k[0][0].replace(/\.$/,''),TAX[k].lead[1]])});
+ const zoomTxt=d.world&&d.parent?' Dubbelklik om in te zoomen.':'';
+ TOP[id]={name:d.name,lv:'organismen',world:taxWorld(id),parent:d.parent,core:1,rel:kids.slice(0,4),syn:d.syn||[nm],
+  intro:d.lead.map(x=>x+zoomTxt),
+  goals:[['Je kunt de belangrijkste kenmerken van '+nm+' noemen.'],['Je kunt de kenmerken van '+nm+' noemen.','Je kunt een organisme met deze kenmerken bij de goede groep indelen.'],['Je kunt de kenmerken van '+nm+' noemen en uitleggen.','Je kunt '+nm+' onderscheiden van verwante groepen.']],
+  th,deep:d.deep||'',ex:ex.filter(e=>e.t!=='match'||e.pairs.length>=2),toets:tb};
+ ICONX[id]=ICONX[id]||`<circle cx="25" cy="25" r="17" fill="${d.col}" opacity=".85"/><text x="25" y="31" text-anchor="middle" font-size="17" font-weight="700" fill="#0e1a26">${d.name[0]}</text>`});
+/* menu Organismen: rijken, dierenrijk, diergroepen en organismen (in volgorde van de boom) */
+(function(){const L=LEVELS.find(l=>l.id==='organismen');L.it=[['Mens','mens'],['Boom',null,1],['Schaap',null,1],['Schapenteek',null,1],['Eencelligen (amoebe)',null,1],['Indeling van organismen ▸','rijken']];
+ const walk=(id,d)=>(TAX[id].kids||[]).forEach(k=>{if(!TAX[k])return;L.it.push([TAX[k].name,k,0,{i:d}]);walk(k,d+1)});walk('rijken',1);
+ TAXIDS.forEach(id=>{if(id!=='rijken'&&!L.it.some(x=>x[1]===id))L.it.push([TAX[id].name,id,0,{i:1}])})})();
+/* bestaande organen hangen nu onder de mens (uitzoomen gaat naar de mens) */
+['armspieren','spier','bot'].forEach(t=>{if(TOP[t]&&!TOP[t].parent)TOP[t].parent='bewegingsstelsel'});
+/* ---------- orgaanstelsels (tussen organisme en organen; datagedreven, 1 dec) ----------
+   STEL: per orgaanstelsel: org (organisme), world, show (model uit TAXM), at (labelplek in het organisme, modelcoördinaten),
+   organs: [{t: bestaand onderwerp, p: labelplek}]. Onderdelen van het model met userData.part = onderwerp worden klikbaar als dat orgaan. */
+const STEL={bewegingsstelsel:{org:'mens',world:'beweging',show:'skelet',at:[-.62,4.15,.3],
+ organs:[{t:'armspieren',p:[-.82,3.95,.2]},{t:'spier',p:[-.34,2.2,.25]},{t:'bot',p:[.34,2.05,.15]}]}};
+const STELIDS=Object.keys(STEL),STELW={};STELIDS.forEach(t=>STELW[STEL[t].world]=t);
+TOP.bewegingsstelsel={name:'Bewegingsstelsel',lv:'orgaanstelsels',world:'beweging',parent:'mens',core:1,rel:['bot','spier','armspieren'],syn:['bewegingsstelsel','skelet','geraamte','botten','spieren','skeletspieren','gewrichten','pezen','steunen en bewegen','stevigheid'],
+ intro:['Het bewegingsstelsel zorgt dat je stevig bent en kunt bewegen. Het bestaat uit je botten (het skelet) en je spieren. Dubbelklik op een bot of spier om in te zoomen.',
+  'Het bewegingsstelsel bestaat uit het skelet (botten en kraakbeen) en de skeletspieren. Aan de ene kant van het lichaam zie je de spieren, aan de andere kant alleen de botten. Dubbelklik op een orgaan om in te zoomen.',
+  'Het bewegingsstelsel is een orgaanstelsel: botten, kraakbeen, gewrichten, pezen en skeletspieren werken samen. Het skelet geeft steun en bescherming; spieren laten de botten bij de gewrichten bewegen. Aan één kant zie je spieren, aan de andere kant alleen het skelet.'],
+ goals:[['Je kunt zeggen uit welke delen het bewegingsstelsel bestaat.','Je kunt drie functies van het skelet noemen.'],
+  ['Je kunt uitleggen dat een orgaanstelsel bestaat uit organen die samenwerken.','Je kunt de functies van het skelet noemen: steun, bescherming en beweging.','Je kunt uitleggen hoe botten en spieren samen beweging mogelijk maken.'],
+  ['Je kunt de organisatieniveaus organisme, orgaanstelsel, orgaan, weefsel en cel toepassen op het bewegingsstelsel.','Je kunt de functies van het skelet uitleggen met voorbeelden.','Je kunt uitleggen waarom spieren in paren werken.']],
+ th:[P('Je '+T('bewegingsstelsel')+' bestaat uit je '+T('skelet')+' en je '+T('spieren')+'.')+UL(['Het skelet maakt je stevig.','Het skelet beschermt zachte organen. De schedel beschermt je hersenen, de ribben beschermen je hart en longen.','Spieren zitten met pezen vast aan de botten. Als een spier samentrekt, beweegt het bot.']),
+  P('Een '+T('orgaanstelsel')+' is een groep organen die samenwerken. Het '+T('bewegingsstelsel')+' bestaat uit het '+T('skelet')+' (botten en kraakbeen) en de '+T('skeletspieren')+'.')+UL([T('Steun')+': het skelet houdt je lichaam overeind.',T('Bescherming')+': schedel, wervelkolom en ribben beschermen kwetsbare organen.',T('Beweging')+': spieren zijn met '+T('pezen')+' aan botten vastgemaakt. Bij een '+T('gewricht')+' kunnen botten ten opzichte van elkaar bewegen.'])+P('Een spier kan alleen trekken. Daarom werken spieren in paren, zoals de buigspier en de strekspier van je arm.'),
+  P('Het '+T('bewegingsstelsel')+' is een '+T('orgaanstelsel')+': botten, kraakbeen, gewrichten, pezen en skeletspieren werken samen. Elk bot en elke spier is een '+T('orgaan')+', opgebouwd uit weefsels (beenweefsel, kraakbeenweefsel, spierweefsel), die weer uit cellen bestaan.')+UL([T('Steun')+' en vorm: het skelet draagt het lichaam.',T('Bescherming')+': schedel (hersenen), wervelkolom (ruggenmerg), borstkas (hart en longen).',T('Beweging')+': skeletspieren trekken via pezen aan botten; de botten draaien in de gewrichten. Spieren werken als '+T('antagonisten')+'.',T('Bloedcellen')+': in het rode beenmerg van sommige botten worden bloedcellen gemaakt.'])],
+ deep:'Het menselijk skelet bestaat bij een volwassene uit ongeveer 206 botten. Een pasgeboren baby heeft er meer, maar een aantal groeit later aan elkaar vast, zoals de botten van de schedel.',
+ ex:[{t:'point',world:'beweging',q:'Klik op een pijpbeen, zoals het dijbeen.',target:'bot',why:'Pijpbeenderen zijn de lange botten in je armen en benen.'},
+  {t:'point',world:'beweging',q:'Klik op een skeletspier in het been.',target:'spier',why:'De rode delen van het model zijn skeletspieren.'},
+  MC('Welke delen horen bij het bewegingsstelsel?',['Botten en spieren','Hart en bloedvaten','Maag en darmen','Longen en luchtpijp'],0,['Goed.','Die horen bij het bloedvatenstelsel.','Die horen bij het spijsverteringsstelsel.','Die horen bij het ademhalingsstelsel.']),
+  {t:'match',q:'Koppel het deel van het skelet aan wat het beschermt.',pairs:[['Schedel','Hersenen','De schedel is een stevige doos om de hersenen.'],['Ribben','Hart en longen','De borstkas beschermt hart en longen.'],['Wervelkolom','Ruggenmerg','Het ruggenmerg loopt door de wervels.']],min:2},
+  {t:'order',q:'Zet de organisatieniveaus in de goede volgorde, van groot naar klein.',items:['Organisme (mens)','Orgaanstelsel (bewegingsstelsel)','Orgaan (spier)','Weefsel (spierweefsel)','Cel (spiercel)'],why:'Een organisme bestaat uit orgaanstelsels, die bestaan uit organen. Organen bestaan uit weefsels en weefsels uit cellen.',min:2}],
+ toets:[MC('Wat is GEEN functie van het skelet?',['Voedsel verteren','Steun geven','Organen beschermen','Beweging mogelijk maken'],0,['Goed: verteren is de taak van het spijsverteringsstelsel.','Dat is wel een functie.','Dat is wel een functie.','Dat is wel een functie.']),
+  MC('Wat is een orgaanstelsel?',['Een groep organen die samenwerken','Een groep cellen met dezelfde functie','Eén orgaan met veel weefsels','Een deel van een cel'],0,['Goed.','Dat is een weefsel.','Dat is een orgaan.','Dat is een organel.'],{min:2})]};
+Object.assign(INFO,{bewegingsstelsel:{look:['Je ziet het skelet van een mens. Aan één kant van het model liggen een paar grote spieren over de botten, aan de andere kant zie je alleen de botten.','Dubbelklik op een pijpbeen, een beenspier of de spieren van de bovenarm om in te zoomen op dat orgaan.'],
+  cmp:'Het bewegingsstelsel werkt als een hijskraan: de botten zijn de stalen balken, de gewrichten de scharnieren en de spieren de kabels die trekken.',
+  life:'Voel aan je knie terwijl je je been strekt en buigt: je voelt de knieschijf en de pees van je dijspier bewegen.',
+  err:'Spieren duwen nooit: ze kunnen alleen trekken. Daarom zijn er altijd minstens twee spieren nodig om een gewricht heen en terug te bewegen.',
+  terms:[['bewegingsstelsel','botten en spieren samen',1],['skelet','alle botten samen',1],['pees','verbindt een spier met een bot',1],['orgaanstelsel','groep organen die samenwerken',2],['gewricht','plek waar twee botten beweeglijk verbonden zijn',2]]}});
+ICONX.bewegingsstelsel='<circle cx="25" cy="8" r="5" fill="#ece2cb"/><path d="M25 13v18M15 18h20M25 31l-6 14M25 31l6 14M15 18l-3 12M35 18l3 12" stroke="#ece2cb" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M12 22l-2 8" stroke="#b4524d" stroke-width="5" stroke-linecap="round"/>';
+(function(){const L=LEVELS.find(l=>l.id==='orgaanstelsels');L.it=[['Mens',null,0,{k:'d',h:1}],['Bewegingsstelsel ▸','bewegingsstelsel',0,{k:'d'}],['Buigspier en strekspier','armspieren',0,{k:'d',i:1}],['Zenuwstelsel',null,1,{k:'d'}]]})();
+TAX.mens.sys=['bewegingsstelsel'];
+TAXD.beweging=-3.5;
 function infoBlocks(id,tr,part){const I=INFO[id];if(!I)return'';const k=tr>=2?1:0;
  if(part==='intro')return I.life?`<div class="life"><h3>Waarom leer je dit?</h3><p>${I.life}</p></div>`:'';
  const terms=I.terms.filter(t=>tr>=t[2]&&(!t[3]||(typeof t[3]==='string'?ok(t[3]):t[3]===3?FS()>=1:t[3]===2?FS()===2:isVwo())));
@@ -1554,11 +1818,12 @@ const CUR={basis:{1:BASE,2:BASE.concat(['chromosoom','gen']),3:BASE,4:BASE},
  gt:{1:BASE.concat(['chromosoom','dna','gen','basenparen']),2:BASE.concat(['chromosoom','dna','gen','mitochondrion']),3:BASE.concat(ERF),4:BASE.concat(ERF)},
  havo:{1:HV1,2:HV1.concat(['mitochondrion']),3:HV1.concat(['mitochondrion']),4:HV1.concat(['mitochondrion','ribosoom','er','golgi'],MEM),5:HV1.concat(['mitochondrion','ribosoom','er','golgi','nucleotide'],ATM,MEM,MOL)},
  vwo:{1:HV1,2:HV1.concat(['mitochondrion']),3:HV1.concat(['mitochondrion']),4:HV1.concat(['mitochondrion','ribosoom','er','golgi'],MEM),5:HV1.concat(['mitochondrion','ribosoom','er','golgi','nucleotide','nucleosoom'],ATM,MEM,MOL),6:HV1.concat(['mitochondrion','ribosoom','er','golgi','nucleotide','nucleosoom'],ATM,MEM,MOL)}};
-const FLW=['bloem','meeldraad','helmknop','stamper','vruchtbeginsel'];/* zaadbeginsel: niet voor basis (Bvj-leerdoelen) */
+const FLW=['bloem','meeldraad','helmknop','stamper','vruchtbeginsel','bestuiving','bevruchting','vrucht','zaad','kieming'];/* zaadbeginsel: niet voor basis (Bvj-leerdoelen) */
 function flowerRef(n,y){const N1={basis:'Bvj 1 vmbo-bk',kader:'Bvj 1 vmbo-kgt',gt:'Bvj 1 vmbo-t/havo',havo:'Bvj 1 havo/vwo',vwo:'Bvj 1 havo/vwo'}[n];if(y===1)return N1+', leerdoelen 6.1.1–6.4.7 (bloem, bestuiving, bevruchting)';if(y===4&&n==='basis')return'Bvj 4B, leerdoelen 7.4.2–7.5.3';if(y===4&&n==='kader')return'Bvj 4K, leerdoelen 8.4.2–8.5.2';if(y===4&&n==='gt')return'Bvj 4GT, leerdoelen 9.4.2–9.5.2';return'voorkennis '+N1+', thema 6'}
 const PL=['plantencel','celwand','vacuole','bladgroenkorrel'],PLT=PL.concat(['plastiden','plasmolyse']);
 for(const n in CUR)for(const y in CUR[n]){const a=CUR[n][y].concat(PL,['chloroplast','fotosynthese','bladmoes','huidmondje','bladorgaan','spier','spierweefsel','spiercel','bot','botweefsel','kraakbeen','armspieren'],FLW);if(n!=='basis')a.push('zaadbeginsel');if(n==='gt'||n==='havo'||n==='vwo'||(n==='kader'&&+y>=3))a.push('plastiden');if((n==='havo'||n==='vwo')&&+y>=4)a.push('plasmolyse');CUR[n][y]=a}
-function curriculum(p){if(!p)return BASE.concat(PL,['chloroplast','fotosynthese','bladmoes','huidmondje','bladorgaan','spier','spierweefsel','spiercel','bot','botweefsel','kraakbeen','armspieren','zaadbeginsel'],FLW);return (CUR[p.niv]||{})[p.jaar]||BASE}
+for(const n in CUR)for(const y in CUR[n])CUR[n][y]=CUR[n][y].concat(TAXIDS.filter(id=>taxNiv(id,n)),STELIDS);
+function curriculum(p){if(!p)return BASE.concat(TAXIDS,STELIDS,PL,['chloroplast','fotosynthese','bladmoes','huidmondje','bladorgaan','spier','spierweefsel','spiercel','bot','botweefsel','kraakbeen','armspieren','zaadbeginsel'],FLW);return (CUR[p.niv]||{})[p.jaar]||BASE}
 /* verwijzing naar methode/syllabus per profiel */
 function plantRef(id,n,y){const vw=n==='vwo',L=vw?'vwo':'havo';
  if(id==='plasmolyse')return (y===4?'':'voorkennis ')+`Bvj 4 ${L}, leerdoel 1.5.2 (syllabus M2.2)`;
@@ -1575,7 +1840,7 @@ function chloroRef(id,n,y){const L=n==='vwo'?'vwo':'havo';
  if(n==='gt')return y===1?'Bvj 1 vmbo-t/havo, leerdoelen 1.4.9 en 1.4.10':y===2?'Bvj 2 vmbo-t/havo, leerdoel 1.1.1':'voorkennis Bvj 2 vmbo-t/havo, 1.1.1';
  if(y===1)return'Bvj 1 havo/vwo, leerdoelen 1.5.11 en 1.5.12';if(y<=3)return`Bvj 2/3 ${L}, leerdoel 1.1.1`;if(y===4)return`voorkennis Bvj 2/3 ${L}, 1.1.1`;
  if(n==='havo')return id==='fotosynthese'?'Bvj 5 havo, thema 8, leerdoelen 8.1.1 en 8.3.1 (syllabus M2.3); lichtreactie en Calvincyclus als verdieping':'Bvj 5 havo, thema 8, leerdoelen 8.1.1 en 8.3.1 (syllabus M2.3)';return(y===5?'':'voorkennis ')+'Bvj 5 vwo, thema 9, leerdoelen 9.1.1 en 9.3.1 (syllabus M2.3)'}
-function refFor(id){const p=S.prof;if(!p)return'';const n=p.niv,y=p.jaar,b=BASE.includes(id);if(FLW.includes(id)||id==='zaadbeginsel')return flowerRef(n,y);if(id==='chloroplast'||id==='fotosynthese')return chloroRef(id,n,y);if(id==='bot'||id==='botweefsel'||id==='kraakbeen'){if(n==='basis')return y===3?'Bvj 3B, leerdoel 4.2.1 (kraakbeenweefsel en beenweefsel)':y===4?'eindterm BI/K/8 (voorkennis Bvj 3B 4.2.1)':'syllabus BI/K/4 en BI/K/8';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoelen 5.1.3 en 5.2.1 (pijpbeen, kraakbeen- en beenweefsel)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.2.4 (bot en kraakbeen)`;return y===4?'eindterm BI/K/4 en BI/K/8':'voorkennis Bvj 1, 4.2.4'}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 4.2.4 en 4.2.5 (bouw van botten)';if(y===4)return'Bvj 4 '+(n==='vwo'?'vwo':'havo')+', leerdoel 1.2.2 (weefsels, tussencelstof)';return'voorkennis Bvj 1 havo/vwo 4.2.4'}if(id==='armspieren'){if(n==='basis')return y===3?'Bvj 3B, leerdoel 4.4.2 (buigspier, strekspier)':'syllabus BI/K/8 (bewegen)';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoel 5.4.1 (buigspier, strekspier)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.4.9 (strekspier, buigspier${n==='gt'?', antagonisten':''})`;return y===4?'eindterm BI/K/8':'voorkennis Bvj 1, 4.4.9'}if(y===1)return'Bvj 1 havo/vwo, leerdoel 4.4.9 (biceps, triceps, antagonisten)';if(n==='havo'&&y===4)return'Bvj 4 havo, leerdoel 5.6.2 (antagonist)';if(n==='vwo'&&y===5)return'Bvj 5 vwo, leerdoel 7.6.2 (antagonist)';return'voorkennis Bvj 1 havo/vwo 4.4.9'}if(id==='spier'||id==='spierweefsel'||id==='spiercel'){const sc=id==='spiercel';if(n==='basis')return y===3?'Bvj 3B, leerdoelen 4.4.1 en 4.4.2 (bouw en werking van spieren)':y===4?'eindterm BI/K/8 (voorkennis Bvj 3B 4.4.1)':'syllabus BI/K/8 (bewegen)';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoel 5.4.1 (bouw en werking van spieren)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.4.9 (werking van spieren)`;return y===4?'eindterm BI/K/8':'voorkennis Bvj 1, 4.4.9'}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 4.4.9 en 4.4.10 (bouw en werking van spieren)';if(n==='havo'&&y===4)return'Bvj 4 havo, leerdoelen 5.6.1 en 5.6.2 (spierweefsel, bouw en werking van spieren; SE)';if(n==='vwo'&&y===5)return'Bvj 5 vwo, thema 7, leerdoelen 7.6.1 en 7.6.2 (spierweefsel, bouw en werking van spieren)';if(n==='havo'&&y===5)return'voorkennis Bvj 4 havo 5.6';if(n==='vwo'&&y===6)return'voorkennis Bvj 5 vwo 7.6';return'voorkennis Bvj 1 havo/vwo 4.4.9'}if(id==='bladorgaan'){if(n==='basis')return'syllabus BI/K/4.5 (orgaan)'+(y===4?'; Bvj 4B: bladeren':'');if(n==='kader'||n==='gt'){const b=n==='kader'?'vmbo-kgt':'vmbo-t/havo';return y===1?`Bvj 1 ${b}, leerdoelen 2.2.3 en 2.2.4 (bladeren, vaatbundels)`:y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (bouw van bladeren)`:`voorkennis Bvj 1 ${b} 2.2.3 en 2.2.4`}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 2.2.3 en 2.2.4 (bladeren, vaatbundels)';if(y<=3)return'voorkennis Bvj 1 havo/vwo 2.2.3 en 2.2.4';if(y===4)return'Bvj 4 '+(n==='vwo'?'vwo':'havo')+', leerdoel 1.2.2 (weefsels en organen)';return n==='vwo'?'Bvj 5 vwo, thema 11 (bouw van het blad, transport)':'voorkennis Bvj 4 havo 1.2.2'}if(id==='huidmondje'){if(n==='basis')return'syllabus BI/K/6.3 (bladeren met huidmondjes)';if(n==='kader'||n==='gt')return y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (sluitcel); BI/K/6.3`:'syllabus BI/K/6.3 (bladeren met huidmondjes)';if(y===1)return'Bvj 1 havo/vwo, leerdoel 2.3.6 (huidmondjes)';if(y<=4)return'voorkennis Bvj 1 havo/vwo 2.3.6';return n==='vwo'?'Bvj 5 vwo, thema 11, leerdoel 11.2.2 (huidmondjes, sluitcellen)':'voorkennis Bvj 1 havo/vwo 2.3.6'}if(id==='bladmoes'){const L=n==='vwo'?'vwo':'havo';if(n==='basis')return'syllabus BI/K/4.5 (weefsel)'+(y===4?'; Bvj 4B: bladeren':'');if(n==='kader'||n==='gt'){const b=n==='kader'?'vmbo-kgt':'vmbo-t/havo';return y===1?`Bvj 1 ${b}, leerdoel 2.2.3 (bladmoes); syllabus BI/K/4.5`:y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (bouw van bladeren); BI/K/4.5`:`voorkennis Bvj 1 ${b} 2.2.3; syllabus BI/K/4.5 (weefsel)`}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 2.2.3 en 2.3.6 (bladmoes, weefsels)';if(y<=3)return`voorkennis Bvj 1 havo/vwo 2.2.3 en 2.3.6`;if(y===4)return'Bvj 4 '+L+', leerdoel 1.2.2 (weefsels, tussencelstof)';return n==='vwo'?'Bvj 5 vwo, thema 11 (11.1.1 vulweefsel, 11.2.2 huidmondjes)':'voorkennis Bvj 4 havo 1.2.2'}if(PLT.includes(id))return plantRef(id,n,y);
+function refFor(id){const p=S.prof;if(!p)return'';if(TAX[id])return (p.jaar===1?'':'voorkennis ')+'leerjaar 1: indeling van organismen (ordenen)';if(STEL[id])return refFor('bot').replace(/ \([^)]*\)$/,'');const n=p.niv,y=p.jaar,b=BASE.includes(id);if(FLW.includes(id)||id==='zaadbeginsel')return flowerRef(n,y);if(id==='chloroplast'||id==='fotosynthese')return chloroRef(id,n,y);if(id==='bot'||id==='botweefsel'||id==='kraakbeen'){if(n==='basis')return y===3?'Bvj 3B, leerdoel 4.2.1 (kraakbeenweefsel en beenweefsel)':y===4?'eindterm BI/K/8 (voorkennis Bvj 3B 4.2.1)':'syllabus BI/K/4 en BI/K/8';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoelen 5.1.3 en 5.2.1 (pijpbeen, kraakbeen- en beenweefsel)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.2.4 (bot en kraakbeen)`;return y===4?'eindterm BI/K/4 en BI/K/8':'voorkennis Bvj 1, 4.2.4'}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 4.2.4 en 4.2.5 (bouw van botten)';if(y===4)return'Bvj 4 '+(n==='vwo'?'vwo':'havo')+', leerdoel 1.2.2 (weefsels, tussencelstof)';return'voorkennis Bvj 1 havo/vwo 4.2.4'}if(id==='armspieren'){if(n==='basis')return y===3?'Bvj 3B, leerdoel 4.4.2 (buigspier, strekspier)':'syllabus BI/K/8 (bewegen)';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoel 5.4.1 (buigspier, strekspier)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.4.9 (strekspier, buigspier${n==='gt'?', antagonisten':''})`;return y===4?'eindterm BI/K/8':'voorkennis Bvj 1, 4.4.9'}if(y===1)return'Bvj 1 havo/vwo, leerdoel 4.4.9 (biceps, triceps, antagonisten)';if(n==='havo'&&y===4)return'Bvj 4 havo, leerdoel 5.6.2 (antagonist)';if(n==='vwo'&&y===5)return'Bvj 5 vwo, leerdoel 7.6.2 (antagonist)';return'voorkennis Bvj 1 havo/vwo 4.4.9'}if(id==='spier'||id==='spierweefsel'||id==='spiercel'){const sc=id==='spiercel';if(n==='basis')return y===3?'Bvj 3B, leerdoelen 4.4.1 en 4.4.2 (bouw en werking van spieren)':y===4?'eindterm BI/K/8 (voorkennis Bvj 3B 4.4.1)':'syllabus BI/K/8 (bewegen)';if(n==='kader'||n==='gt'){if(y===3)return`Bvj 3${n==='kader'?'K':'GT'}, leerdoel 5.4.1 (bouw en werking van spieren)`;if(y===1)return`Bvj 1 ${n==='kader'?'vmbo-kgt':'vmbo-t/havo'}, leerdoel 4.4.9 (werking van spieren)`;return y===4?'eindterm BI/K/8':'voorkennis Bvj 1, 4.4.9'}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 4.4.9 en 4.4.10 (bouw en werking van spieren)';if(n==='havo'&&y===4)return'Bvj 4 havo, leerdoelen 5.6.1 en 5.6.2 (spierweefsel, bouw en werking van spieren; SE)';if(n==='vwo'&&y===5)return'Bvj 5 vwo, thema 7, leerdoelen 7.6.1 en 7.6.2 (spierweefsel, bouw en werking van spieren)';if(n==='havo'&&y===5)return'voorkennis Bvj 4 havo 5.6';if(n==='vwo'&&y===6)return'voorkennis Bvj 5 vwo 7.6';return'voorkennis Bvj 1 havo/vwo 4.4.9'}if(id==='bladorgaan'){if(n==='basis')return'syllabus BI/K/4.5 (orgaan)'+(y===4?'; Bvj 4B: bladeren':'');if(n==='kader'||n==='gt'){const b=n==='kader'?'vmbo-kgt':'vmbo-t/havo';return y===1?`Bvj 1 ${b}, leerdoelen 2.2.3 en 2.2.4 (bladeren, vaatbundels)`:y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (bouw van bladeren)`:`voorkennis Bvj 1 ${b} 2.2.3 en 2.2.4`}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 2.2.3 en 2.2.4 (bladeren, vaatbundels)';if(y<=3)return'voorkennis Bvj 1 havo/vwo 2.2.3 en 2.2.4';if(y===4)return'Bvj 4 '+(n==='vwo'?'vwo':'havo')+', leerdoel 1.2.2 (weefsels en organen)';return n==='vwo'?'Bvj 5 vwo, thema 11 (bouw van het blad, transport)':'voorkennis Bvj 4 havo 1.2.2'}if(id==='huidmondje'){if(n==='basis')return'syllabus BI/K/6.3 (bladeren met huidmondjes)';if(n==='kader'||n==='gt')return y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (sluitcel); BI/K/6.3`:'syllabus BI/K/6.3 (bladeren met huidmondjes)';if(y===1)return'Bvj 1 havo/vwo, leerdoel 2.3.6 (huidmondjes)';if(y<=4)return'voorkennis Bvj 1 havo/vwo 2.3.6';return n==='vwo'?'Bvj 5 vwo, thema 11, leerdoel 11.2.2 (huidmondjes, sluitcellen)':'voorkennis Bvj 1 havo/vwo 2.3.6'}if(id==='bladmoes'){const L=n==='vwo'?'vwo':'havo';if(n==='basis')return'syllabus BI/K/4.5 (weefsel)'+(y===4?'; Bvj 4B: bladeren':'');if(n==='kader'||n==='gt'){const b=n==='kader'?'vmbo-kgt':'vmbo-t/havo';return y===1?`Bvj 1 ${b}, leerdoel 2.2.3 (bladmoes); syllabus BI/K/4.5`:y===4?`Bvj 4${n==='kader'?'K, 8.1.1':'GT, 9.1.1'} (bouw van bladeren); BI/K/4.5`:`voorkennis Bvj 1 ${b} 2.2.3; syllabus BI/K/4.5 (weefsel)`}if(y===1)return'Bvj 1 havo/vwo, leerdoelen 2.2.3 en 2.3.6 (bladmoes, weefsels)';if(y<=3)return`voorkennis Bvj 1 havo/vwo 2.2.3 en 2.3.6`;if(y===4)return'Bvj 4 '+L+', leerdoel 1.2.2 (weefsels, tussencelstof)';return n==='vwo'?'Bvj 5 vwo, thema 11 (11.1.1 vulweefsel, 11.2.2 huidmondjes)':'voorkennis Bvj 4 havo 1.2.2'}if(PLT.includes(id))return plantRef(id,n,y);
  const M={basis:{1:{base:'Bvj 1 vmbo-bk, leerdoel 2.5.10'},2:{base:'voorkennis Bvj 1 vmbo-bk, 2.5.10',chromosoom:'Bvj 2 vmbo-bk, leerdoel 5.2.3',gen:'Bvj 2 vmbo-bk, leerdoel 5.1.1'},3:{base:'Bvj 3B, leerdoel 1.4.1 (eindterm BI/K/4.2)'},4:{base:'eindterm BI/K/4.2 (voorkennis Bvj 3B, 1.4.1)'}},
   kader:{1:{base:'Bvj 1 vmbo-kgt, leerdoel 2.3.6',chromosoom:'Bvj 1 vmbo-kgt, leerdoel 2.4.8',dna:'Bvj 1 vmbo-kgt, leerdoel 2.4.8'},2:{base:'voorkennis Bvj 1 vmbo-kgt, 2.3.6',chromosoom:'Bvj 2 vmbo-kgt, leerdoel 5.2.3',gen:'Bvj 2 vmbo-kgt, leerdoel 5.1.1',dna:'herhaling Bvj 1 vmbo-kgt, 2.4.8'},3:{base:'eindterm BI/K/4.2',erf:'Bvj 3K, leerdoelen 3.1.1 en 3.1.2 (eindterm BI/K/13.2, schoolexamen)'},4:{base:'eindterm BI/K/4.2',erf:'eindterm BI/K/13.2 (schoolexamen)'}},
   gt:{1:{base:'Bvj 1 vmbo-t/havo, leerdoel 2.3.6',chromosoom:'Bvj 1 vmbo-t/havo, leerdoel 2.4.8',dna:'Bvj 1 vmbo-t/havo, leerdoel 2.4.9',gen:'Bvj 1 vmbo-t/havo, leerdoel 2.4.9',basenparen:'Bvj 1 vmbo-t/havo, leerdoel 2.4.9'},2:{base:'voorkennis Bvj 1 vmbo-t/havo, 2.3.6',mitochondrion:'Bvj 2 vmbo-t/havo, leerdoel 1.1.2',chromosoom:'Bvj 2 vmbo-t/havo, leerdoel 5.2.4',gen:'Bvj 2 vmbo-t/havo, leerdoel 5.1.2',dna:'Bvj 2 vmbo-t/havo, leerdoel 5.1.1'},3:{base:'eindterm BI/K/4.2',erf:'Bvj 3GT, leerdoelen 3.1.1 en 3.1.2 (eindterm BI/K/13.2, centraal examen)'},4:{base:'eindterm BI/K/4.2',erf:'eindterm BI/K/13.2 (centraal examen)'}}};
@@ -1642,9 +1907,19 @@ function icon(id){const b='<svg viewBox="0 0 50 50" aria-hidden="true">';const m
 function lvIcon(c){return `<svg class="ico" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="${c}" opacity=".25"/><circle cx="15" cy="15" r="7" fill="${c}"/></svg>`}
 
 /* ---------- navigatie ---------- */
-function renderNav(){const cur=TOP[S.topic].lv;
- $('#levels').innerHTML=LEVELS.map(l=>({...l,it:l.it.filter(([n,id,soon])=>soon||id&&ok(id))})).filter(l=>l.it.length).map(l=>{const open=l.id===cur||l.open;return `<div class="lv${l.id===cur?' cur':''}${open?' open':''}" data-l="${l.id}"><button aria-expanded="${open}">${lvIcon(l.c)}<span>${l.n}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><ul>${l.it.map(([n,id])=>id?`<li><button data-t="${id}" class="${id===S.topic?'on':''}"><span>${n}</span>${S.prog.t[id]&&S.prog.t[id].toets!=null?'<span class="done">✓ toets</span>':''}</button></li>`:`<li><span class="na">${n}<span class="tag">binnenkort</span></span></li>`).join('')}</ul></div>`}).join('')}
-$('#levels').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){go(t.dataset.t);document.body.classList.remove('navopen');return}
+let navK=(()=>{try{return localStorage.getItem('bs_navK')||'d'}catch(e){return 'd'}})();
+function navKFor(id){let p=0,d=0;LEVELS.forEach(l=>l.it.forEach(([n,t,s,o])=>{if(t===id&&o&&o.k){o.k==='p'?p++:d++}}));return p&&!d?'p':d&&!p?'d':null}
+let navTop=null;
+function renderNav(){const cur=TOP[S.topic].lv;if(navTop!==S.topic){navTop=S.topic;const kk=navKFor(S.topic);if(kk)navK=kk}let g0='';
+ const vis=([n,id,soon,o])=>(!o||!o.k||o.k===navK)&&(soon||(o&&(o.h||o.n))||id&&ok(id));
+ const clean=it=>it.filter((x,i)=>{const o=x[3];if(!o||!(o.h||o.n))return true;const nx=it[i+1],no=nx&&nx[3]||{};return nx&&!no.h&&(!o.hi||no.i)});
+ $('#levels').innerHTML=LEVELS.map(l=>({...l,it:clean(l.it.filter(vis))})).filter(l=>l.it.some(x=>!(x[3]&&(x[3].h||x[3].n)))).map(l=>{const open=l.id===cur||l.open;
+  let hd='';if(l.g!==g0){g0=l.g;hd=`<div class="lvg lvg-${l.g}"><span>${LVGROUP[l.g]}</span>${l.g==='binnen'?`<span class="kseg" role="group" aria-label="Plant of mens en dier"><button data-k="p" class="${navK==='p'?'on':''}">Plant</button><button data-k="d" class="${navK==='d'?'on':''}">Mens &amp; dier</button></span>`:''}</div>`}
+  return hd+`<div class="lv${l.id===cur?' cur':''}${open?' open':''}" data-l="${l.id}"><button aria-expanded="${open}">${lvIcon(l.c)}<span>${l.n}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button><ul>${l.it.map(([n,id,soon,o])=>{o=o||{};const ic=o.i?` class="ind" style="padding-left:${16*o.i}px"`:'';
+   if(o.h)return `<li class="sub">${n}</li>`;if(o.n)return `<li class="note">${n}</li>`;
+   return id&&!soon?`<li${ic}><button data-t="${id}" class="${id===S.topic?'on':''}"><span>${n}</span>${S.prog.t[id]&&S.prog.t[id].toets!=null?'<span class="done">✓ toets</span>':''}</button></li>`:`<li${ic}><span class="na">${n}<span class="tag">binnenkort</span></span></li>`}).join('')}</ul></div>`}).join('')}
+$('#levels').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(k){navK=k.dataset.k;try{localStorage.setItem('bs_navK',navK)}catch(_){}LEVELS.forEach(l=>{if(l.g==='binnen')l.open=true});renderNav();return}
+ const t=e.target.closest('[data-t]');if(t){go(t.dataset.t);document.body.classList.remove('navopen');return}
  const b=e.target.closest('.lv>button');if(b){const lv=b.parentElement;const L=LEVELS.find(x=>x.id===lv.dataset.l);lv.classList.toggle('open');L.open=lv.classList.contains('open');b.setAttribute('aria-expanded',L.open)}});
 $('#navMin').onclick=()=>{document.body.classList.toggle('navmin');setTimeout(resize,30)};
 $('#navBtn').onclick=()=>document.body.classList.toggle('navopen');
@@ -1653,7 +1928,7 @@ $('#homeBtn').onclick=()=>{go(chain(S.topic)[0]==='plantencel'?'plantencel':'cel
 /* ---------- zoeken ---------- */
 function lev(a,b){const m=[];for(let i=0;i<=b.length;i++)m[i]=[i];for(let j=0;j<=a.length;j++)m[0][j]=j;for(let i=1;i<=b.length;i++)for(let j=1;j<=a.length;j++)m[i][j]=b[i-1]===a[j-1]?m[i-1][j-1]:Math.min(m[i-1][j-1],m[i][j-1],m[i-1][j])+1;return m[b.length][a.length]}
 const IDX=[];for(const id in TOP){for(const w of [TOP[id].name,...TOP[id].syn])IDX.push({w:norm(w),id})}
-const NA=[];LEVELS.forEach(l=>l.it.forEach(([n,id])=>{if(!id)NA.push({w:norm(n),n,l:l.n})}));
+const NA=[];LEVELS.forEach(l=>l.it.forEach(([n,id,soon,o])=>{if(!id&&!(o&&(o.h||o.n)))NA.push({w:norm(n),n,l:l.n})}));
 function search(q){q=norm(q);if(!q)return{hits:[],na:[]};const sc={};
  for(const e of IDX){let s=99;if(e.w===q)s=0;else if(q.length>=3&&e.w.startsWith(q))s=1;else if(q.length>=3&&e.w.includes(q))s=2;else if(q.length>=5&&Math.abs(e.w.length-q.length)<=2&&lev(e.w,q)<=2)s=3;if(s<99&&(sc[e.id]==null||s<sc[e.id]))sc[e.id]=s}
  const hits=Object.keys(sc).filter(ok).sort((a,b)=>sc[a]-sc[b]).slice(0,7);
@@ -1678,7 +1953,7 @@ const LINKS={cel:{celkern:{w:'chromo',t:'chromosoom',at:2.7},cytoplasma:{w:'wate
  dna:{dna:{w:'bp',t:'nucleotide',at:4},basenparen:{w:'bp',t:'nucleotide',at:2.2}},
  water:{zuurstof:{w:'atoom-O',t:'zuurstof',at:1.3},waterstof:{w:'atoom-H',t:'waterstof',at:1.1}},
  bp:AL(2.4)};
-LINKS.plant={celkern:LINKS.cel.celkern,cytoplasma:LINKS.cel.cytoplasma,celmembraan:LINKS.cel.celmembraan,bladgroenkorrel:{w:'chloro',t:'chloroplast',at:2.05}};LINKS.blad={bladmoes:{w:'plant',t:'plantencel',at:4.8}};LINKS.orgblad={bladmoes:{w:'blad',t:'bladmoes',at:3.0}};LINKS.spiercel={spiercel:{w:'cel',t:'cel',at:3.4,note:'Een spiercel is een dierlijke cel. Je ziet nu het algemene model van een dierlijke cel, met de organellen die ook in een spiercel zitten.'}};LINKS.bloem={meeldraad:{w:'meeldraad',t:'meeldraad',at:1.9},stamper:{w:'stamper',t:'stamper',at:2.4}};LINKS.stamper={zaadbeginsel:{w:'zaadbeginsel',t:'zaadbeginsel',at:1.5}};LINKS.spier={bot:{w:'bot',t:'bot',at:3.4,via:'spier'},spiercel:{w:'spiercel',t:'spiercel',at:2.1},spierweefsel:{w:'spiercel',t:'spiercel',at:2.6}};
+LINKS.plant={celkern:LINKS.cel.celkern,cytoplasma:LINKS.cel.cytoplasma,celmembraan:LINKS.cel.celmembraan,bladgroenkorrel:{w:'chloro',t:'chloroplast',at:2.05}};LINKS.blad={bladmoes:{w:'plant',t:'plantencel',at:4.8}};LINKS.orgblad={bladmoes:{w:'blad',t:'bladmoes',at:3.0}};LINKS.spiercel={spiercel:{w:'cel',t:'cel',at:3.4,note:'Een spiercel is een dierlijke cel. Je ziet nu het algemene model van een dierlijke cel, met de organellen die ook in een spiercel zitten.'}};LINKS.bloem={meeldraad:{w:'meeldraad',t:'meeldraad',at:1.9},stamper:{w:'stamper',t:'stamper',at:2.4}};LINKS.stamper={zaadbeginsel:{w:'zaadbeginsel',t:'zaadbeginsel',at:1.5}};LINKS.peul={zaad:{w:'zaad',t:'zaad',at:1.9}};STELIDS.forEach(t=>{const pw=taxWorld(STEL[t].org);(LINKS[pw]=LINKS[pw]||{})[t]={w:STEL[t].world,t,at:4}});STELIDS.forEach(t=>{const L=LINKS[STEL[t].world]=LINKS[STEL[t].world]||{};STEL[t].organs.forEach(o=>{if(TOP[o.t])L[o.t]={w:TOP[o.t].world,t:o.t,at:2.5}})});TAXIDS.forEach(id=>{const d=TAX[id];if(d.world&&d.parent){const pw=taxWorld(d.parent);(LINKS[pw]=LINKS[pw]||{})[id]={w:d.world,t:id,at:4.5}}});LINKS.spier={bot:{w:'bot',t:'bot',at:3.4,via:'spier'},spiercel:{w:'spiercel',t:'spiercel',at:2.1},spierweefsel:{w:'spiercel',t:'spiercel',at:2.6}};
 function lk(l){if(!l)return null;if(ok(l.t))return l;if(l.alt&&ok(l.alt.t))return Object.assign({at:l.at},l.alt);return null}
 function linkOf(id,w){w=w||S.world;return lk((LINKS[w]||{})[id]||(LINKS[TOP[id].world]||{})[id]||null)}
 function nextOf(id){const l=linkOf(id);return l&&l.t!==id?l.t:null}
@@ -1745,7 +2020,7 @@ function widget(it,id){const el=document.createElement('div');el.className='ex';
    const got=it.keys.filter(k=>k.w.some(x=>v.includes(norm(x))));const miss=it.keys.filter(k=>!got.includes(k));
    return{s:got.length,m:it.keys.length,cls:miss.length?(got.length?'part':'bad'):'good',fb:(got.length?`<b>Dit noem je:</b> ${got.map(k=>k.l).join('; ')}.<br>`:'')+(miss.length?`<b>Hier mis je nog iets over:</b> ${miss.map(k=>k.l).join('; ')}.<br>`:'<b>Je noemt alle kernpunten.</b><br>')+`<b>Modelantwoord:</b> ${it.model}<br><small style="color:var(--mut)">De controle zoekt naar kernbegrippen. Vergelijk je antwoord ook zelf met het modelantwoord.</small>`}}}}
  if(it.t==='point'){w.innerHTML=`<button class="go2">Start: klik in de 3D-wereld</button>`;let res=null;
-  w.querySelector('button').onclick=()=>{const wd=it.world||'cel';const start=()=>{setTimeout(()=>applyVis(cur),0);S.pointTask={it,done:r=>{res=r;el.querySelector('.fb').className='fb '+(r.ok?'good':'bad');el.querySelector('.fb').innerHTML=r.ok?`<b>Goed!</b> ${it.why}`:`<b>Je klikte op: ${r.name}.</b> Dat is niet ${TOP[it.target].name.toLowerCase()}. ${it.why} Probeer het nog eens.`;if(r.ok)markEx(id,el.dataset.i)}};S.labels=false;$('#labBtn').setAttribute('aria-pressed','false');drawLabels();toast('Klik in de 3D-wereld op: '+TOP[it.target].name.toLowerCase());if(innerWidth<=760){$('#panel').classList.add('closed');document.body.classList.add('sheetmin')}};
+  w.querySelector('button').onclick=()=>{const wd=it.world||(TOP[id]&&TOP[id].world)||'cel';const start=()=>{setTimeout(()=>applyVis(cur),0);S.pointTask={it,done:r=>{res=r;el.querySelector('.fb').className='fb '+(r.ok?'good':'bad');el.querySelector('.fb').innerHTML=r.ok?`<b>Goed!</b> ${it.why}`:`<b>Je klikte op: ${r.name}.</b> Dat is niet ${TOP[it.target].name.toLowerCase()}. ${it.why} Probeer het nog eens.`;if(r.ok)markEx(id,el.dataset.i)}};S.labels=false;$('#labBtn').setAttribute('aria-pressed','false');drawLabels();toast('Klik in de 3D-wereld op: '+TOP[it.target].name.toLowerCase());if(innerWidth<=760){$('#panel').classList.add('closed');document.body.classList.add('sheetmin')}};
    if(S.world!==wd){enterWorld(wd,null,'in',start)}else start()};
   return{el,check:null,point:true}}
  // plaatsopdrachten: match, order, label
@@ -2467,7 +2742,7 @@ $('#prPrev').onclick=()=>{const p=procOf();if(!p)return;const k=procStep(p,S.pt)
 $('#prNext').onclick=()=>{const p=procOf();if(!p)return;procSeek(procStep(p,S.pt)+1,false)};
 $('#prSlow').onclick=e=>{S.pslow=!S.pslow;e.currentTarget.setAttribute('aria-pressed',S.pslow)};
 $('#prBar').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)procSeek(+b.dataset.s,true)});
-function procList(id){const t=TOP[id];if(!t||!['membraan','replicatie','eiwit','plant','chloro','foto','blad','spiercel','arm'].includes(t.world))return'';if(!R)return'';const w=W[t.world]||(W[t.world]=BUILD(t.world));const p=w.procs&&w.procs[id];if(!p||(p.when&&!p.when()))return'';const tr=tierOf(id);
+function procList(id){const t=TOP[id];if(!t||!['membraan','replicatie','eiwit','plant','chloro','foto','blad','spiercel','arm','bestuiving','bevruchting','kieming'].includes(t.world))return'';if(!R)return'';const w=W[t.world]||(W[t.world]=BUILD(t.world));const p=w.procs&&w.procs[id];if(!p||(p.when&&!p.when()))return'';const tr=tierOf(id);
  let h='<h3>Het proces stap voor stap</h3>',pv;procSteps(p).forEach((s,i)=>{if(i===0||s.h!==pv){if(i)h+='</ol>';if(s.h)h+=`<h4 class="chap">${s.h}</h4>`;h+='<ol class="steps">';pv=s.h}h+=`<li><button data-step="${i}"><span>${s.x[tr===1?0:1]}</span><small>Bekijk in 3D ›</small></button></li>`});return h+'</ol>'}
 
 /* ---------- gedeeld model van een overlangs doorgesneden bladgroenkorrel (bouw) ---------- */
@@ -3465,7 +3740,426 @@ function buildZaadbeginsel(){const CM=MOB>1?MOB*1.5:1;const ZB='zaadbeginsel';
  Object.defineProperty(w,'legend',{get:()=>LG(tz()<3?[['#f3e7a6','zaadbeginsel'],['#aab9dc','holte'],['#e7a3c4','vrouwelijke voortplantingscel']]:[['#f3e7a6','beschermende lagen'],['#aab9dc','holte'],['#e7a3c4','eicel'],['#a23b7a','kern van de eicel']])});
  return w}
 
-const BUILD=id=>id.startsWith('atoom-')?buildAtom(id.slice(6)):({cel:buildCel,dna:buildDNA,water:buildWater,chromo:buildChromo,nucleo:buildNucleo,bp:buildBP,membraan:buildMembraan,replicatie:buildReplicatie,eiwit:buildEiwit,plant:buildPlant,chloro:buildChloro,foto:buildFoto,blad:buildBlad,orgblad:buildOrgBlad,spier:buildSpier,spiercel:buildSpiercel,bot:buildBot,arm:buildArm,bloem:buildBloem,meeldraad:buildMeeldraad,stamper:buildStamper,zaadbeginsel:buildZaadbeginsel})[id]();
+/* ---------- processen bij de bloem: bestuiving en bevruchting (1 dec) ---------- */
+/* eenvoudige insectenbloem (zelfde vorm als wereld bloem), geeft wereldposities terug van helmknoppen, stempel en nectar */
+function miniBloem(w,g,O,TP,mat){const N=5,A0=Math.PI/2-.35;const G=new THREE.Group();G.position.copy(O);g.add(G);
+ G.add(pickable(w,fTube([V(0,-4.4,0),V(.1,-3.2,.05),V(0,-1.9,0),V(0,-.8,0)],.15,mat('#5f9e3f'),24),TP));
+ G.add(pickable(w,fLathe([[.15,-.95],[.24,-.66],[.42,-.42],[.55,-.25],[.53,-.12],[.3,-.07],[.001,-.06]],mat('#79b04c',{side:THREE.DoubleSide}),28),TP));
+ for(let k=0;k<N;k++){const a=A0+(k+.5)*2*Math.PI/N,ca=Math.cos(a),sa=Math.sin(a);
+  const P=(u,v)=>{const r=.42+1.15*u,y=-.28-.12*u+.18*u*u+.07*v*v,wd=.3*Math.pow(Math.sin(Math.PI*Math.min(1,u*.92+.08)),.9)*(1-.85*u*u*u);return V(r*ca-sa*v*wd,y,r*sa+ca*v*wd)};
+  G.add(pickable(w,new THREE.Mesh(fSurf(P,(u,v)=>fMix('#4f8f32','#86c457',u*.8+Math.abs(v)*.2),12,5),mat('#ffffff',{vertexColors:true,side:THREE.DoubleSide})),TP))}
+ const hw=u=>(.26+.56*Math.sin(Math.min(u/.75,1)*Math.PI/2))*(u>.78?Math.sqrt(Math.max(0,1-Math.pow((u-.78)/.22,2))):1);
+ for(let k=0;k<N;k++){const a0=A0+k*2*Math.PI/N;
+  const P=(u,v)=>{const a=a0+v*hw(u),r=.42+.55*u+1.45*u*u*u+.035*v+.03*Math.sin(6*v+3*u),y=-.15+2.45*u-.35*Math.pow(u,4);return V(r*Math.cos(a),y,r*Math.sin(a))};
+  const tr=k===0;const m=new THREE.Mesh(fSurf(P,(u,v)=>fMix('#7d1a4c','#d6448c',u*.8+Math.abs(v)*.3),18,12),mat('#ffffff',Object.assign({vertexColors:true,side:THREE.DoubleSide,roughness:.6},tr?{transparent:true,opacity:.24,depthWrite:false}:{})));
+  if(tr)m.renderOrder=2;G.add(pickable(w,m,TP))}
+ const nm=mat('#f4c430',{roughness:.3});for(let k=0;k<N;k++){const a=A0+k*2*Math.PI/N;const s=new THREE.Mesh(new THREE.SphereGeometry(.085,12,8),nm);s.scale.set(1,.55,1);s.position.set(.27*Math.cos(a),-.05,.27*Math.sin(a));G.add(pickable(w,s,TP))}
+ const hd=mat('#d4e39a'),hk=mat('#f2c53d',{roughness:.45});const ag=new THREE.SphereGeometry(1,18,12);{const p=ag.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),f=1+.2*Math.cos(4*Math.atan2(z,x)+Math.PI/4);p.setXYZ(i,x*.1*f,y*.23,z*.1*f)}ag.computeVertexNormals()}
+ const AN=[];for(let k=0;k<N;k++){const a=A0+(k+.5)*2*Math.PI/N,ca=Math.cos(a),sa=Math.sin(a);const R=(r,y)=>V(r*ca,y,r*sa);
+  const pts=[R(.33,-.05),R(.42,.6),R(.58,1.3),R(.74,1.82)];G.add(pickable(w,fTube(pts,.028,hd,16),TP));
+  const t=pts[3].clone().sub(pts[2]).normalize();const an=new THREE.Mesh(ag,hk);an.position.copy(pts[3]).addScaledVector(t,.16);an.quaternion.setFromUnitVectors(V(0,1,0),t);G.add(pickable(w,an,TP));AN.push(an.position.clone().add(O))}
+ const sp=[];for(let i=0;i<=18;i++){const t=i/18;sp.push([Math.max(.075,.4*Math.pow(Math.sin(Math.PI*t),.8)),-.08+1.05*t])}
+ sp.push([.068,1.12],[.072,1.6],[.08,1.98],[.001,2.0]);G.add(pickable(w,fLathe(sp,mat('#8cc84b'),24),TP));
+ const stp=mat('#b5dd6a',{roughness:.8,bump:.05});[-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.1,14,10),stp);m.scale.set(1.2,.6,.9);m.position.set(s*.08,2.03,0);G.add(pickable(w,m,TP))});
+ return{G,AN,ST:V(0,2.08,0).add(O),NK:V(0,-.02,.27).add(O)}}
+
+/* eenvoudig insect (bij-achtig), kijkrichting +x */
+/* los onderdeel in een eigen groep: applyVis laat de zichtbaarheid van groepen met rust */
+function fHold(m,s){const G=new THREE.Group();if(s)m.scale.setScalar(s);G.add(m);G.m=m;return G}
+function miniInsect(mat){const I=new THREE.Group();const dk=mat('#3a2a1a',{roughness:.7}),ye=mat('#e8b43a',{roughness:.6}),br=mat('#9a6a32',{roughness:.9,bump:.05});
+ const ell=(p,s,m)=>{const e=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),m);e.position.copy(p);e.scale.copy(s);I.add(e);return e};
+ [[-.42,ye,.2],[-.56,dk,.19],[-.7,ye,.15],[-.82,dk,.09]].forEach(([x,m,r])=>ell(V(x,0,0),V(.11,r,r*.95),m));
+ ell(V(-.12,.02,0),V(.2,.19,.18),br);ell(V(.15,.03,0),V(.11,.11,.11),dk);
+ const lm=mat('#2b2016');for(let i=0;i<3;i++)[-1,1].forEach(s=>{const x=-.2+i*.14;I.add(fTube([V(x,-.08,s*.1),V(x+.04,-.2,s*.24),V(x+.07,-.36,s*.28)],.014,lm,6))});
+ [-1,1].forEach(s=>I.add(fTube([V(.2,.1,s*.04),V(.3,.25,s*.1),V(.38,.3,s*.16)],.01,lm,6)));
+ const wm=mat('#e8f4ff',{transparent:true,opacity:.45,depthWrite:false,side:THREE.DoubleSide,roughness:.2});const WG=[];
+ [-1,1].forEach(s=>{const p=new THREE.Group();p.position.set(-.1,.17,s*.06);const wg=new THREE.Mesh(new THREE.CircleGeometry(1,20),wm);wg.scale.set(.2,.42,1);wg.rotation.x=-Math.PI/2;wg.position.set(-.12,0,s*.4);p.add(wg);I.add(p);WG.push([p,s])});
+ I.flap=(T,on)=>WG.forEach(([p,s])=>{p.rotation.x=s*(on?.25+.55*Math.sin(T*130):-.15);p.rotation.y=on?0:s*.55});return I}
+
+function buildBestuiving(){const CM=MOB>1?MOB*1.5:1;const TP='bestuiving';
+ const w=newWorld({minD:2,maxD:34*CM,defD:16*CM,home:[.3,1.12],has:[TP],noIso:[TP]});const g=w.group;seed=211;
+ const tw=()=>tierOf(TP),t3=()=>tw()>=3;const kz=()=>{const p=S.prof;return !p||['gt','havo','vwo'].includes(p.niv)};
+ const mat=(c,o)=>std(c,Object.assign({roughness:.55,bump:0},o||{}));
+ const A=V(-2.7,0,0),B=V(2.7,-.2,-.6);const FA=miniBloem(w,g,A,TP,mat),FB=miniBloem(w,g,B,TP,mat);
+ const ins=miniInsect(mat);g.add(ins);ins.traverse(o=>{if(o.isMesh)pickable(w,o,TP)});
+ /* stuifmeelkorrels op het insect (lokaal) en op de stempels */
+ const pm=mat('#f7d64a',{roughness:.7,bump:.04}),pg=new THREE.IcosahedronGeometry(1,1);
+ const LP=[];for(let i=0;i<16;i++){const x=-.75+rnd()*.95,a=Math.PI*(.6+rnd()*.8);const r=x>-.3?.21:.2;LP.push(V(x,Math.sin(a)*r*.9-.02,-Math.cos(a)*r))}
+ const IP=LP.map(p=>{const m=fHold(new THREE.Mesh(pg,pm),.055);m.position.copy(p);m.visible=false;ins.add(m);return m});
+ const mkG=()=>{const m=fHold(pickable(w,new THREE.Mesh(pg,pm),TP),.05);m.visible=false;g.add(m);return m};
+ const NT=6,GB=[...Array(NT)].map(mkG),GS=[...Array(4)].map(mkG);
+ const stOff=i=>V(((i%3)-1)*.08,.03+(i>2?.03:0),(i%2?.05:-.04));
+ /* vliegroute */
+ const hA=A.clone().add(V(0,3.1,.5)),lA=A.clone().add(V(0,2.27,.1)),hB=B.clone().add(V(0,3.1,.5)),lB=B.clone().add(V(0,2.27,.1));
+ const P0=A.clone().add(V(-3.6,2.6,2.4)),PE=B.clone().add(V(3.4,3.2,1.8));
+ const L=(a,b,u)=>a.clone().lerp(b,sm(u));
+ const posAt=T=>{if(T<1.2)return L(P0,hA,T/1.2);if(T<1.6)return L(hA,lA,(T-1.2)/.4);if(T<2.8)return lA.clone().add(V(0,.03*Math.sin(T*9),0));if(T<3.2)return L(lA,hA,(T-2.8)/.4);
+  if(T<4.2){const u=(T-3.2);return L(hA,hB,u).add(V(0,.9*Math.sin(Math.PI*u),0))}if(T<4.6)return L(hB,lB,(T-4.2)/.4);if(T<6.0)return lB.clone().add(V(0,.03*Math.sin(T*9),0));return L(lB,PE,(T-6.0)/1.1)};
+ const flying=T=>T<1.6||(T>=2.8&&T<4.6)||T>=6.0;
+ function bRun(T){T=Math.max(0,T||0);ins.position.copy(posAt(T));ins.rotation.set(0,0,flying(T)?.12:0);ins.flap(T,flying(T));ins.updateMatrixWorld(true);
+  /* korrels blijven plakken in bloem 1 */
+  const nOn=T<1.6?0:Math.round(16*c01((T-1.6)/1.0));
+  /* overdracht naar de stempel van bloem 2 */
+  for(let i=0;i<16;i++){const tr=i<NT;const t0=5.0+i*.12;IP[i].visible=i<nOn&&!(tr&&T>=t0)}
+  GB.forEach((m,i)=>{const t0=5.0+i*.12;if(T<t0){m.visible=false;return}m.visible=true;const from=ins.localToWorld(LP[i].clone()),to=FB.ST.clone().add(stOff(i));m.position.copy(from.lerp(to,sm(c01((T-t0)/.35))))});
+  /* zelfbestuiving in bloem 1 (alleen gt, havo, vwo) */
+  GS.forEach((m,i)=>{const t0=6.3+i*.22;if(!kz()||T<t0){m.visible=false;return}m.visible=true;const a=FA.AN[(i*2)%5],to=FA.ST.clone().add(stOff(i));const u=sm(c01((T-t0)/.5));m.position.copy(a).lerp(to,u).add(V(0,.25*Math.sin(Math.PI*u),0))})}
+ bRun(0);
+ const cA=[A.clone().add(V(0,1.9,0)),6.5*CM,V(.3,.6,1)],cB=[B.clone().add(V(0,1.9,0)),6.5*CM,V(-.2,.6,1)],cW=[V(0,1.2,0),16*CM,V(.3,.45,1)];
+ w.procs={[TP]:{run:bRun,steps:()=>{const s=[
+  {a:0,b:1.2,cam:cW,x:['Twee bloemen van dezelfde soort, op twee verschillende planten. Een insect komt aanvliegen. Het wordt gelokt door de gekleurde kroonbladen, de geur en de nectar.',t3()?'Twee insectenbloemen van dezelfde soort, op verschillende planten. Kleur, geur en nectar lokken een insect. Bloem en insect hebben er allebei voordeel van: het insect krijgt voedsel, de plant wordt bestoven.':'Twee bloemen van dezelfde soort, op twee verschillende planten. Een insect komt aanvliegen. Het wordt gelokt door de kleur van de kroonbladen, de geur en de nectar.']},
+  {a:1.2,b:2.8,cam:cA,x:['Het insect kruipt in bloem 1 en drinkt nectar. Daarbij strijkt het langs de helmknoppen. Er blijft stuifmeel aan zijn haren plakken.',t3()?'Het insect zoekt de nectar onder in de bloem en strijkt langs de rijpe, opengesprongen helmknoppen. De kleverige stuifmeelkorrels blijven aan de haren van het insect hangen.':'Het insect kruipt in bloem 1 en drinkt nectar. Het strijkt langs de helmknoppen van de meeldraden. Stuifmeelkorrels blijven aan de haren van het insect plakken.']},
+  {a:2.8,b:4.6,cam:cW,x:['Het insect vliegt met het stuifmeel naar bloem 2.','Het insect vliegt met het stuifmeel naar een andere bloem van dezelfde soort.']},
+  {a:4.6,b:6.0,cam:cB,x:['In bloem 2 komt stuifmeel van het insect op de plakkerige bovenkant van de stamper (de stempel). Dit heet bestuiving.',kz()?'In bloem 2 strijkt het insect langs de kleverige stempel. Stuifmeelkorrels blijven daar plakken: dat is bestuiving. Het stuifmeel komt van een bloem van een andere plant van dezelfde soort, dus dit is kruisbestuiving.':'In bloem 2 strijkt het insect langs de kleverige stempel. Stuifmeelkorrels blijven daar plakken. Dat heet bestuiving: stuifmeel komt op de stempel van een bloem van dezelfde soort.']}];
+  if(kz())s.push({a:6.0,b:7.4,cam:cA,x:['Soms komt stuifmeel op de stempel van dezelfde bloem of van een bloem van dezelfde plant. Dat heet zelfbestuiving.',t3()?'Komt stuifmeel op de stempel van dezelfde bloem of van een andere bloem van dezelfde plant, dan heet dat zelfbestuiving. Bij kruisbestuiving komen erfelijke eigenschappen van twee planten samen; de nakomelingen verschillen daardoor meer van elkaar.':'Komt stuifmeel op de stempel van dezelfde bloem, of van een andere bloem van dezelfde plant? Dan heet dat zelfbestuiving. Bij kruisbestuiving komt het stuifmeel van een andere plant.']});
+  return s},
+  dyn:T=>{const o=[],p=ins.position;const s=kz()&&tw()>=2;
+   if(T<6.0||!kz())o.push(lab(p.clone().add(V(0,.55,0)),'insect'));
+   o.push(lab(A.clone().add(V(-1.9,1.3,0)),s?'bloem 1 (plant 1)':'bloem 1'),lab(B.clone().add(V(1.9,1.3,0)),s?'bloem 2 (plant 2, zelfde soort)':'bloem 2'));
+   if(T>=1.3&&T<2.9){o.push(lab(FA.AN[1],'helmknop'));if(T>=1.8)o.push(lab(p.clone().add(V(-.5,-.35,.25)),'stuifmeel plakt aan het insect'))}
+   if(T>=4.6&&T<6.1){o.push(lab(FB.ST.clone().add(V(.15,.05,.1)),tw()===1?'stempel (plakkerig)':'stempel'));if(T>=5.3)o.push(lab(FB.ST.clone().add(V(-.2,-.4,.3)),kz()?'kruisbestuiving':'bestuiving'))}
+   if(kz()&&T>=6.0){o.push(lab(FA.ST.clone().add(V(.15,.05,.1)),'stempel'),lab(FA.AN[0],'helmknop'));if(T>=6.6)o.push(lab(FA.ST.clone().add(V(-.2,-.45,.3)),'zelfbestuiving'))}
+   return o}}};
+ w.anchors={};w.focus={[TP]:[V(0,1.2,0),16*CM]};w.view={[TP]:V(.3,.45,1)};
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG([['#e46aa8','kroonblad'],['#f2c53d','helmknop'],['#f7d64a','stuifmeel'],['#b5dd6a',tw()===1?'stempel (bovenkant stamper)':'stempel'],['#e8b43a','insect']])});
+ Object.defineProperty(w,'legends',{get:()=>({[TP]:w.legend})});
+ return w}
+
+function buildBevruchting(){const CM=MOB>1?MOB*1.5:1;const TP='bevruchting';
+ const w=newWorld({minD:.8,maxD:26*CM,defD:12*CM,home:[.25,1.25],has:[TP],noIso:[TP]});const g=w.group;seed=221;
+ const tw=()=>tierOf(TP),t3=()=>tw()>=3;const zbN=()=>ok('zaadbeginsel')?'zaadbeginsel':'bolletje in het vruchtbeginsel';
+ const mat=(c,o)=>std(c,Object.assign({roughness:.55,bump:0},o||{}));const CUT=[new THREE.Plane(V(0,0,-1),0)];
+ /* doorgesneden stamper (zelfde vorm als wereld stamper) */
+ const Y0=-2.2,Y1=.75,Rv=y=>{const t=(y-Y0)/(Y1-Y0);return Math.max(.23,1.25*Math.pow(Math.sin(Math.PI*Math.min(1,t*.98+.02)),.75)*(1-.25*t))};
+ const Rs=y=>y<=Y1?Rv(y):y<1.2?.24-.02*(y-Y1)/.45:y<2.4?.22:.22+.03*(y-2.4)/1.1;const YT=3.5;
+ const vp=[];for(let i=0;i<=30;i++){const y=Y0+(Y1-Y0)*i/30;vp.push([i===0?.3:Rv(y),y])}
+ g.add(pickable(w,fLathe(vp,mat('#8cc84b',{clippingPlanes:CUT,side:THREE.DoubleSide}),48),TP));
+ g.add(pickable(w,fLathe([[.24,Y1-.05],[.22,1.2],[.22,2.4],[.25,3.5],[.3,3.62],[.001,3.64]],mat('#9fd35a',{clippingPlanes:CUT,side:THREE.DoubleSide}),28),TP));
+ const stp=mat('#b5dd6a',{roughness:.85,bump:.06,clippingPlanes:CUT,side:THREE.DoubleSide});[-1,1].forEach(s=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.38,20,14),stp);m.scale.set(1.15,.45,.85);m.position.set(s*.3,3.68,0);m.rotation.z=-s*.25;g.add(pickable(w,m,TP))});
+ g.add(pickable(w,fTube([V(0,-3.9,0),V(0,-2.9,0),V(0,-2.3,0)],.3,mat('#79b04c'),12),TP));
+ /* snijvlak: wand, geleidend weefsel in de stijl, holtes, middenschot */
+ const X0=-1.4,X1=1.4,ZY0=Y0-.05,ZY1=YT+.05,CW=600,CH=Math.round(CW*(ZY1-ZY0)/(X1-X0));const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const c=cv.getContext('2d');
+ const px=x=>(x-X0)/(X1-X0)*CW,py=y=>(ZY1-y)/(ZY1-ZY0)*CH;
+ const prof=(f,a,b)=>{c.beginPath();for(let i=0;i<=120;i++){const y=a+(b-a)*i/120;c.lineTo(px(f(y)),py(y))}for(let i=120;i>=0;i--){const y=a+(b-a)*i/120;c.lineTo(px(-f(y)),py(y))}c.closePath()};
+ prof(Rs,Y0,YT);c.fillStyle='#86c24a';c.fill();prof(y=>Math.max(0,Rv(y)-.13),Y0+.05,Y1-.02);c.fillStyle='#ecea9a';c.fill();
+ prof(()=>.06,.35,YT);c.fillStyle='#d4e58e';c.fill();
+ const LY0=-1.95,LY1=.25;[-1,1].forEach(s=>{c.beginPath();const n=60;for(let i=0;i<=n;i++){const y=LY0+(LY1-LY0)*i/n;c.lineTo(px(s*Math.max(.16,Rv(y)-.27)),py(y))}for(let i=n;i>=0;i--){const y=LY0+(LY1-LY0)*i/n;c.lineTo(px(s*.16),py(y))}c.closePath();c.fillStyle='#a9bde0';c.fill();c.strokeStyle='#c9cf7e';c.lineWidth=3;c.stroke()});
+ const fT=new THREE.CanvasTexture(cv);fT.encoding=THREE.sRGBEncoding;
+ const sh=new THREE.Shape();for(let i=0;i<=120;i++){const y=Y0+(YT-Y0)*i/120;sh.lineTo(Rs(y),y)}for(let i=120;i>=0;i--){const y=Y0+(YT-Y0)*i/120;sh.lineTo(-Rs(y),y)}
+ const fg=new THREE.ShapeGeometry(sh);const pa=fg.attributes.position,uv=[];for(let i=0;i<pa.count;i++)uv.push((pa.getX(i)-X0)/(X1-X0),(pa.getY(i)-ZY0)/(ZY1-ZY0));fg.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ const face=new THREE.Mesh(fg,mat('#ffffff',{map:fT,side:THREE.DoubleSide,roughness:.7}));face.position.z=.003;g.add(pickable(w,face,TP));
+ /* zaadbeginsels met eicel; opening schuin naar beneden, naar het middenschot */
+ const zm=mat('#f3edc0',{roughness:.6}),em=mat('#d6609a',{roughness:.4}),fm=mat('#d9d48a');const ZB=[];
+ [-1,1].forEach(s=>[-1.35,-.35].forEach(y=>{const r=Math.max(.16,Rv(y)-.27);const x=s*(.16+Math.min(.42,r*.55));const o=new THREE.Mesh(new THREE.SphereGeometry(.17,22,16),zm.clone());o.scale.set(1,1.2,.8);o.position.set(x,y,.03);o.rotation.z=-s*.4;g.add(pickable(w,o,TP));
+  const e=new THREE.Mesh(new THREE.SphereGeometry(.055,14,10),em.clone());const ep=V(x-s*.045,y-.1,.16);e.position.copy(ep);g.add(pickable(w,e,TP));
+  g.add(pickable(w,fTube([V(s*.16,y+.12,.02),V(x-s*.05,y+.2,.04),V(x,y+.17,.05)],.03,fm,8),TP));ZB.push({o,e,ep,s,x,y,mic:V(x-s*.093,y-.22,.06)})}));
+ const Z=ZB[3];/* rechtsboven: dit zaadbeginsel wordt bevrucht */
+ const kv=new THREE.Mesh(new THREE.SphereGeometry(.026,12,8),mat('#7a1f58',{roughness:.35}));kv.position.copy(Z.ep).add(V(0,-.01,.045));g.add(pickable(w,kv,TP));
+ /* stuifmeelkorrel en stuifmeelbuis */
+ const pm=mat('#f7d64a',{roughness:.7,bump:.04});const GP=V(.32,3.9,.06);
+ const pk=new THREE.Mesh(new THREE.IcosahedronGeometry(.09,1),pm);g.add(pickable(w,pk,TP));
+ const extra=[V(-.38,3.9,.03),V(-.2,3.86,.08)].map(p=>{const m=fHold(pickable(w,new THREE.Mesh(new THREE.IcosahedronGeometry(.08,1),pm),TP));m.position.copy(p);m.visible=false;g.add(m);return m});
+ const path=new THREE.CatmullRomCurve3([GP.clone().add(V(-.04,-.06,0)),V(.18,3.72,.06),V(.04,3.45,.06),V(.02,2.9,.06),V(.02,2.0,.06),V(.02,1.1,.06),V(.04,.6,.06),V(.14,.28,.06),V(.2,0,.06),V(.22,-.3,.06),V(.27,-.55,.06),V(.36,-.67,.06),Z.mic.clone()]);
+ const NSEG=220,RAD=8;const tg=new THREE.TubeGeometry(path,NSEG,.018,RAD,false);const tm=mat('#f5e27a',{roughness:.5,emissive:'#3a3000'});const tube=new THREE.Mesh(tg,tm);g.add(pickable(w,tube,TP));
+ const tip=fHold(pickable(w,new THREE.Mesh(new THREE.SphereGeometry(.02,10,8),tm),TP));g.add(tip);
+ let uO=1;for(let i=0;i<=400;i++){if(path.getPointAt(i/400).y<Y1){uO=i/400;break}}
+ const km=fHold(pickable(w,new THREE.Mesh(new THREE.SphereGeometry(.026,12,8),mat('#3b5bb5',{roughness:.35,emissive:'#0c1a40'})),TP));g.add(km);
+ const uAt=T=>T<1.2?0:T<3.6?uO*sm((T-1.2)/2.4):T<5.0?uO+(1-uO)*sm((T-3.6)/1.4):1;
+ const c0=lin('#f3edc0'),c1=lin('#b98a4e'),e0=lin('#d6609a'),e1=lin('#b0407e');
+ let st={u:0};
+ function vRun(T){T=Math.max(0,T||0);
+  const f=c01(T/.8);pk.position.copy(GP).add(V(.35*(1-f),1.6*(1-sm(f)),0));
+  extra.forEach((m,i)=>{m.visible=t3()&&T>=.6+i*.3});
+  const u=uAt(T);const n=Math.round(u*NSEG);tg.setDrawRange(0,n*RAD*6);tip.visible=u>0&&u<.999;if(u>0)tip.position.copy(path.getPointAt(u));
+  /* mannelijke kern reist mee achter de top van de buis, gaat dan de eicel in */
+  const kIn=c01((T-5.0)/.7),kF=c01((T-5.7)/.6);
+  if(T<.8||T>=6.3){km.visible=false}else{km.visible=true;if(T<5.0)km.position.copy(u<.02?GP.clone().add(V(0,0,.07)):path.getPointAt(Math.max(0,u-.02)));else km.position.copy(Z.mic).lerp(kv.position,sm(kIn))}
+  km.scale.setScalar(1-.6*kF);kv.scale.setScalar(1+.5*sm(kF));
+  Z.e.material.color.copy(e0).lerp(e1,sm(kF));
+  const gz=sm(c01((T-6.4)/1.0));Z.o.scale.set(1+.22*gz,1.2*(1+.22*gz),.8*(1+.22*gz));Z.o.material.color.copy(c0).lerp(c1,gz*.7);Z.e.position.copy(Z.ep).setZ(Z.ep.z+.05*gz);kv.position.copy(Z.ep).add(V(0,-.01,.045+.05*gz));
+  st={u,T}}
+ vRun(0);
+ const cW=[V(0,.8,0),12*CM,V(.15,.15,1)],cZ=[Z.o.position.clone().add(V(-.12,-.12,0)),3.6*CM,V(.08,.1,1)];
+ w.procs={[TP]:{run:vRun,steps:()=>[
+  {a:0,b:1.2,cam:cW,x:['Na de bestuiving ligt er een stuifmeelkorrel op de plakkerige stempel. In de stuifmeelkorrel zit een mannelijke voortplantingscel.',t3()?'Na de bestuiving ligt er stuifmeel op de stempel. De stamper is in de lengte doorgesneden. Elke stuifmeelkorrel bevat mannelijke voortplantingscellen. We volgen één korrel.':'Na de bestuiving ligt er een stuifmeelkorrel op de stempel. De stamper is in de lengte doorgesneden. In de stuifmeelkorrel zit een mannelijke voortplantingscel.']},
+  {a:1.2,b:3.6,cam:cW,x:['Uit de stuifmeelkorrel groeit een lang buisje: de stuifmeelbuis. Het groeit door de stijl naar beneden.',t3()?'De stuifmeelkorrel ontkiemt: er groeit een stuifmeelbuis uit. Die groeit tussen de cellen van de stijl naar beneden, naar het vruchtbeginsel. De kern van de mannelijke voortplantingscel gaat mee, vlak achter de top van de buis.':'Uit de stuifmeelkorrel groeit een stuifmeelbuis. De buis groeit door de stijl naar beneden, naar het vruchtbeginsel. De mannelijke voortplantingscel gaat mee in de buis.']},
+  {a:3.6,b:5.0,cam:cZ,x:['De stuifmeelbuis groeit het vruchtbeginsel in, naar een '+zbN()+'. Daarin ligt de vrouwelijke voortplantingscel.',t3()?'In het vruchtbeginsel groeit de stuifmeelbuis naar een zaadbeginsel en door de kleine opening naar binnen, tot bij de eicel.':'In het vruchtbeginsel groeit de stuifmeelbuis naar een zaadbeginsel. Door een kleine opening komt de buis binnen bij de vrouwelijke voortplantingscel.']},
+  {a:5.0,b:6.4,cam:cZ,x:['De kern van de mannelijke voortplantingscel versmelt met de kern van de vrouwelijke voortplantingscel. Dit heet bevruchting.',t3()?'De kern van de mannelijke voortplantingscel versmelt met de kern van de eicel: bevruchting. Er is nu een bevruchte eicel. Voor elk zaadbeginsel is een eigen stuifmeelkorrel nodig.':'De kern van de mannelijke voortplantingscel versmelt met de kern van de vrouwelijke voortplantingscel: dat is bevruchting. Voor elk zaadbeginsel is een eigen stuifmeelkorrel nodig.']},
+  {a:6.4,b:7.6,cam:cZ,x:['Na de bevruchting groeit het '+zbN()+' uit tot een zaad. Het vruchtbeginsel groeit uit tot een vrucht.',t3()?'Uit de bevruchte eicel groeit een kiem. De beschermende lagen van het zaadbeginsel worden de zaadhuid: het zaadbeginsel wordt een zaad. De wand van het vruchtbeginsel wordt de vruchtwand.':'Na de bevruchting groeit het zaadbeginsel uit tot een zaad. Het vruchtbeginsel groeit uit tot een vrucht met zaden.']}],
+  dyn:T=>{const o=[],u=st.u;const near=T>=3.6;
+   o.push(lab(pk.position.clone().add(V(.12,.08,0)),'stuifmeelkorrel'));
+   if(!near){o.push(lab(V(-.55,3.72,.1),tw()===1?'stempel (plakkerig)':'stempel'));if(T>=1.2)o.push(lab(V(-.22,2.0,.05),'stijl'));o.push(lab(V(-.95,-.9,.5),'vruchtbeginsel'))}
+   if(T>=1.4&&u>.03&&!near)o.push(lab(path.getPointAt(Math.max(.02,u-.06)),'stuifmeelbuis'));
+   if(near){o.push(lab(Z.o.position.clone().add(V(.2,.15,.1)),zbN()));if(T<5.0)o.push(lab(path.getPointAt(.86),'stuifmeelbuis'))}
+   if(T>=4.4&&T<6.4){o.push(lab(Z.ep.clone().add(V(-.04,.03,.02)),t3()?'eicel':'vrouwelijke voortplantingscel'));if(km.visible&&T<5.6)o.push(lab(km.position,t3()?'mannelijke kern':'kern mannelijke cel'))}
+   if(T>=5.9&&T<6.4)o.push(lab(kv.position.clone().add(V(.02,-.04,0)),'bevruchting'));
+   if(T>=6.4)o.push(lab(Z.o.position.clone().add(V(-.1,-.25,.12)),'wordt een zaad'));
+   return o}}};
+ w.anchors={};w.focus={[TP]:[V(0,.8,0),12*CM]};w.view={[TP]:V(.15,.15,1)};
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG([['#f7d64a','stuifmeelkorrel'],['#f5e27a','stuifmeelbuis'],['#3b5bb5','kern mannelijke voortplantingscel'],['#d6609a',t3()?'eicel':'vrouwelijke voortplantingscel'],['#f3edc0',ok('zaadbeginsel')?'zaadbeginsel':'wordt een zaad'],['#a9bde0','holte']])});
+ Object.defineProperty(w,'legends',{get:()=>({[TP]:w.legend})});
+ return w}
+
+/* ---------- vrucht (peul), zaad (boon) en kieming (1 dec) ---------- */
+/* boonvorm (nier): s = schaal, zc = alles boven z=zc wordt platgedrukt (zc undefined: hele boon) */
+function beanGeo(s,zc,flip){const g=new THREE.SphereGeometry(1,48,32);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x0=p.getX(i),y0=p.getY(i);let z=p.getZ(i);if(zc!==undefined){if(!flip&&z>zc)z=zc;if(flip&&z<-zc)z=-zc}
+  const x=x0*1.0*s,y=y0*.62*s-.13*s*Math.exp(-Math.pow(x0/.3,2))*Math.max(0,y0);p.setXYZ(i,x,y,z*.48*s)}
+ g.computeVertexNormals();return g}
+
+function buildPeul(){const CM=MOB>1?MOB*1.5:1;const VR='vrucht',ZD='zaad';
+ const w=newWorld({minD:1.2,maxD:26*CM,defD:15*CM,home:[.2,1.25],has:[VR,ZD],keepFor:{[VR]:[ZD],[ZD]:[VR]}});const g=w.group;seed=231;
+ const tw=()=>tierOf(VR);const mat=(c,o)=>std(c,Object.assign({roughness:.55,bump:0},o||{}));const CUT=[new THREE.Plane(V(0,0,-1),0)];
+ /* peul langs de x-as, licht gebogen; bulten waar de zaden liggen */
+ const NB=5,UB=[...Array(NB)].map((_,i)=>.17+i*.165);const L=8;
+ const cen=u=>V(-L/2+L*u,.55*Math.sin(Math.PI*u)-.1,0);
+ const bump=u=>UB.reduce((a,b)=>a+Math.exp(-Math.pow((u-b)/.055,2)),0);
+ const rad=u=>{const r=Math.pow(Math.sin(Math.PI*Math.min(1,Math.max(0,u))),.45);return[.5*r*(1+.06*bump(u)),.34*r*(1+.22*bump(u))]};
+ const wallP=k=>(u,v)=>{const c=cen(u),[ry,rz]=rad(u),a=Math.PI*v;return c.add(V(0,ry*k*Math.cos(a),rz*k*Math.sin(a)))};
+ g.add(pickable(w,new THREE.Mesh(fSurf(wallP(1),(u,v)=>fMix('#4f8f32','#7fbf4f',.5+.4*Math.sin(Math.PI*u)),90,32),mat('#ffffff',{vertexColors:true,clippingPlanes:CUT,side:THREE.DoubleSide,roughness:.5,bump:.01})),VR));
+ g.add(pickable(w,new THREE.Mesh(fSurf(wallP(.88),()=>lin('#e3edc2'),90,32),mat('#ffffff',{vertexColors:true,clippingPlanes:CUT,side:THREE.DoubleSide,roughness:.8})),VR));
+ /* zaden (bonen) met steeltje naar de bovennaad */
+ const bm=mat('#e6d3a8',{roughness:.45}),bg=beanGeo(.42),sm2=mat('#cfe08f');const BP=[];
+ UB.forEach(u=>{const c=cen(u);const b=new THREE.Mesh(bg,bm);b.position.copy(c).add(V(0,-.06,-.02));b.rotation.z=.08*(u-.5);g.add(pickable(w,b,ZD));
+  const top=c.clone().add(V(0,rad(u)[0]*.86,0));g.add(pickable(w,fTube([top,top.clone().lerp(b.position,.5).add(V(.05,0,.03)),b.position.clone().add(V(0,.17,.05))],.025,sm2,8),VR));BP.push(b.position.clone())});
+ /* steel met restje van de kelk, en restje van de stijl aan de punt */
+ const gm=mat('#5f9e3f');g.add(pickable(w,fTube([V(-L/2-1.1,-.9,0),V(-L/2-.6,-.35,0),V(-L/2+.02,-.1,0)],.08,gm,12),VR));
+ for(let k=0;k<5;k++){const a=k*2*Math.PI/5;const P=(u,v)=>{const r=.1+.28*u;return V(-L/2-.25+.45*u,-.12+r*Math.cos(a+v*.45),r*Math.sin(a+v*.45))};g.add(pickable(w,new THREE.Mesh(fSurf(P,(u)=>fMix('#4a7f2c','#6ea845',u),6,4),mat('#ffffff',{vertexColors:true,side:THREE.DoubleSide})),VR))}
+ const tip=cen(1);g.add(pickable(w,fTube([tip.clone().add(V(-.05,0,0)),tip.clone().add(V(.35,.1,0)),tip.clone().add(V(.55,.38,0))],.04,mat('#8aa850'),10),VR));
+ const sel=()=>S.topic===ZD;
+ w.anchors={};
+ w.extra=[{p:wallP(1)(.42,.62).setZ(-.05),x:()=>tw()===1?'vruchtwand (peul)':'vruchtwand',t:VR,when:()=>!sel()},
+  {p:BP[2].clone().add(V(0,-.05,.25)),x:'zaad (boon) ›',t:ZD,when:()=>!sel(),lnk:1},
+  {p:BP[3].clone().add(V(.05,.22,.08)),x:'steeltje',t:VR,when:()=>!sel(),min:2},
+  {p:tip.clone().add(V(.5,.36,0)),x:'restje van de stijl',t:VR,when:()=>!sel(),min:2},
+  {p:V(-L/2-.05,-.1,.32),x:'restje van de kelk',t:VR,when:()=>!sel(),min:2},
+  {p:BP[1].clone().add(V(0,0,.25)),x:'zaad',t:ZD,only:1}];
+ w.focus={[VR]:[V(0,.1,0),19*CM],[ZD]:[BP[1].clone().setZ(0),3.4*CM]};w.view={[VR]:V(.1,.55,1),[ZD]:V(.1,.2,1)};
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG([['#6fae45','vruchtwand (peul)'],['#e6d3a8','zaad (boon)'],['#cfe08f','steeltje']])});
+ return w}
+
+function buildZaad(){const CM=MOB>1?MOB*1.5:1;const ZD='zaad';
+ const w=newWorld({minD:1.4,maxD:20*CM,defD:9*CM,home:[.15,1.2],has:[ZD]});const g=w.group;seed=241;
+ const tz=()=>tierOf(ZD);const mat=(c,o)=>std(c,Object.assign({roughness:.6,bump:0},o||{}));
+ const S0=2.2;/* lengte van de boon */
+ const lobM=mat('#f1e4b8',{roughness:.65,bump:.012}),huidM=mat('#8a4b32',{roughness:.4});
+ /* onderste zaadlob met zaadhuid, plat vlak naar de kijker */
+ g.add(pickable(w,new THREE.Mesh(beanGeo(S0,0),lobM),ZD));
+ const hd=new THREE.Mesh(beanGeo(S0*1.04,-.02),huidM);g.add(pickable(w,hd,ZD));
+ /* bovenste zaadlob opengeklapt (scharnier langs de bovenrand), zaadhuid eraf */
+ const HY=S0*.47;const UP=new THREE.Group();UP.position.set(0,HY,0);UP.rotation.x=Math.PI*.9;g.add(UP);
+ const ul=new THREE.Mesh(beanGeo(S0,0,true),lobM);ul.position.y=-HY;UP.add(pickable(w,ul,ZD));
+ /* navel */
+ const nv=new THREE.Mesh(new THREE.SphereGeometry(.16,16,10),mat('#f4efe2',{roughness:.5}));nv.scale.set(1.6,.5,.7);nv.position.set(0,S0*.47,-.42);g.add(pickable(w,nv,ZD));
+ /* kiem op de onderste zaadlob: kiemwortel, kiemstengel, eerste blaadjes */
+ const km=mat('#f6f0d4',{roughness:.5}),bl=mat('#d9df8f',{roughness:.5});const Z0=.05;
+ g.add(pickable(w,fTube([V(.35,.85,Z0),V(0,.89,Z0),V(-.45,.83,Z0)],.13,km,16),ZD));
+ const kw=new THREE.Mesh(new THREE.ConeGeometry(.13,.5,14),km);kw.position.set(-.68,.77,Z0);kw.rotation.z=Math.PI/2+.25;g.add(pickable(w,kw,ZD));
+ [[.62,.8,-.25],[.66,.62,-.55]].forEach(([x,y,a])=>{const P=(u,v)=>V(.38+u*.75*Math.cos(a)-v*.13*Math.sin(Math.PI*u)*Math.sin(a),.85+u*.75*Math.sin(a)+v*.13*Math.sin(Math.PI*u)*Math.cos(a),Z0+.02+.02*(1-v*v));g.add(pickable(w,new THREE.Mesh(fSurf(P,(u)=>fMix('#e3e59a','#b9cf6a',u),10,6),mat('#ffffff',{vertexColors:true,side:THREE.DoubleSide})),ZD))});
+ const upP=p=>p.clone().sub(V(0,HY,0)).applyAxisAngle(V(1,0,0),UP.rotation.x).add(V(0,HY,0));
+ w.anchors={};
+ w.extra=[{p:V(-.9,-.6,.05),x:()=>tz()===1?'zaadlob (voedsel voor de kiem)':'zaadlob (reservevoedsel)',t:ZD},
+  {p:upP(V(.6,-.4,-.05)),x:'tweede zaadlob',t:ZD,min:2},
+  {p:V(1.95,-.75,-.05),x:'zaadhuid',t:ZD},
+  {p:V(-.05,.89,.18),x:()=>tz()===1?'kiem (wordt de nieuwe plant)':'kiem',t:ZD,max:1},
+  {p:V(-.78,.75,.1),x:'kiemwortel',t:ZD,min:2},
+  {p:V(.05,.89,.18),x:'kiemstengel',t:ZD,min:2},
+  {p:V(1.05,.35,.1),x:'eerste blaadjes',t:ZD,min:2},
+  {p:nv.position.clone().add(V(0,.08,0)),x:'navel (hier zat het steeltje)',t:ZD,min:3}];
+ w.focus={[ZD]:[V(0,.55,0),9*CM]};w.view={[ZD]:V(.05,.45,1)};
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG(tz()===1?[['#8a4b32','zaadhuid'],['#f1e4b8','zaadlobben'],['#f6f0d4','kiem']]:[['#8a4b32','zaadhuid'],['#f1e4b8','zaadlobben (reservevoedsel)'],['#f6f0d4','kiemwortel en kiemstengel'],['#d9df8f','eerste blaadjes']])});
+ return w}
+
+function buildKieming(){const CM=MOB>1?MOB*1.5:1;const TP='kieming';
+ const w=newWorld({minD:2,maxD:30*CM,defD:13*CM,home:[.2,1.3],has:[TP],noIso:[TP]});const g=w.group;seed=251;
+ const tw=()=>tierOf(TP),t3=()=>tw()>=3;const mat=(c,o)=>std(c,Object.assign({roughness:.6,bump:0},o||{}));
+ /* grond (doorsnede, zoals achter glas) */
+ const soil=new THREE.Mesh(new THREE.BoxGeometry(6.4,4.4,2.2),mat('#5a3d24',{roughness:1,bump:.05}));soil.position.set(0,-2.2,-1.15);g.add(pickable(w,soil,TP));
+ const stM=mat('#7a6048',{roughness:.9});for(let i=0;i<40;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.04+rnd()*.07,8,6),stM);s.position.set(-3.1+rnd()*6.2,-4.3+rnd()*4.2,-.02+rnd()*.03);s.scale.z=.4;g.add(pickable(w,s,TP))}
+ const ZP=.3,BS=V(0,-1.35,ZP);/* plek van het zaad */
+ /* hele boon (zaadhuid) en later het restje zaadhuid */
+ const huidM=mat('#8a4b32',{roughness:.4});const bean=fHold(pickable(w,new THREE.Mesh(beanGeo(.62),huidM),TP));bean.position.copy(BS);g.add(bean);
+ const rest=fHold(pickable(w,new THREE.Mesh(beanGeo(.62,-.1),mat('#6e3a26',{roughness:.6})),TP));rest.position.copy(BS).add(V(.35,-.12,-.05));rest.rotation.z=.5;rest.visible=false;g.add(rest);
+ /* water */
+ const wm=mat('#5fb7e8',{roughness:.2});const WD=[...Array(10)].map((_,i)=>{const m=fHold(pickable(w,new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),wm),TP));m.visible=false;g.add(m);const a=i/10*6.283;m.from=BS.clone().add(V(Math.cos(a)*1.3,Math.sin(a)*1.0,0));return m});
+ /* kiemwortel en zijwortels (groeien via drawRange) */
+ const rm=mat('#f1ead6',{roughness:.55});const grow=(pts,r,seg)=>{const c=new THREE.CatmullRomCurve3(pts);const ge=new THREE.TubeGeometry(c,seg,r,8,false);const m=new THREE.Mesh(ge,rm);g.add(pickable(w,m,TP));ge.setDrawRange(0,0);return{c,ge,seg,set(u){ge.setDrawRange(0,Math.round(c01(u)*seg)*48)}}};
+ const RT=grow([BS.clone().add(V(-.15,-.1,0)),V(-.25,-1.8,ZP),V(-.1,-2.6,ZP),V(-.2,-3.5,ZP),V(-.1,-4.1,ZP)],.06,80);
+ const ZW=[[.35,1],[.5,-1],[.65,1],[.78,-1]].map(([u,s])=>{const o=RT.c.getPointAt(u);return{u,r:grow([o,o.clone().add(V(s*.35,-.15,0)),o.clone().add(V(s*.75,-.45,0)),o.clone().add(V(s*.95,-.85,0))],.03,30)}});
+ /* kiemstengel (wordt elke stap opnieuw gemaakt) */
+ const stM2=mat('#c9dc8a',{roughness:.5});let stem=null;
+ /* zaadlobben en eerste blaadjes aan de top van de stengel */
+ const CG=new THREE.Group();g.add(CG);const lobM=mat('#efe3b8',{roughness:.55});const LB=[-1,1].map(s=>{const p=new THREE.Group();const m=new THREE.Mesh(beanGeo(.72,0,s>0),lobM);m.rotation.y=Math.PI/2;m.rotation.z=Math.PI/2;m.position.set(s*.02,.66,0);p.add(pickable(w,m,TP));CG.add(p);return p});
+ const lfM=mat('#5fae3f',{roughness:.5,side:THREE.DoubleSide});const LF=[-1,1].map(s=>{const p=new THREE.Group();const P=(u,v)=>{const wd=.26*Math.sin(Math.PI*Math.pow(u,.8));return V(s*(u*.85),u*.35+.3*u*(1-u)+v*wd,.08*(1-v*v)*wd)};const m=new THREE.Mesh(fSurf(P,(u)=>fMix('#9ccf5a','#4f9a32',u),10,6),mat('#ffffff',{vertexColors:true,side:THREE.DoubleSide}));p.add(pickable(w,m,TP));p.position.y=.95;CG.add(p);return p});
+ const huL=lin('#efe3b8'),grL=lin('#a9c35c');
+ const st={};
+ function kRun(T){T=Math.max(0,T||0);
+  const sw=1+.22*seg(T,1.2,2.4);bean.scale.setScalar(sw);bean.visible=T<3.8;rest.visible=T>=3.8;
+  WD.forEach((m,i)=>{const t0=1.2+i*.09,u=c01((T-t0)/.6);m.visible=T>=t0&&u<1;m.position.copy(m.from).lerp(BS,sm(u))});
+  RT.set(T<2.4?0:T<3.8?.45*seg(T,2.4,3.8):.45+.55*seg(T,3.8,7.0));
+  ZW.forEach((z,i)=>z.r.set(seg(T,4.2+i*.3,6.4+i*.15)));
+  /* stengel: eerst een boog (haak), daarna recht */
+  const up=seg(T,3.8,5.4),Y=-1.3+2.45*up+.7*seg(T,5.4,7.0),h=T<5.4?1:1-seg(T,5.4,6.3);
+  if(stem){g.remove(stem);stem.geometry.dispose();w.picks.splice(w.picks.indexOf(stem),1);stem=null}
+  let E=BS.clone(),tg=V(0,1,0);
+  if(T>3.8){const P0=BS.clone().add(V(-.1,.05,0)),Sx=V(0,Math.max(P0.y+.2,Y),ZP);E=Sx.clone().add(V(h*.42,.38*(1-h)-.3*h,0));
+   const pts=[P0,P0.clone().lerp(Sx,.5).add(V(.05,0,0)),Sx,Sx.clone().add(V(h*.25,.2*(1-h)+.12*h,0)),E];const cu=new THREE.CatmullRomCurve3(pts);
+   stem=new THREE.Mesh(new THREE.TubeGeometry(cu,40,.075,8,false),stM2);g.add(pickable(w,stem,TP));tg=cu.getTangentAt(1)}
+  CG.visible=T>=3.8;CG.position.copy(E);CG.quaternion.setFromUnitVectors(V(0,1,0),tg.normalize());
+  const op=seg(T,5.4,6.4),shr=1-.3*seg(T,6.0,7.0);LB.forEach((p,i)=>{p.rotation.z=(i?-1:1)*(.05+.75*op);p.scale.setScalar(shr)});
+  LB.forEach(p=>p.children[0].material.color.copy(huL).lerp(grL,seg(T,5.0,6.4)));
+  const lg=seg(T,5.6,7.0);LF.forEach((p,i)=>{p.visible=T>=5.4;p.scale.setScalar(.15+.85*lg);p.rotation.z=(i?-1:1)*(-.2+.6*lg)});
+  st.E=E}
+ kRun(0);
+ /* fHold-onderdelen in CG zijn groepen; zichtbaarheid van CG en LF wordt hier gezet (groepen) */
+ w.procs={[TP]:{run:kRun,steps:()=>[
+  {a:0,b:1.2,x:['Een zaad (boon) ligt in de grond. Het is droog en rust. Voor kieming zijn water, zuurstof en de juiste temperatuur nodig.',t3()?'Een droog zaad is in rust: er gebeurt bijna niets. Voor kieming zijn water, zuurstof (lucht in de grond) en een geschikte temperatuur nodig. Licht is voor de kieming meestal niet nodig.':'Een zaad (boon) ligt in de grond. Een droog zaad rust. Om te kiemen zijn water, zuurstof en een geschikte temperatuur nodig. Licht is niet nodig.']},
+  {a:1.2,b:2.4,x:['Het zaad neemt water op uit de grond en zwelt op.',t3()?'Het zaad neemt water op en zwelt. Door het water komen de stofwisseling en de celademhaling op gang; daarvoor is zuurstof nodig. Het reservevoedsel in de zaadlobben wordt afgebroken.':'Het zaad neemt water op en zwelt op. Nu komt de groei op gang. De kiem gebruikt het reservevoedsel uit de zaadlobben.']},
+  {a:2.4,b:3.8,x:['De zaadhuid scheurt. Eerst groeit de kiemwortel naar beneden de grond in.',t3()?'De zaadhuid scheurt open en de kiemwortel groeit als eerste naar beneden. Zo zit het kiemplantje vast en kan het water opnemen.':'De zaadhuid scheurt open. De kiemwortel groeit als eerste naar beneden. Zo zit het plantje vast en kan het water opnemen.']},
+  {a:3.8,b:5.4,x:['De kiemstengel groeit omhoog in een boog. Hij trekt de zaadlobben mee boven de grond.',t3()?'De kiemstengel strekt zich in een haakvorm omhoog en trekt de zaadlobben boven de grond (bij de boon). De haak beschermt de top tegen beschadiging door de grond. Er groeien zijwortels.':'De kiemstengel groeit in een boog omhoog en trekt de zaadlobben boven de grond. Ondertussen groeien er zijwortels aan de kiemwortel.']},
+  {a:5.4,b:7.0,x:['De stengel wordt recht. De eerste blaadjes vouwen open en worden groen. De zaadlobben worden kleiner: het voedsel is op. Nu is het een kiemplant.',t3()?'In het licht strekt de stengel zich; de eerste blaadjes ontvouwen en maken bladgroen aan. Vanaf nu maakt het kiemplantje zelf glucose door fotosynthese. De zaadlobben schrompelen: hun reservevoedsel is opgebruikt. De zaadhuid blijft achter in de grond.':'De stengel wordt recht. De eerste blaadjes vouwen open en worden groen: nu kan het plantje zelf voedsel maken met licht (fotosynthese). De zaadlobben worden kleiner, want het reservevoedsel is op. De zaadhuid blijft in de grond achter.']}],
+  dyn:T=>{const o=[];o.push(lab(V(-2.6,-.45,.05),'grond'));
+   if(T<3.8){o.push(lab(BS.clone().add(V(.55,.3,.1)),'zaad (boon)'));if(T>=1.2&&T<2.4)o.push(lab(BS.clone().add(V(-1.2,.6,0)),'water'))}
+   if(T>=2.6)o.push(lab(RT.c.getPointAt(Math.min(.5,.2+.3*seg(T,2.4,3.8))),'kiemwortel'));
+   if(T>=4.8)o.push(lab(ZW[2].r.c.getPointAt(.7),'zijwortel'));
+   if(T>=3.8){o.push(lab(st.E.clone().add(V(.35,.25,.1)),'zaadlobben'));if(T>=4.4)o.push(lab(V(.05,Math.min(st.E.y-.6,-.2),ZP+.05),'kiemstengel'));o.push(lab(rest.position.clone().add(V(.25,-.1,.1)),'zaadhuid'))}
+   if(T>=5.9)o.push(lab(st.E.clone().add(V(-.1,.75,.1)),'eerste blaadjes'));
+   if(T>=6.6)o.push(lab(st.E.clone().add(V(1.2,.1,.1)),'kiemplant'));
+   return o}}};
+ w.anchors={};w.focus={[TP]:[V(0,-.6,0),14.5*CM]};w.view={[TP]:V(.18,.12,1)};
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG([['#8a4b32','zaadhuid'],['#efe3b8','zaadlobben'],['#f1ead6','kiemwortel en zijwortels'],['#c9dc8a','kiemstengel'],['#5fae3f','eerste blaadjes'],['#5fb7e8','water'],['#5a3d24','grond']])});
+ Object.defineProperty(w,'legends',{get:()=>({[TP]:w.legend})});
+ return w}
+
+/* ---------- indeling van organismen: modellen en één algemene 3D-wereld voor alle groepen (1 dec) ---------- */
+/* TAXM: modellen per naam. Voorlopige modellen in code; later te vervangen door een GLB-bestand: TAXM.vogel='modellen/vogel.glb'. */
+const tE=(m,p,s,r)=>{const e=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),m);e.position.set(...p);e.scale.set(...s);if(r)e.rotation.set(...r);return e};
+const tLimb=(m,a,b,r1,r2)=>{a=V(...a);b=V(...b);const d=b.clone().sub(a),L=d.length();const c=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,L,20),m);c.position.copy(a).add(b).multiplyScalar(.5);c.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return c};
+const tTube=(m,pts,r,n)=>fTube(pts.map(p=>V(...p)),r,m,n||24);
+const TAXM={
+ bacStaaf:M=>{const G=new THREE.Group(),m=M('#6fd3c3',{roughness:.35,transparent:true,opacity:.92});G.add(tE(m,[0,0,0],[1,.36,.36]));for(let i=0;i<3;i++)G.add(tTube(M('#a7e6dc'),[[-.95,(i-1)*.15,0],[-1.4,(i-1)*.3+.15,.1],[-1.8,(i-1)*.25-.1,-.1],[-2.3,(i-1)*.35+.1,0]],.025,20));G.add(tE(M('#2f8f86'),[.1,0,0],[.5,.14,.14]));return G},
+ bacBol:M=>{const G=new THREE.Group(),m=M('#8fb7e8',{roughness:.35});for(let i=0;i<7;i++){const a=i*.55;G.add(tE(m,[Math.cos(a)*i*.12-.4,i*.42,Math.sin(a)*.2],[.3,.3,.3]))}return G},
+ bacSpiraal:M=>{const pts=[];for(let i=0;i<=60;i++){const t=i/60;pts.push([t*2.6-1.3,.22*Math.cos(t*Math.PI*6),.22*Math.sin(t*Math.PI*6)])}const G=new THREE.Group();G.add(tTube(M('#c08fe0',{roughness:.35}),pts,.11,120));return G},
+ paddenstoel:M=>{const G=new THREE.Group();G.add(fLathe([[.22,0],[.2,.6],[.17,1.2],[.2,1.5],[.001,1.52]],M('#f3ede0'),24));G.add(fLathe([[.45,1.0],[.43,1.03],[.001,1.03]],M('#f6f0dc'),24));
+  G.add(fLathe([[.001,1.42],[.85,1.45],[.95,1.55],[.85,1.85],[.55,2.08],[.001,2.15]],M('#d33a2c',{roughness:.4}),36));G.add(fLathe([[.12,1.44],[.86,1.47],[.001,1.47]],M('#efe3c4'),36));
+  const wm=M('#fbf6ea');for(let i=0;i<14;i++){const a=i*2.4,r=.25+.6*((i*37%10)/10);const y=2.12-r*r*.6;G.add(tE(wm,[Math.cos(a)*r,y,Math.sin(a)*r],[.07,.03,.07]))}return G},
+ broodschimmel:M=>{const G=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(2.2,.4,1.8),M('#e8cf98',{roughness:.9}));G.add(b);const k=new THREE.Mesh(new THREE.BoxGeometry(2.3,.38,1.9),M('#a8682f',{roughness:.9}));k.position.y=-.03;G.add(k);
+  const hm=M('#f4f4ee',{roughness:.6});for(let i=0;i<22;i++){const x=-.8+(i*0.37%1.6),z=-.6+(i*0.53%1.2);const h=.25+(i%5)*.07;G.add(tTube(hm,[[x,.2,z],[x+.04,.2+h*.5,z+.03],[x,.2+h,z]],.012,6));G.add(tE(M(i%3?'#2a2a2a':'#4a5a3a'),[x,.22+h,z],[.05,.05,.05]))}
+  for(let i=0;i<10;i++){const x=-.9+i*.2;G.add(tTube(hm,[[x,.21,-.7],[x+.1,.22,-.2],[x-.05,.21,.3],[x+.08,.22,.7]],.008,10))}return G},
+ gist:M=>{const G=new THREE.Group(),m=M('#efd9a0',{roughness:.45});[[0,0,0,1],[.75,.35,.1,.8],[-.6,.55,-.1,.85],[.2,1,0,.6],[1.25,.75,.05,.4]].forEach(([x,y,z,s])=>G.add(tE(m,[x,y,z],[.42*s,.32*s,.32*s],[0,0,x*.6])));return G},
+ bloemplant:(M,w,t)=>{const G=new THREE.Group();miniBloem(w,G,V(0,4.4,0),t,M);const lm=M('#5f9e3f',{side:THREE.DoubleSide});[[1,.9],[-1,1.9]].forEach(([s,y])=>{const P=(u,v)=>V(s*(.1+u*1.3),y+u*.6-u*u*.4,v*.32*Math.sin(Math.PI*u));G.add(new THREE.Mesh(fSurf(P,()=>lin('#5f9e3f'),10,4),M('#ffffff',{vertexColors:true,side:THREE.DoubleSide})))});return G},
+ varen:M=>{const G=new THREE.Group(),sm=M('#3f7f2a'),pm=M('#5fae3f',{side:THREE.DoubleSide});for(let f=0;f<5;f++){const a=f/5*6.283,ca=Math.cos(a),sa=Math.sin(a);const pts=[];for(let i=0;i<=8;i++){const u=i/8;pts.push(V(ca*u*1.6,u*2.2-u*u*1.0,sa*u*1.6))}G.add(fTube(pts,.03,sm,16));
+   for(let i=1;i<9;i++){const u=i/10,p=V(ca*u*1.6,u*2.2-u*u*1.0,sa*u*1.6),L=.42*(1-u*.8);[-1,1].forEach(s=>{const e=tE(pm,[p.x-sa*s*L*.5,p.y,p.z+ca*s*L*.5],[L*.55,.02,.08]);e.rotation.y=-a+(s>0?Math.PI/2:-Math.PI/2);G.add(e)})}}
+  const cu=[];for(let i=0;i<=30;i++){const t=i/30,r=.35*(1-t*.8);cu.push(V(.1,.9+t*.4+r*Math.sin(t*9),r*Math.cos(t*9)))}G.add(fTube(cu,.035,sm,40));return G},
+ mos:M=>{const G=new THREE.Group();G.add(tE(M('#6a4a2a',{roughness:1}),[0,0,0],[1.3,.25,1.1]));const lm=M('#4f9a32',{roughness:.8}),sm=M('#8a6a3a');for(let i=0;i<70;i++){const a=i*2.4,r=Math.sqrt(i/70)*1.1;const x=Math.cos(a)*r,z=Math.sin(a)*r*.85,y=.2-r*r*.12;G.add(tTube(lm,[[x,y,z],[x*1.03,y+.18,z*1.03],[x*1.06,y+.32,z]],.04,4));G.add(tE(lm,[x*1.06,y+.34,z],[.07,.06,.07]))}
+  for(let i=0;i<6;i++){const a=i*1.1,x=Math.cos(a)*.5,z=Math.sin(a)*.4;G.add(tTube(sm,[[x,.3,z],[x+.05,.8,z],[x+.12,1.2,z]],.012,8));G.add(tE(M('#9a6a2a'),[x+.14,1.27,z],[.05,.1,.05],[0,0,-.4]))}return G},
+ zoogdier:M=>{const G=new THREE.Group(),f=M('#b08a63',{roughness:.85,bump:.03}),d=M('#6e5236');G.add(tE(f,[0,1.1,0],[.95,.42,.4]));G.add(tE(f,[.95,1.45,0],[.3,.27,.26]));G.add(tE(f,[1.22,1.38,0],[.16,.12,.13]));G.add(tE(d,[1.37,1.4,0],[.04,.04,.05]));
+  [-1,1].forEach(s=>{G.add(tE(d,[1.12,1.52,s*.13],[.035,.035,.035]));const e=new THREE.Mesh(new THREE.ConeGeometry(.1,.22,12),f);e.position.set(.88,1.75,s*.14);G.add(e)});
+  [[.6,.18],[.6,-.18],[-.6,.18],[-.6,-.18]].forEach(([x,z])=>{G.add(tLimb(f,[x,1.0,z],[x+.05,.35,z],.12,.09));G.add(tLimb(f,[x+.05,.35,z],[x+.02,.03,z],.09,.07));G.add(tE(d,[x+.07,.03,z],[.1,.05,.08]))});
+  G.add(tTube(f,[[-.9,1.2,0],[-1.3,1.25,0],[-1.6,1.5,0],[-1.7,1.85,.05]],.06,16));return G},
+ vogel:M=>{const G=new THREE.Group(),b=M('#5a7fc0',{roughness:.6,bump:.03}),br=M('#e9b87a'),bk=M('#f0a030',{roughness:.4});G.add(tE(b,[0,1,0],[.55,.42,.38],[0,0,.25]));G.add(tE(br,[.2,.88,0],[.38,.3,.3],[0,0,.25]));G.add(tE(b,[.55,1.4,0],[.26,.25,.24]));
+  const k=new THREE.Mesh(new THREE.ConeGeometry(.07,.3,12),bk);k.position.set(.84,1.38,0);k.rotation.z=-Math.PI/2;G.add(k);[-1,1].forEach(s=>{G.add(tE(M('#111111'),[.68,1.47,s*.15],[.04,.04,.03]));G.add(tE(b,[-.05,1.08,s*.36],[.5,.12,.2],[s*.2,0,.35]));G.add(tLimb(bk,[.05,.62,s*.12],[.08,.05,s*.13],.03,.025))});
+  const tl=tE(M('#3f5f9a'),[-.65,1.15,0],[.4,.06,.18],[0,0,.45]);G.add(tl);return G},
+ reptiel:M=>{const G=new THREE.Group(),s=M('#6b8f3a',{roughness:.55,bump:.06}),bl=M('#a9b86a');G.add(tE(s,[0,.35,0],[.85,.2,.3]));G.add(tE(bl,[0,.27,0],[.75,.13,.24]));G.add(tE(s,[.95,.42,0],[.32,.15,.2]));G.add(tE(M('#111'),[1.08,.48,.12],[.03,.03,.03]));G.add(tE(M('#111'),[1.08,.48,-.12],[.03,.03,.03]));
+  for(let i=0;i<8;i++){const u=i/8;G.add(tE(s,[-.8-u*1.6,.3-u*.15,Math.sin(u*3)*.25],[.22*(1-u*.8)+.03,.13*(1-u*.7),.15*(1-u*.8)+.02]))}
+  [[.45,1],[.45,-1],[-.5,1],[-.5,-1]].forEach(([x,z])=>{G.add(tLimb(s,[x,.33,z*.2],[x+.05,.3,z*.55],.07,.06));G.add(tLimb(s,[x+.05,.3,z*.55],[x+.12,.02,z*.62],.06,.045))});return G},
+ amfibie:M=>{const G=new THREE.Group(),g=M('#4fae5a',{roughness:.3}),y=M('#e4dc7a',{roughness:.4});G.add(tE(g,[0,.45,0],[.6,.32,.48],[0,0,.25]));G.add(tE(y,[.1,.32,0],[.5,.2,.4],[0,0,.2]));G.add(tE(g,[.52,.6,0],[.3,.2,.36]));
+  [-1,1].forEach(s=>{G.add(tE(g,[.55,.8,s*.2],[.11,.11,.11]));G.add(tE(M('#1a1a1a'),[.6,.84,s*.24],[.07,.07,.06]));G.add(tE(g,[-.35,.35,s*.45],[.42,.16,.14],[0,s*.3,.2]));G.add(tE(g,[-.05,.1,s*.62],[.35,.05,.16],[0,s*-.4,0]));G.add(tLimb(g,[.35,.35,s*.3],[.55,.03,s*.42],.07,.05))});return G},
+ vis:M=>{const G=new THREE.Group(),o=M('#d98a3a',{roughness:.35,bump:.04}),fn=M('#e8a860',{side:THREE.DoubleSide,transparent:true,opacity:.85});G.add(tE(o,[0,1,0],[1,.45,.22]));G.add(tE(M('#f3d9b0'),[.1,.86,0],[.8,.25,.18]));
+  const fin=pts=>{const s=new THREE.Shape();s.moveTo(...pts[0]);pts.slice(1).forEach(p=>s.lineTo(...p));return new THREE.Mesh(new THREE.ShapeGeometry(s),fn)};G.add(fin([[-.9,1],[-1.6,1.45],[-1.45,1],[-1.6,.55]]));G.add(fin([[-.3,1.4],[.2,1.75],[.4,1.4]]));G.add(fin([[-.2,.62],[.1,.35],[.25,.62]]));
+  [-1,1].forEach(s=>{G.add(tE(M('#111'),[.72,1.1,s*.15],[.06,.06,.03]));const p=fin([[.35,.9],[.05,.7],[.1,.95]]);p.position.z=s*.2;G.add(p);G.add(tTube(M('#b06a2a'),[[.45,1.3,s*.17],[.5,1,s*.2],[.45,.75,s*.17]],.015,10))});return G},
+ insect:M=>{const I=miniInsect(M);I.position.y=.45;const G=new THREE.Group();G.add(I);I.flap(0,false);return G},
+ slak:M=>{const G=new THREE.Group(),sh=M('#b5793a',{roughness:.45}),bd=M('#c9b08a',{roughness:.3});G.add(tE(bd,[0,.15,0],[1.1,.17,.32]));G.add(tE(bd,[.95,.35,0],[.22,.22,.2]));
+  [-1,1].forEach(s=>{G.add(tTube(bd,[[1.05,.5,s*.06],[1.15,.8,s*.12],[1.2,1.0,s*.16]],.025,8));G.add(tE(M('#3a2a1a'),[1.2,1.02,s*.16],[.04,.04,.04]))});
+  for(let i=0;i<46;i++){const t=i/45,a=t*Math.PI*5.2,r=.75*Math.exp(-t*1.25);G.add(tE(i%4?sh:M('#8a5528'),[-.1+r*Math.cos(a),.85+r*Math.sin(a),-.05+t*.3],[.36*Math.exp(-t*1.4)+.04,.36*Math.exp(-t*1.4)+.04,.3*Math.exp(-t*1.2)+.04]))}return G},
+ zeester:M=>{const G=new THREE.Group(),o=M('#e0663a',{roughness:.6,bump:.08});G.add(tE(o,[0,.12,0],[.32,.12,.32]));for(let k=0;k<5;k++){const a=k*2*Math.PI/5;const e=tE(o,[Math.cos(a)*.6,.1,Math.sin(a)*.6],[.62,.09,.17]);e.rotation.y=-a;G.add(e);for(let i=1;i<5;i++)G.add(tE(M('#f2a070'),[Math.cos(a)*(.2+i*.22),.19-i*.015,Math.sin(a)*(.2+i*.22)],[.035,.03,.035]))}return G},
+ kwal:M=>{const G=new THREE.Group(),bm=M('#e7a3e0',{roughness:.2,transparent:true,opacity:.6,side:THREE.DoubleSide,depthWrite:false});G.add(fLathe([[.001,2.2],[.5,2.15],[.85,1.95],[1.0,1.6],[.95,1.45],[.7,1.55],[.001,1.6]],bm,40));G.add(fLathe([[.001,1.95],[.35,1.9],[.45,1.7],[.001,1.72]],M('#d070c0',{roughness:.4}),24));
+  const tm=M('#f0c0ea',{transparent:true,opacity:.8});for(let i=0;i<12;i++){const a=i/12*6.283;const pts=[];for(let j=0;j<=6;j++){const u=j/6;pts.push([Math.cos(a)*(.9-u*.2)+.08*Math.sin(u*8+i),1.48-u*1.4,Math.sin(a)*(.9-u*.2)])}G.add(tTube(tm,pts,.012,16))}
+  for(let i=0;i<4;i++){const a=i/4*6.283+.4;G.add(tTube(M('#d070c0'),[[Math.cos(a)*.15,1.6,Math.sin(a)*.15],[Math.cos(a)*.25,1.1,Math.sin(a)*.25],[Math.cos(a)*.15,.6,Math.sin(a)*.2]],.05,12))}return G},
+ spons:M=>{const G=new THREE.Group(),m=M('#e8c24a',{roughness:.95,bump:.1,side:THREE.DoubleSide});G.add(fLathe([[.5,0],[.7,.4],[.78,1.2],[.7,1.9],[.62,2.1],[.48,2.1],[.52,1.8],[.55,1.0],[.4,.3],[.001,.25]],m,36));
+  const hm=M('#8a6a1a');for(let i=0;i<40;i++){const y=.3+(i%10)*.17,a=i*2.4;const r=.62+.12*Math.sin(Math.PI*y/2.1);G.add(tE(hm,[Math.cos(a)*r,y,Math.sin(a)*r],[.05,.05,.05]))}return G},
+ worm:M=>{const G=new THREE.Group(),m=M('#c97a7a',{roughness:.35}),c=M('#a85a5a',{roughness:.35});for(let i=0;i<40;i++){const t=i/39;const x=-1.8+t*3.6,y=.18+.12*Math.sin(t*9),z=.35*Math.sin(t*5);const r=.13*(t<.05||t>.95?.75:1);G.add(tE(i>=10&&i<=14?c:m,[x,y,z],[.1,r,r]))}return G},
+ /* mens: figuur in de stijl van een anatomisch model (hoogte 6) */
+ mens:M=>{const G=new THREE.Group(),s=M('#d9b59a',{roughness:.55,bump:.012});const tor=fLathe([[.001,2.75],[.5,2.8],[.62,3.05],[.6,3.4],[.52,3.75],[.6,4.15],[.7,4.45],[.62,4.7],[.35,4.85],[.16,4.9],[.001,4.92]],s,40);tor.scale.z=.62;G.add(tor);
+  G.add(tLimb(s,[0,4.8,0],[0,5.15,0],.15,.13));G.add(tE(s,[0,5.47,.02],[.31,.4,.35]));G.add(tE(s,[0,5.28,.12],[.2,.15,.22]));[-1,1].forEach(k=>G.add(tE(s,[k*.31,5.45,0],[.05,.1,.07])));
+  [-1,1].forEach(k=>{const sh=[k*.7,4.55,0],el=[k*.86,3.45,.05],wr=[k*.93,2.5,.12];G.add(tE(s,sh,[.2,.2,.2]));G.add(tLimb(s,sh,el,.16,.11));G.add(tE(s,el,[.11,.11,.11]));G.add(tLimb(s,el,wr,.11,.075));G.add(tE(s,[k*.95,2.27,.14],[.08,.2,.06]));
+   const hp=[k*.3,2.85,0],kn=[k*.33,1.55,.02],an=[k*.3,.22,-.02];G.add(tE(s,hp,[.26,.26,.26]));G.add(tLimb(s,hp,kn,.25,.15));G.add(tE(s,kn,[.15,.15,.15]));G.add(tLimb(s,kn,an,.14,.08));G.add(tE(s,[k*.3,.08,.12],[.11,.08,.26]))});
+  G.add(tE(s,[0,2.82,0],[.55,.3,.35]));return G}};
+/* model ophalen (code of GLB) en passend maken (grootste maat = size, onderkant op y=0) */
+function taxModel(key,M,w,t){const f=TAXM[key];let G;if(typeof f==='function')G=f(M,w,t);else{G=new THREE.Group();G.add(tE(M('#7c8fa3'),[0,.5,0],[.5,.5,.5]));if(typeof f==='string'&&THREE.GLTFLoader)new THREE.GLTFLoader().load(f,r=>{G.clear();G.add(r.scene);G.traverse(o=>{if(o.isMesh)pickable(w,o,t)});dirty=true})}return G}
+function taxFit(G,size){G.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(G),sz=b.getSize(V(0,0,0)),k=size/Math.max(sz.x,sz.y,sz.z,1e-3);const c=b.getCenter(V(0,0,0));const H=new THREE.Group();G.position.set(-c.x,-b.min.y,-c.z);H.add(G);H.scale.setScalar(k);H.h=sz.y*k;return H}
+
+/* algemene wereld voor een groep: de onderliggende groepen staan elk op een eigen eiland */
+/* skelet (zelfde maten als TAXM.mens, hoogte 6); spieren alleen aan één kant als mus=true. part = klikbaar orgaan */
+TAXM.skelet=(M,w,t,mus)=>{const G=new THREE.Group(),b=M('#ece2cb',{roughness:.6,bump:.02}),dk=M('#3a3530');const tag=(o,p)=>{o.userData.part=p;G.add(o);return o};
+ tag(tE(b,[0,5.5,0],[.27,.32,.3]));tag(tE(b,[0,5.2,.08],[.17,.1,.17]));[-1,1].forEach(k=>tag(tE(dk,[k*.1,5.5,.25],[.065,.06,.03])));
+ for(let i=0;i<24;i++){const y=2.95+i*.09,z=-.16+.06*Math.sin((y-2.9)*2.2);const v=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.06,12),b);v.position.set(0,y,z);tag(v)}
+ for(let i=0;i<10;i++){const y=4.5-i*.1,f=.72+.28*Math.sin(Math.min(1,(i+1)/5)*Math.PI/2);[-1,1].forEach(k=>tag(tTube(b,[[k*.07,y,-.18],[k*.38*f,y-.04,-.14],[k*.5*f,y-.12,.05],[k*.4*f,y-.2,.24],[k*.12,y-.24,.29]],.025,16)))}
+ tag(tLimb(b,[0,4.52,.3],[0,3.62,.3],.05,.045));
+ [-1,1].forEach(k=>{tag(tLimb(b,[k*.05,4.62,.24],[k*.66,4.6,.02],.035,.035));tag(tE(b,[k*.42,4.3,-.3],[.2,.28,.04]));
+  tag(tE(b,[k*.24,3.0,-.02],[.24,.22,.1],[0,k*.5,0]));
+  const sh=[k*.7,4.55,0],el=[k*.86,3.45,.05],wr=[k*.93,2.5,.12],hp=[k*.24,2.85,0],kn=[k*.33,1.55,.02],an=[k*.3,.22,-.02];
+  tag(tE(b,sh,[.1,.1,.1]),'bot');tag(tLimb(b,sh,el,.07,.055),'bot');tag(tE(b,el,[.075,.07,.07]),'bot');
+  tag(tLimb(b,[el[0]-.02,el[1],el[2]+.03],[wr[0]-.02,wr[1],wr[2]+.03],.035,.03),'bot');tag(tLimb(b,[el[0]+.02,el[1],el[2]-.03],[wr[0]+.02,wr[1],wr[2]-.03],.035,.03),'bot');tag(tE(b,[k*.95,2.3,.14],[.06,.13,.04]));
+  tag(tE(b,[k*.3,2.85,0],[.1,.1,.1]),'bot');tag(tLimb(b,[k*.3,2.85,0],kn,.085,.07),'bot');tag(tE(b,kn,[.09,.08,.08]),'bot');tag(tE(b,[k*.33,1.55,.11],[.06,.07,.04]));
+  tag(tLimb(b,kn,an,.065,.05),'bot');tag(tLimb(b,[kn[0]+k*.08,kn[1]-.1,kn[2]-.04],[an[0]+k*.07,an[1]+.05,an[2]-.04],.03,.025),'bot');tag(tE(b,[k*.3,.07,.12],[.08,.05,.22]))});
+ tag(tE(b,[0,2.9,-.15],[.12,.15,.06]));tag(tLimb(b,[-.15,2.72,.16],[.15,2.72,.16],.04,.04));
+ if(mus){const m=M('#b4524d',{roughness:.5}),pe=M('#f4efe6',{roughness:.4});const k=-1;
+  tag(tE(m,[k*.74,4.47,0],[.17,.2,.17]),'spier');tag(tE(m,[k*.79,4.0,.1],[.09,.36,.09],[0,0,k*.14]),'armspieren');tag(tE(m,[k*.79,4.0,-.1],[.1,.38,.1],[0,0,k*.14]),'armspieren');
+  tag(tLimb(pe,[k*.84,3.62,.09],[k*.87,3.32,.07],.02,.018),'armspieren');
+  tag(tE(m,[k*.33,2.2,.1],[.16,.58,.13]),'spier');tag(tE(m,[k*.32,2.2,-.11],[.14,.56,.11]),'spier');tag(tE(m,[k*.31,.98,-.1],[.11,.38,.11]),'spier');
+  tag(tLimb(pe,[k*.31,.62,-.12],[k*.3,.12,-.14],.025,.02),'spier');tag(tLimb(pe,[k*.33,1.66,.15],[k*.33,1.42,.15],.03,.03),'spier')}
+ return G};
+/* algemene wereld voor een orgaanstelsel: model met klikbare organen; dubbelklik → bestaande wereld van dat orgaan */
+function buildStelsel(wid){const CM=MOB>1?MOB*1.5:1;const N=STELW[wid],D=STEL[N];const org=D.organs.filter(o=>TOP[o.t]);
+ const w=newWorld({minD:1.5,maxD:30*CM,defD:12*CM,home:[.15,1.22],has:[N].concat(org.map(o=>o.t))});const g=w.group;seed=321;
+ const M=(c,o)=>std(c,Object.assign({roughness:.6,bump:0},o||{}));
+ const ped=new THREE.Mesh(new THREE.CylinderGeometry(1.9,2.1,.25,56),M('#1d4a55',{roughness:.8}));ped.position.y=-.13;g.add(ped);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2.0,.035,8,72),M('#43c6db',{emissive:'#0d4f5a'}));ring.rotation.x=Math.PI/2;g.add(ring);
+ const raw=TAXM[D.show](M,w,N,true);const H=taxFit(raw,6);g.add(H);const k=H.scale.x;
+ H.traverse(o=>{if(o.isMesh){const p=o.userData.part;pickable(w,o,p&&org.some(x=>x.t===p)?p:N)}});
+ w.anchors={};w.focus={[N]:[V(0,3,0),12*CM]};w.view={[N]:V(.12,.12,1)};
+ org.forEach(o=>{const p=V(...o.p).multiplyScalar(k);w.anchors[o.t]=p;w.focus[o.t]=[p.clone().setX(p.x*.7),4.5*CM];w.view[o.t]=V(p.x*.15,.1,1)});
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG([['#ece2cb','botten (skelet)'],['#b4524d','skeletspieren'],['#f4efe6','pezen']])});return w}
+function buildTax(wid){const CM=MOB>1?MOB*1.5:1;const N=TAXW[wid],D=TAX[N];if(D.org)return buildTaxOrg(wid);const kids=(D.kids||[]).filter(k=>TAX[k]);
+ const w=newWorld({minD:2.5,maxD:60*CM,defD:22*CM,home:[0,1.12],has:[N].concat(kids)});const g=w.group;seed=301;
+ const M=(c,o)=>std(c,Object.assign({roughness:.6,bump:0},o||{}));
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(30,64),M('#11303a',{roughness:1,transparent:true,opacity:.55,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.position.y=-.2;g.add(floor);
+ w.extra=[];const isl=kids.map(k=>{const d=TAX[k],G=new THREE.Group();g.add(G);const R=1.9;
+  G.add(pickable(w,new THREE.Mesh(new THREE.CylinderGeometry(R,R*1.08,.22,56),M(d.col,{roughness:.8})),k));
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(R*1.04,.035,8,72),M('#43c6db',{emissive:'#0d4f5a',roughness:.3}));ring.rotation.x=Math.PI/2;ring.position.y=.12;G.add(pickable(w,ring,k));
+  const sh=d.show||[];const n=sh.length;sh.forEach((key,i)=>{const raw=taxModel(key,M,w,k);const H=taxFit(raw,n===1?2.6:n<=3?1.55:1.15);const a=-Math.PI/2+i/n*Math.PI*2,r=n===1?0:n<=3?.8:1.05;H.position.set(Math.cos(a)*r*1.05,.11,Math.sin(a)*r*.9+(n>1?.15:0));H.rotation.y=-.5+(i%2)*.4;G.add(H);H.traverse(o=>{if(o.isMesh)pickable(w,o,k)})});
+  const top=V(0,2.9,0),lk=(d.org?[]:d.links||[]).map((l,i)=>{const e={p:V(0,0,0),x:l.x,t:l.t,when:()=>S.topic===k};w.extra.push(e);return[e,V(i?-1.1:1.1,1.7,1.2)]});
+  return{k,G,top,lk}});
+ let sig='';const lay=()=>{const vis=isl.filter(i=>ok(i.k)),n=vis.length,two=n>=5,cols=two?Math.ceil(n/2):n,sp=n<=2?5.6:4.4;
+  vis.forEach((i,j)=>{const r=two&&j>=cols?1:0,c=r?j-cols:j,nr=r?n-cols:cols;const x=(c-(nr-1)/2)*sp+(two?(r?.9:-.9):0),z=two?(r?2.3:-2.3):-.06*x*x;i.G.position.set(x,0,z);w.anchors[i.k]=V(x,3.2,z);w.focus[i.k]=[V(x,1.2,z),8.5*CM];w.view[i.k]=V(x*.04,.35,1);i.lk.forEach(([e,o])=>e.p.copy(i.G.position).add(o))});
+  w.focus[N]=[V(0,1.2,0),Math.max(17,cols*sp*1.75)*CM];return vis.map(i=>i.k).join()};
+ w.anchors={};w.focus={};w.view={[N]:V(0,.42,1)};sig=lay();
+ w.tick=()=>{const s=isl.filter(i=>ok(i.k)).map(i=>i.k).join();if(s!==sig){sig=lay();return true}return false};
+ const LG=a=>a.map(([c,t])=>`<div><span style="background:${c}"></span>${t}</div>`).join('');
+ Object.defineProperty(w,'legend',{get:()=>LG(isl.filter(i=>ok(i.k)).map(i=>[TAX[i.k].col,TAX[i.k].name]))});
+ return w}
+/* wereld van één organisme: groot model met labels naar bestaande werelden (organen) */
+function buildTaxOrg(wid){const CM=MOB>1?MOB*1.5:1;const N=TAXW[wid],D=TAX[N];
+ const sys=(D.sys||[]).filter(t=>STEL[t]&&TOP[t]);
+ const w=newWorld({minD:2.5,maxD:34*CM,defD:13*CM,home:[.15,1.22],has:[N].concat(sys)});const g=w.group;seed=311;
+ const M=(c,o)=>std(c,Object.assign({roughness:.6,bump:0},o||{}));
+ const ped=new THREE.Mesh(new THREE.CylinderGeometry(1.9,2.1,.25,56),M('#1d4a55',{roughness:.8}));ped.position.y=-.13;g.add(ped);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2.0,.035,8,72),M('#43c6db',{emissive:'#0d4f5a'}));ring.rotation.x=Math.PI/2;g.add(ring);
+ const raw=taxModel(D.show[0],M,w,N);const H=taxFit(raw,6);g.add(H);const body=[];H.traverse(o=>{if(o.isMesh){pickable(w,o,N);o.material.transparent=true;body.push(o)}});const k=H.scale.x;
+ w.anchors={};w.extra=(D.links||[]).map(l=>({p:V(...l.p).multiplyScalar(k),x:l.x,t:l.t}));
+ w.focus={[N]:[V(0,3,0),13*CM]};w.view={[N]:V(.15,.12,1)};
+ /* orgaanstelsels in het lichaam: zichtbaar als het lichaam doorzichtig wordt */
+ sys.forEach(t=>{const sk=TAXM[STEL[t].show](M,w,t,false);sk.position.copy(raw.position);H.add(sk);sk.traverse(o=>{if(o.isMesh)pickable(w,o,t)});w.anchors[t]=V(...STEL[t].at).multiplyScalar(k);w.focus[t]=[V(0,3,0),11*CM];w.view[t]=V(.12,.12,1)});
+ let on=null;w.tick=()=>{const s=sys.includes(S.topic);if(s===on)return false;on=s;body.forEach(o=>{o.material.opacity=s?.16:1;o.material.depthWrite=!s;o.renderOrder=s?2:0});return true};
+ Object.defineProperty(w,'legend',{get:()=>''});return w}
+const BUILD=id=>id.startsWith('atoom-')?buildAtom(id.slice(6)):TAXW[id]?buildTax(id):STELW[id]?buildStelsel(id):({cel:buildCel,dna:buildDNA,water:buildWater,chromo:buildChromo,nucleo:buildNucleo,bp:buildBP,membraan:buildMembraan,replicatie:buildReplicatie,eiwit:buildEiwit,plant:buildPlant,chloro:buildChloro,foto:buildFoto,blad:buildBlad,orgblad:buildOrgBlad,spier:buildSpier,spiercel:buildSpiercel,bot:buildBot,arm:buildArm,bloem:buildBloem,meeldraad:buildMeeldraad,stamper:buildStamper,zaadbeginsel:buildZaadbeginsel,bestuiving:buildBestuiving,bevruchting:buildBevruchting,peul:buildPeul,zaad:buildZaad,kieming:buildKieming})[id]();
 
 function init3D(){try{if(!window.THREE)throw 0;R=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:!low,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,low?1.25:1.75));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.localClippingEnabled=true}catch(e){$('#noGL').style.display='grid';return false}
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(45,1,.05,200);ray=new THREE.Raycaster();cam.tg=V(0,0,0);
@@ -3488,7 +4182,7 @@ function go(id){if(!TOP[id])return;if(id==='cel'||id==='bot')delete S.via[id];if
  if(R&&cur&&cur.has.includes(id)&&t.world==='cel'&&id!==cur.has[0])S.via[id]=cur.has[0];
  if(R&&(!cur||!cur.has.includes(id))){const wd=worldOf(id);const dir=cur?(depth(wd)>depth(S.world)?'in':depth(wd)<depth(S.world)?'out':null):null;enterWorld(wd,id,dir);return}
  setTopic(id);if(R&&cur.focus[id])fly(cur.focus[id][0],cur.focus[id][1],null,cur.view&&cur.view[id])}
-const depth=w=>w.startsWith('atoom-')?6:({bloem:-2,meeldraad:-1.5,stamper:-1.5,zaadbeginsel:-1,arm:-3,bot:-2,spier:-2,spiercel:0,orgblad:-2,blad:-1,cel:0,plant:0,chromo:1,chloro:1,foto:2,membraan:1,water:2,nucleo:2,eiwit:2,dna:3,replicatie:3,bp:4})[w];
+const depth=w=>w.startsWith('atoom-')?6:TAXD[w]!==undefined?TAXD[w]:({peul:-1.5,zaad:-1,kieming:-2,bestuiving:-2,bevruchting:-1.5,bloem:-2,meeldraad:-1.5,stamper:-1.5,zaadbeginsel:-1,arm:-3,bot:-2,spier:-2,spiercel:0,orgblad:-2,blad:-1,cel:0,plant:0,chromo:1,chloro:1,foto:2,membraan:1,water:2,nucleo:2,eiwit:2,dna:3,replicatie:3,bp:4})[w];
 function upTarget(){const c=chain(S.topic);const pp=c[c.length-2];if(pp&&ok(pp)&&cur.has.includes(pp))return pp;for(let i=c.length-2;i>=0;i--){if(ok(c[i])&&!cur.has.includes(c[i]))return c[i]}return null}
 function isoOn(){return S.focus&&!S.markers&&!S.pointTask}
 function applyVis(w){if(!w)return;const iso=isoOn()&&w===cur&&S.topic!==w.has[0]&&!(w.noIso||[]).includes(S.topic);const kf=(w.keepFor||{})[S.topic]||[];w.group.traverse(o=>{if(o.isGroup||o===w.group)return;const t=o.userData.topic;let v=o.userData.decor?FULL():t?!!res(t):true;
@@ -3518,7 +4212,7 @@ function zoomTo(want,user){if(!cur||trans)return;tween=null;
  cam.d=Math.max(cur.minD,Math.min(cur.maxD,want));syncSlider();dirty=true}
 $('#zIn').onclick=()=>zoomTo(cam.d/1.25,true);$('#zOut').onclick=()=>zoomTo(cam.d*1.25,true);
 $('#zr').oninput=e=>{if(!cur)return;const k=e.target.value/100;zoomTo(Math.exp(Math.log(cur.maxD)-k*(Math.log(cur.maxD)-Math.log(cur.minD))),false)};
-$('#upBtn').onclick=()=>{if(!cur)return;if(!goUp()){if(['bot','arm','spier','orgblad','bloem'].includes(S.world))toast('Verder uitzoomen komt later.');else go(cur.has[0]==='plantencel'?'plantencel':'cel')}};
+$('#upBtn').onclick=()=>{if(!cur)return;if(!goUp()){if(['bot','arm','spier','orgblad','bloem','bestuiving','bevruchting','peul','kieming'].includes(S.world))toast('Verder uitzoomen komt later.');else go(cur.has[0]==='plantencel'?'plantencel':'cel')}};
 $('#legend').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(!b||!R)return;S.pair=b.dataset.pair;delete W.bp;if(S.world==='bp')enterWorld('bp',S.topic,null)});
 $('#labBtn').onclick=e=>{S.labels=!S.labels;e.currentTarget.setAttribute('aria-pressed',S.labels);drawLabels()};
 /* labels van de huidige wereld: [onderwerp, tekst, klasse, punt] (alleen verplichte leerstof) */

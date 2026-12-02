@@ -109,7 +109,13 @@ Lees dit eerst. Daarna: `leerdoelen-koppeling-biosphere.md` (wie wat ziet, onder
 - `meeldraad`: grote meeldraad; helmknop schuin met vier helmhokjes. Onderwerp helmknop → doorgesneden versie (groep gC, wissel in `w.tick`), snijvlak als canvas-textuur + 3D-stuifmeelkorrels.
 - `stamper`: stempel (twee lobben), stijl, vruchtbeginsel, stukje bloembodem. Onderwerp vruchtbeginsel of zaadbeginsel → doorgesneden vruchtbeginsel (clipping z>0, snijvlak canvas: wand, holtes blauw, middenschot) met 8 zaadbeginsels (roze stipje = eicel). LINKS.stamper.zaadbeginsel → wereld zaadbeginsel (at 1.5).
 - `zaadbeginsel`: doorgesneden zaadbeginsel met beschermende lagen (cellen), holte, opening onderaan, eicel (roze) met kern, steeltje naar de wand. Labels: zaadbeginsel (1), ‘wordt na bevruchting een zaad’ (1), steeltje en ‘vrouwelijke voortplantingscel’ (2), eicel, kern, opening, beschermende lagen (3).
-- Nog niet: animaties bestuiving en bevruchting, vrucht en zaad, windbloem.
+- Processen (1 dec): onderwerpen `bestuiving` (wereld `bestuiving`) en `bevruchting` (wereld `bevruchting`), in menu Organen, verplicht voor iedereen (in FLW). procLink: bloem/meeldraad/helmknop → bestuiving; stamper/vruchtbeginsel/zaadbeginsel → bevruchting.
+- `bestuiving`: twee insectenbloemen (`miniBloem`) en een insect (`miniInsect`). Stappen: insect gelokt → stuifmeel plakt aan insect in bloem 1 → vliegt naar bloem 2 → stuifmeel op de stempel (bestuiving; bij gt/havo/vwo ‘kruisbestuiving’) → alleen gt/havo/vwo: zelfbestuiving in bloem 1.
+- `bevruchting`: doorgesneden stamper (vorm als wereld stamper) met 4 zaadbeginsels. Stappen: stuifmeelkorrel op stempel → stuifmeelbuis groeit door de stijl → naar zaadbeginsel en door de opening → mannelijke kern versmelt met kern van de eicel → zaadbeginsel wordt zaad. Basis: ‘bolletje in het vruchtbeginsel’ i.p.v. zaadbeginsel; ‘eicel’ en ‘mannelijke kern’ pas op verdiepend niveau.
+- Losse onderdelen die verschijnen/verdwijnen zitten in een eigen groep (`fHold`), omdat `applyVis` de zichtbaarheid van meshes terugzet.
+- Vrucht en zaad (1 dec, voorbeeld boon, keuze docent): onderwerp `vrucht` (wereld `peul`: opengesneden peul met 5 bonen aan steeltjes, restje stijl en kelk; dubbelklik op een boon → wereld `zaad`), `zaad` (wereld `zaad`, parent vrucht: opengeklapte boon met zaadhuid, twee zaadlobben, kiem met kiemwortel, kiemstengel, eerste blaadjes; navel op verdiepend niveau) en proces `kieming` (wereld `kieming`: boon in de grond achter glas; water opnemen en zwellen → kiemwortel → kiemstengel in een haak, zaadlobben boven de grond, zijwortels → eerste blaadjes groen, zaadlobben krimpen). Alle drie verplicht voor iedereen (in FLW). procLink zaad → kieming.
+- Hersteld: klik-opdrachten (`t:'point'`) zonder `world` openen nu de wereld van het eigen onderwerp (was: altijd de cel).
+- Nog niet: windbloem.
 
 ## Gemaakte keuzes (niet terugdraaien zonder te vragen)
 - Donker thema met groen en turquoise; leerpaneel rechts (breed), padbalk onderaan, zoomschuif.
@@ -130,6 +136,8 @@ Lees dit eerst. Daarna: `leerdoelen-koppeling-biosphere.md` (wie wat ziet, onder
 - Spier › spierweefsel › spiercel met animatie samentrekken; spiercel → dierlijke cel (1 dec).
 - Bot met beenweefsel en kraakbeen; buigspier en strekspier met animatie (1 dec).
 - Bloem met meeldraad, helmknop, stamper, vruchtbeginsel en zaadbeginsel; vrij ontdekken met oranje verdiepingsbalkje (1 dec).
+- Animaties bestuiving (kruis- en zelfbestuiving) en bevruchting met stuifmeelbuis (1 dec).
+- Vrucht (peul), zaad (boon) en animatie kieming (1 dec).
 
 ## Nog te doen (afgesproken met de docent)
 Diepgang groeit mee met het niveau en volgt de Bvj-leerdoelen. Eén wereld per sessie.
@@ -143,3 +151,24 @@ Nog open uit de prompt: onderdelen tijdelijk uitlichten of transparant maken. Ad
 ## Werkwijze die de docent prettig vindt
 - Bij grotere of onduidelijke wijzigingen eerst kort checken; bij kleine dingen direct bouwen.
 - Wensen bundelen; kort antwoorden in het Nederlands.
+
+## Indeling van organismen (1 dec, fase 1 – wacht op beoordeling docent)
+- Datagedreven: `const TAX=` (één regel per rijk/groep/organisme: name, parent, kids, world, show, col, niv, lead[3], k[[kenmerk, vanaf niveau]], vb, links). TOP-onderwerpen, menu Organismen, iconen, LINKS (inzoomen), CUR (niveaufilter via `niv`, erft van bovenliggende groep), diepte en werelden worden hieruit automatisch gemaakt.
+- Eén algemene wereld `buildTax(wereld)`: de kinderen van een groep staan elk op een eiland (bij 5+ in twee rijen), herschikt zich als groepen door het niveaufilter verborgen zijn. Organisme-wereld `buildTaxOrg`: groot model + labels (`links`) naar bestaande werelden.
+- Modellen: `const TAXM=` (voorlopige modellen in code: bacterievormen, paddenstoel, broodschimmel, gist, bloemplant (hergebruikt miniBloem), varen, mos, zoogdier, vogel, reptiel, amfibie, vis, insect (hergebruikt miniInsect), slak, zeester, kwal, spons, worm, mens). Een waarde mag later een GLB-pad zijn; dan is wel `GLTFLoader` nodig (script three@0.128.0/examples/js/loaders/GLTFLoader.js toevoegen) en werkt het niet meer als los bestand (file://).
+- Route: Vier rijken › Dierenrijk › Gewervelde/Ongewervelde dieren › diergroep › organisme (nu alleen Zoogdieren › Mens) › arm (buigspier en strekspier), skeletspier, bot (pijpbeen) › weefsels › cellen. `armspieren`, `spier` en `bot` hebben nu parent `mens` (uitzoomen gaat naar de mens).
+- Niveaufilter (voorstel, nog te controleren door docent): stekelhuidigen, neteldieren en sponzen alleen gt/havo/vwo; de rest voor iedereen, alle leerjaren. Leerdoelverwijzing algemeen: ‘leerjaar 1: indeling van organismen (ordenen)’ – exacte Bvj-nummers nog invullen.
+- Nog niet: echte 3D-modellen (GLB), organismen bij de andere diergroepen, organismen bij bacteriën/schimmels/planten (planten heeft labels naar bloem en blad).
+
+## Orgaanstelsels (1 dec)
+- Datagedreven: `const STEL=` (per orgaanstelsel: org, world, show (model uit TAXM), at (label in het organisme), organs [{t,p}]). TAX-organisme krijgt `sys:[...]`. LINKS, CUR (voor iedereen), diepte en menu worden hieruit gemaakt.
+- Mens-wereld (`buildTaxOrg`): het skelet zit in het lichaam; kies je het orgaanstelsel, dan wordt het lichaam doorzichtig. Dubbelklik → wereld `beweging` (`buildStelsel`): skelet met aan één kant spieren (TAXM.skelet; onderdelen met userData.part = 'bot' / 'spier' / 'armspieren' zijn klikbaar als dat orgaan) → bestaande werelden bot, spier, arm.
+- Route: Mens › Bewegingsstelsel › Bot / Spier / Buigspier en strekspier › weefsels › cellen; `armspieren`, `spier`, `bot` hebben nu parent `bewegingsstelsel`.
+- Menu Orgaanstelsels: Bewegingsstelsel; spijsverterings-, ademhalings-, bloedvatenstelsel, zenuwstelsel, bebladering en bloeiwijze ‘binnenkort’. Planten bewust niet via orgaanstelsels (Bvj behandelt plantenorganen direct bij de plant).
+- Nieuw orgaanstelsel: regel in STEL + model in TAXM + TOP-tekst, en naam in `sys` van het organisme.
+
+## Menu in blokken (2 dec)
+- `const LVGROUP=` + `g` per niveau in `LEVELS`: Leven op aarde (biosfeer → organismen), Binnen een organisme (orgaanstelsels → celonderdelen, met schakelaar **Plant | Mens & dier**), Kleinste bouwstenen (moleculen, atomen), Processen (apart blok met tussenkopjes Transport, Energie, Erfelijkheid en eiwitten, Voortplanting bloemplant).
+- Menu-item: `[naam, onderwerp, binnenkort, {k:'p'|'d', i, h, hi, n}]` – k = alleen plant / mens & dier, i = ingesprongen, h = tussenkopje, hi = kopje alleen tonen als er ingesprongen items onder staan, n = notitie. De schakelaar springt automatisch naar de kant van het gekozen onderwerp (`navKFor`), keuze onthouden in localStorage `bs_navK`.
+- Organismen: Mens + ‘Indeling van organismen ▸’ met daaronder de hele indeling (rijken → diergroepen → organismen, ingesprongen per laag); Boom, Schaap, Schapenteek, Eencelligen ‘binnenkort’. Bestuiving, bevruchting, kieming staan nu onder Processen › Voortplanting bloemplant; vrucht en zaad bij Organen (plant). ‘Organellen’ heet in het menu ‘Celonderdelen’ (id blijft `organellen`).
+- Nog te bouwen in dit blok: Aarde, ecosystemen/levensgemeenschappen (Ven, Hooiland, Regenwoud, Oceaan), populaties (kudde schapen, mierenkolonie), Boom/Schaap/Schapenteek/Amoebe, Zenuwstelsel, Hersenen, CO₂, Ureum, celademhaling, ER en Golgi.
