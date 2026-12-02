@@ -81,7 +81,7 @@ S.via={};
 const par=x=>S.via[x]!==undefined?S.via[x]:TOP[x].parent;
 function chain(id){const c=[],seen=new Set();let x=id;while(x&&!seen.has(x)){seen.add(x);c.unshift(x);x=par(x)}return c}
 const AL=(at)=>({koolstof:{w:'atoom-C',t:'koolstof',at},stikstof:{w:'atoom-N',t:'stikstof',at},zuurstof:{w:'atoom-O',t:'zuurstof',at},waterstof:{w:'atoom-H',t:'waterstof',at},fosfor:{w:'atoom-P',t:'fosfor',at}});
-const LINKS={aarde:{amazone:{w:'amazone',t:'regenwoud',at:3.2}},cel:{celkern:{w:'chromo',t:'chromosoom',at:2.7},cytoplasma:{w:'water',t:'water',at:1.6},celmembraan:{w:'membraan',t:'membraan',at:7.6}},
+const LINKS={aarde:{amazone:{w:'amazone',t:'regenwoud',at:3.2},koraalrif:{w:'koraalrif',t:'rif',at:3.2}},cel:{celkern:{w:'chromo',t:'chromosoom',at:2.7},cytoplasma:{w:'water',t:'water',at:1.6},celmembraan:{w:'membraan',t:'membraan',at:7.6}},
  chromo:{chromosoom:{w:'nucleo',t:'nucleosoom',at:5,alt:{w:'dna',t:'dna'}},gen:{w:'dna',t:'dna',at:2.2}},
  nucleo:{nucleosoom:{w:'dna',t:'dna',at:2},dna:{w:'dna',t:'dna',at:1.5}},
  dna:{dna:{w:'bp',t:'nucleotide',at:4},basenparen:{w:'bp',t:'nucleotide',at:2.2}},

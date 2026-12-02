@@ -44,12 +44,12 @@ const bron = [readFileSync(path.join(REPO, 'index.html'), 'utf8')].concat(['js',
 })).join('\n');
 const gezien = {}, lijst = [];
 for (const m of bron.matchAll(/\b([a-z][\w]*):\{name:'[^']*',lv:'[^']*',world:'([\w-]+)'/g)) if (!gezien[m[2]]) { gezien[m[2]] = 1; lijst.push(m[1]); }
-lijst.push('rijken', 'mens', 'regenwoud', 'jaguar');
+lijst.push('rijken', 'mens', 'regenwoud', 'jaguar', 'rif', 'clownvis');
 let ok = 0;
 for (const id of lijst) {
   const voor = fouten.length;
   try { await page.evaluate(id => go(id), id); } catch (e) { fouten.push(`${id}: ${e.message}`); }
-  await page.waitForTimeout(id === 'regenwoud' ? 8000 : 1800);
+  await page.waitForTimeout(id === 'regenwoud' || id === 'rif' ? 8000 : 1800);
   if (UIT) await page.screenshot({ path: path.join(UIT, id + '.png') });
   if (fouten.length === voor) ok++; else console.log(`✗ ${id}: ${fouten.slice(voor).join(' | ')}`);
 }

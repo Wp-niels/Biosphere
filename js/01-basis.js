@@ -9,7 +9,7 @@ const T=w=>`<span class="term">${w}</span>`;
 const LVGROUP={leven:'Leven op aarde',binnen:'Binnen een organisme',klein:'Kleinste bouwstenen',proc:'Processen'};
 const LEVELS=[
  {id:'biosfeer',g:'leven',n:'Biosfeer',c:'#3a8fd8',it:[['Aarde','aarde'],['Tropisch regenwoud (Amazone)','amazone',0,{i:1}],['Savanne (Serengeti)','serengeti',0,{i:1}],['Koraalrif (Great Barrier Reef)','koraalrif',0,{i:1}],['Loofbos en zoetwaterplas (Veluwe)','veluwe',0,{i:1}],['Noordpoolgebied','noordpool',0,{i:1}],['Stedelijk gebied (Eindhoven)','eindhoven',0,{i:1}]]},
- {id:'ecosystemen',g:'leven',n:'Ecosystemen',c:'#2fae6a',it:[['Ven',null,1],['Hooiland',null,1],['Regenwoud (Amazone)','regenwoud'],['Oceaan',null,1]]},
+ {id:'ecosystemen',g:'leven',n:'Ecosystemen',c:'#2fae6a',it:[['Ven',null,1],['Hooiland',null,1],['Regenwoud (Amazone)','regenwoud'],['Koraalrif (Great Barrier Reef)','rif']]},
  {id:'levensgemeenschappen',g:'leven',n:'Levensgemeenschappen',c:'#5bb85c',it:[['Dezelfde plekken, zonder abiotische factoren',null,0,{n:1}],['Ven',null,1],['Hooiland',null,1],['Regenwoud',null,1],['Oceaan',null,1]]},
  {id:'populaties',g:'leven',n:'Populaties',c:'#e59a45',it:[['Kudde schapen',null,1],['Mierenkolonie',null,1]]},
  {id:'organismen',g:'leven',n:'Organismen',c:'#c9884a',it:[]},
