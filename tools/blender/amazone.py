@@ -2,7 +2,7 @@
 # Gebruik: python3 tools/blender/amazone.py [uit.png] [uit.glb]
 # Referentie: docs/referenties/amazone-maquette.webp
 import bpy, math, random, sys
-from mathutils import Vector, Matrix, noise
+from mathutils import Vector, Matrix, Euler, noise
 
 random.seed(7)
 R = random.uniform
@@ -81,7 +81,7 @@ def blob(mb, c, rx, ry, rz, col, rough=.25, seg=10, ring=7, colf=None, top_only=
     mb.add(V, F, C)
 
 # ---------- maten ----------
-X0, X1, Y0, Y1, ZB = -5.0, 5.0, -3.5, 3.5, -1.5
+X0, X1, Y0, Y1, ZB = -6.8, 5.0, -4.4, 4.4, -1.5
 WL = -0.2  # waterspiegel
 def riverT(x, y):
     e = 1.75 + .35 * math.sin(y * .55 + .6)
@@ -112,7 +112,7 @@ tr.inputs['Color'].default_value = (.55, .9, .85, 1); gl.inputs['Roughness'].def
 nt.links.new(fr.outputs[0], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], o_.inputs['Surface'])
 
 # ---------- bodemblok ----------
-NX, NY, NR = 150, 105, 14
+NX, NY, NR = 180, 130, 14
 soil = MB()
 def topcol(x, y, z):
     p = (x, y, 0)
@@ -217,11 +217,11 @@ def barkc(p, t):
     return lin(c)
 GREENS = [(.17, .40, .11), (.25, .50, .14), (.34, .57, .17), (.13, .31, .09), (.42, .60, .20), (.22, .45, .16)]
 branch_spots = []; trunk_spots = []
-def clump(c, rc, n, tint):
+def clump(c, rc, n, tint, flat=.62):
     for i in range(n):
         d = Vector((R(-1, 1), R(-1, 1), R(-.45, 1))).normalized()
         r = rc * (.35 + .65 * math.sqrt(R(0, 1)))
-        p = c + Vector((d.x * r, d.y * r, d.z * r * .62 + rc * .12))
+        p = c + Vector((d.x * r, d.y * r, d.z * r * flat + rc * .12))
         hz = Vector((d.x, d.y, 0)); hz = hz.normalized() if hz.length > .1 else Vector((1, 0, 0))
         ax = (hz + Vector((R(-.6, .6), R(-.6, .6), R(-.5, .2)))).normalized()
         nr = (Vector((0, 0, 1)) * 1.2 + d * .6 + Vector((R(-.3, .3), R(-.3, .3), 0))).normalized()
@@ -268,17 +268,20 @@ def tree(x, y, Ht, r0, nb, leavesPer, crown, buttress=False):
             tips.append(sp[-1])
     tips.append(pts[-1] + Vector((0, 0, Ht * .06)))
     tint = random.choice(GREENS); rc = Ht * .15 * crown
-    for t in tips: clump(t, rc * R(.9, 1.2), int(leavesPer * 2.4), tint)
+    for t in tips: clump(t, rc * R(.9, 1.2), int(leavesPer * 2.4), tint, .42 if buttress else .62)
     return pts
 TREES = [(-3.4, .9, 9.6, .30, 6, 200, 1.15, True), (-.3, 2.0, 8.8, .27, 6, 190, 1.1, True),
          (-2.0, -1.5, 6.6, .19, 5, 150, 1.0, False), (.9, -.5, 6.0, .17, 5, 140, 1.0, False), (-4.3, -2.3, 5.6, .16, 4, 140, 1.0, False),
          (1.0, 2.7, 6.8, .18, 5, 140, 1.0, False), (-2.6, 2.9, 6.2, .17, 5, 140, 1.0, False), (-4.4, 2.6, 6.0, .17, 4, 130, 1.0, False),
          (-1.0, .2, 3.4, .11, 4, 90, 1.0, False), (-2.8, -.2, 2.9, .10, 3, 80, 1.0, False), (.3, -2.5, 3.1, .10, 4, 90, 1.0, False),
          (-4.6, -.6, 3.2, .10, 3, 80, 1.0, False), (-3.2, -3.0, 2.6, .09, 3, 70, 1.0, False),
-         (-1.4, 3.1, 7.2, .2, 5, 140, 1.1, False), (.6, 3.1, 5.4, .16, 4, 120, 1.0, False), (-4.6, .4, 7.0, .2, 5, 140, 1.1, False), (-1.7, -.4, 7.6, .22, 5, 150, 1.1, False)]
+         (-1.4, 3.1, 7.2, .2, 5, 140, 1.1, False), (.6, 3.1, 5.4, .16, 4, 120, 1.0, False), (-4.6, .4, 7.0, .2, 5, 140, 1.1, False), (-1.7, -.4, 7.6, .22, 5, 150, 1.1, False),
+         (-6.1, -.1, 7.4, .2, 5, 150, 1.1, False), (-5.8, 3.4, 6.8, .19, 5, 140, 1.05, False), 
+         (-3.9, 3.9, 7.0, .19, 5, 140, 1.05, False), (.2, 3.9, 6.2, .17, 4, 130, 1.0, False), (-6.0, -1.9, 3.0, .1, 3, 80, 1.0, False),
+         (-5.4, 1.6, 3.3, .1, 3, 80, 1.0, False), (-2.2, -3.6, 2.8, .09, 3, 70, 1.0, False)]
 TPOS = []
 for t in TREES:
-    t = list(t); t[3] *= 1.3; t[2] *= .78; t[6] *= 1.25; tree(*t); TPOS.append((t[0], t[1], t[3]))
+    t = list(t); t[3] *= 1.3; t[2] = t[2] * 1.0 if t[7] else t[2] * .72; t[6] *= 1.0 if t[7] else 1.2; tree(*t); TPOS.append((t[0], t[1], t[3]))
 def free(x, y, m=.35): return onLand(x, y) and all((x - a) ** 2 + (y - b) ** 2 > (m + r) ** 2 for a, b, r in TPOS)
 
 # lianen
@@ -356,12 +359,12 @@ def mushroom(p, s):
          colf=lambda q, d: lin((.62, .45, .3)) if d.z > .1 else lin((.88, .82, .7)))
 
 cnt = {'b': 0, 'f': 0}
-for i in range(400):
+for i in range(700):
     x, y = R(X0 + .2, 1.5), R(Y0 + .2, Y1 - .2)
     if not free(x, y, .25): continue
     r = R(0, 1)
-    if r < .4 and cnt['b'] < 34: broadleaf(x, y, R(.8, 1.3)); cnt['b'] += 1
-    elif r < .8 and cnt['f'] < 30: fern(x, y, R(.7, 1.2)); cnt['f'] += 1
+    if r < .4 and cnt['b'] < 52: broadleaf(x, y, R(.8, 1.3)); cnt['b'] += 1
+    elif r < .8 and cnt['f'] < 46: fern(x, y, R(.7, 1.2)); cnt['f'] += 1
 for (x, y) in ((-1.6, .9), (-4.0, 1.6), (.6, 1.2), (-2.3, -2.6), (-4.6, -1.5), (.2, -1.5)):
     if free(x, y, .2): palm(x, y, R(1.1, 1.5))
 for (x, y, s) in ((-.6, -1.2, 1.5), (-2.9, -1.9, 1.3), (.9, -2.2, 1.2), (-3.9, .1, 1.1)):
@@ -383,7 +386,7 @@ for (x, y, s) in ((-2.0, -2.9, 1.3), (-2.15, -2.75, 1.0), (-1.85, -2.7, .8)): mu
 
 # strooisel
 LITTER = [(.55, .32, .14), (.45, .25, .1), (.62, .42, .18), (.35, .2, .1), (.5, .38, .15), (.4, .3, .12)]
-for i in range(2600):
+for i in range(3800):
     x, y = R(X0 + .05, 1.7), R(Y0 + .05, Y1 - .05)
     if H(x, y) < WL + .02: continue
     a = R(0, 6.28); leaf(small, Vector((x, y, H(x, y) + .012)), Vector((math.cos(a), math.sin(a), R(-.05, .05))), Vector((0, 0, 1)), R(.07, .12), R(.035, .06), lin(random.choice(LITTER)), bend=-.05, fold=.04)
@@ -405,6 +408,187 @@ for (x, y, r) in ((3.0, -1.6, .42), (3.9, -.4, .5), (3.2, .9, .36), (4.3, 1.9, .
         a = 1 + 2 * j; b = 1 + 2 * ((j + 1) % n); F += [(0, a, b), (a, a + 1, b + 1, b)]
     small.add(V, F, C)
 
+# ---------- dieren ----------
+ani = MB()
+M_ANI = mat('dier', .5, sub=.05, spec=.4)
+class Fr:
+    def __init__(s, o, yaw, sc, pitch=0.0):
+        s.o = Vector(o); s.s = sc * 1.8; s.M = Matrix.Rotation(yaw, 3, 'Z') @ Matrix.Rotation(pitch, 3, 'Y')
+    def __call__(s, p): return s.o + s.M @ (Vector(p) * s.s)
+    def d(s, v): return (s.M @ Vector(v)).normalized()
+def ell(F, c, r, col, rot=(0, 0, 0), seg=14, ring=9, rough=.04, colf=None):
+    E = Euler(rot).to_matrix(); V, Fc, C = [], [], []
+    for i in range(ring + 1):
+        th = math.pi * i / ring
+        for j in range(seg):
+            ph = 2 * math.pi * j / seg; d = Vector((math.sin(th) * math.cos(ph), math.sin(th) * math.sin(ph), math.cos(th)))
+            k = 1 + rough * nz(d, 2.5, c[0] * 3)
+            lp = Vector(c) + E @ Vector((d.x * r[0] * k, d.y * r[1] * k, d.z * r[2] * k)); V.append(F(lp))
+            C.append(lin(colf(lp, d)) if colf else lin(col))
+    for i in range(ring):
+        for j in range(seg):
+            a = i * seg + j; b = i * seg + (j + 1) % seg; Fc.append((a, a + seg, b + seg, b))
+    ani.add(V, Fc, C)
+def limb(F, pts, rads, col, k=8):
+    cf = (lambda p, t: lin(col(p, t))) if callable(col) else lin(col)
+    tube(ani, [F(p) for p in pts], [r * F.s for r in rads], cf, k=k)
+def feather(F, base, d, n, L, W, col, tip=None, bend=.1):
+    leaf(ani, F(base), F.d(d), F.d(n), L * F.s, W * F.s, lin(col), bend=bend, fold=.02, tip=lin(tip) if tip else None)
+def eye(F, c, r=.018, ring=None):
+    if ring: ell(F, c, (r * 1.5, r * 1.5, r * 1.5), ring, seg=8, ring=6)
+    ell(F, (c[0] + r * .4, c[1], c[2]), (r, r, r), (.03, .03, .03), seg=8, ring=6)
+
+def jaguar(o, yaw, sc):
+    F = Fr(o, yaw, sc)
+    def fur(lp, d):
+        if d.z < -.4: return (.93, .86, .7)
+        dd = noise.voronoi(lp * 16)[0][0]
+        if .3 < dd < .48: return (.1, .07, .05)
+        return (.74, .47, .17) if dd <= .3 else mix((.86, .6, .24), (.9, .68, .32), .5 + .5 * nz(lp, 4))
+    furp = lambda p, t: (.1, .07, .05) if noise.voronoi(p * 9)[0][0] < .3 else (.85, .6, .25)
+    ell(F, (0, 0, .43), (.42, .16, .17), None, colf=fur, seg=48, ring=30); ell(F, (.26, 0, .46), (.2, .15, .19), None, colf=fur, seg=48, ring=30)
+    ell(F, (.44, 0, .53), (.12, .12, .12), None, colf=fur, seg=48, ring=30); ell(F, (.58, 0, .57), (.14, .12, .11), None, colf=fur, seg=48, ring=30); ell(F, (.69, 0, .53), (.07, .07, .055), None, colf=lambda lp, d: (.93, .86, .7) if d.z < .3 else (.86, .6, .24))
+    ell(F, (.755, 0, .555), (.015, .025, .013), (.25, .12, .1))
+    for y in (-.07, .07): ell(F, (.53, y, .67), (.025, .03, .04), (.2, .14, .1)); eye(F, (.665, y * .7, .6), .014, (.8, .65, .2))
+    for x, y, sx in ((.3, .09, 1), (.3, -.09, 1), (-.32, .09, -1), (-.32, -.09, -1)):
+        pts = [(x, y, .42), (x + .04 * sx, y, .22), (x - .02 * sx, y, .05), (x + .03, y, .02)]
+        limb(F, pts, (.085, .06, .045, .04), furp); ell(F, (x + .05, y, .025), (.06, .04, .03), (.86, .62, .3))
+    tl = [(-.42, 0, .48), (-.62, 0, .38), (-.82, 0, .24), (-.98, 0, .22), (-1.08, 0, .32)]
+    limb(F, tl, (.05, .045, .04, .035, .03), furp)
+def capibara(o, yaw, sc):
+    F = Fr(o, yaw, sc); br = lambda lp, d: mix((.55, .38, .24), (.42, .28, .17), .5 + .5 * nz(lp, 8)) if d.z > -.3 else (.62, .46, .3)
+    ell(F, (0, 0, .3), (.38, .21, .22), None, colf=br); ell(F, (.38, 0, .38), (.17, .12, .13), None, colf=br, rot=(0, .2, 0))
+    ell(F, (.52, 0, .33), (.08, .1, .09), (.3, .2, .13))
+    for y in (-.08, .08): ell(F, (.33, y, .5), (.025, .03, .03), (.35, .23, .15)); eye(F, (.46, y * 1.1, .43), .016)
+    for x, y in ((.22, .12), (.22, -.12), (-.22, .13), (-.22, -.13)): limb(F, [(x, y, .2), (x, y, .08), (x + .02, y, .01)], (.06, .05, .045), (.45, .3, .19))
+def kaaiman(o, yaw, sc):
+    F = Fr(o, yaw, sc)
+    sk = lambda lp, d: (.62, .6, .46) if d.z < -.3 else mix((.25, .28, .16), (.18, .2, .12), .5 + .5 * nz(lp, 12))
+    ell(F, (0, 0, 0), (.48, .16, .06), None, colf=sk); ell(F, (.55, 0, .005), (.3, .08, .045), None, colf=sk); ell(F, (.82, 0, 0), (.08, .05, .03), None, colf=sk)
+    for y in (-.05, .05): ell(F, (.4, y, .055), (.03, .025, .025), (.3, .3, .15)); eye(F, (.41, y, .07), .012, (.7, .6, .2))
+    tl = [(-.4, 0, 0), (-.7, .06, 0), (-1.0, -.04, .01), (-1.3, .03, .01)]
+    limb(F, tl, (.11, .07, .045, .015), lambda p, t: (.24, .27, .15))
+    for i in range(20):
+        x = .3 - i * .07; ell(F, (x, .045, .055 if x > -.4 else .04), (.03, .014, .01), (.2, .22, .12), seg=6, ring=4); ell(F, (x, -.045, .055 if x > -.4 else .04), (.03, .014, .01), (.2, .22, .12), seg=6, ring=4)
+    for x, y in ((.25, .13), (.25, -.13), (-.25, .13), (-.25, -.13)): limb(F, [(x, y * .8, -.02), (x, y * 1.6, -.04), (x + .05, y * 2, -.07)], (.035, .03, .025), (.24, .27, .15))
+def piranha(o, yaw, sc):
+    F = Fr(o, yaw, sc)
+    ell(F, (0, 0, 0), (.19, .05, .11), None, colf=lambda lp, d: (.85, .28, .16) if d.z < -.25 else mix((.62, .64, .62), (.45, .48, .48), .5 + .5 * nz(lp, 25)))
+    eye(F, (.09, .03, .02), .012); eye(F, (.09, -.03, .02), .012)
+    feather(F, (-.12, 0, 0), (-1, 0, .5), (0, 1, 0), .1, .08, (.4, .42, .42)); feather(F, (-.12, 0, 0), (-1, 0, -.5), (0, 1, 0), .1, .08, (.4, .42, .42))
+    feather(F, (-.02, 0, .08), (-.6, 0, 1), (0, 1, 0), .07, .05, (.45, .46, .46))
+def slak(o, yaw, sc):
+    F = Fr(o, yaw, sc); pts, rr = [], []
+    for i in range(40):
+        t = i / 39; a = t * 4.2 * math.pi; r = .02 + .1 * t
+        pts.append((r * math.cos(a) * .9, .02 * (1 - t) - .02, .13 + r * math.sin(a))); rr.append(.012 + .06 * t)
+    limb(F, pts[::-1], rr[::-1], lambda p, t: (.55, .38, .2) if (t * 18) % 2 < 1 else (.78, .6, .35), k=10)
+    ell(F, (.05, 0, .02), (.2, .06, .03), (.55, .52, .45)); ell(F, (.22, 0, .04), (.05, .04, .035), (.55, .52, .45))
+    for y in (-.02, .02): limb(F, [(.24, y, .05), (.29, y * 2, .1)], (.008, .006), (.5, .48, .42))
+def kikker(o, yaw, sc):
+    F = Fr(o, yaw, sc); rd = lambda lp, d: (.05, .05, .05) if nz(lp, 30, 2) > .42 else (.9, .12, .1)
+    ell(F, (0, 0, .07), (.11, .08, .06), None, colf=rd); ell(F, (.09, 0, .09), (.06, .065, .045), None, colf=rd)
+    for y in (-.04, .04): eye(F, (.11, y, .12), .015)
+    bl = (.12, .2, .7)
+    for y in (-1, 1):
+        limb(F, [(.06, y * .06, .06), (.1, y * .1, .03), (.13, y * .1, .005)], (.012, .01, .008), bl)
+        limb(F, [(-.07, y * .06, .06), (-.06, y * .14, .07), (-.13, y * .1, .03), (-.04, y * .13, .005)], (.017, .014, .011, .008), bl)
+def ara(o, yaw, sc):
+    F = Fr(o, yaw, sc); RED = (.85, .1, .08)
+    ell(F, (0, 0, .22), (.1, .09, .2), RED, rot=(0, -.35, 0)); ell(F, (.06, 0, .44), (.085, .075, .08), RED)
+    ell(F, (.1, 0, .44), (.05, .06, .05), (.95, .92, .88))
+    limb(F, [(.12, 0, .46), (.18, 0, .44), (.2, 0, .38), (.18, 0, .34)], (.035, .03, .02, .006), (.92, .88, .8)); ell(F, (.15, 0, .39), (.03, .03, .025), (.15, .15, .15))
+    for y in (-.06, .06): eye(F, (.1, y * 1.1, .46), .01)
+    for sd in (-1, 1):
+        for k, (col, L) in enumerate((((.85, .1, .08), .16), ((.98, .8, .1), .22), ((.1, .35, .85), .3), ((.08, .25, .7), .34))):
+            feather(F, (.02 - .02 * k, sd * .085, .34 - .03 * k), (-.35, 0, -1), (0, sd, 0), L, .1, col, tip=(.1, .3, .8) if k > 1 else None)
+    for k in range(4):
+        feather(F, (-.06, (k - 1.5) * .02, .05), (-.2 - .05 * k, (k - 1.5) * .05, -1), (1, 0, 0), .55 - .04 * k, .045, RED, tip=(.15, .35, .85))
+    for y in (-.04, .04): limb(F, [(.0, y, .04), (.03, y, -.02), (.06, y, -.03)], (.015, .012, .008), (.3, .3, .3))
+def toekan(o, yaw, sc):
+    F = Fr(o, yaw, sc); BL = (.05, .05, .06)
+    ell(F, (0, 0, .2), (.09, .085, .19), BL, rot=(0, -.25, 0)); ell(F, (.06, 0, .4), (.075, .07, .075), BL)
+    ell(F, (.08, 0, .3), (.035, .065, .08), (.98, .95, .75))
+    for y in (-.05, .05): eye(F, (.11, y, .42), .011, (.3, .6, .9))
+    bk = lambda lp, d: (.95, .2, .1) if lp.x > .33 else mix((.95, .75, .1), (.3, .65, .25), ss(.12, .3, lp.x)) if d.z > -.2 else (.95, .5, .1)
+    ell(F, (.24, 0, .41), (.15, .04, .055), None, colf=bk, rot=(0, .25, 0))
+    for k in range(3): feather(F, (-.05, (k - 1) * .02, .04), (-.15, (k - 1) * .1, -1), (1, 0, 0), .22, .06, BL)
+    for sd in (-1, 1): feather(F, (0, sd * .08, .32), (-.3, 0, -1), (0, sd, 0), .28, .11, BL)
+    for y in (-.03, .03): limb(F, [(.0, y, .03), (.03, y, -.02)], (.014, .01), (.35, .45, .7))
+def luiaard(o, yaw, sc):
+    F = Fr(o, yaw, sc); fr = lambda lp, d: mix((.58, .5, .38), (.45, .38, .28), .5 + .5 * nz(lp, 18))
+    ell(F, (0, 0, -.3), (.24, .14, .14), None, colf=fr, rough=.12); ell(F, (.26, 0, -.36), (.09, .09, .085), None, colf=fr, rough=.1)
+    ell(F, (.33, 0, -.37), (.04, .07, .06), (.85, .8, .68))
+    for y in (-.035, .035): ell(F, (.355, y, -.35), (.012, .022, .012), (.12, .09, .07)); eye(F, (.36, y, -.35), .008)
+    for x in (.15, -.17):
+        for y in (-.1, .1): limb(F, [(x, y, -.28), (x + .03, y, -.12), (x + .05, y * .5, -.02), (x + .08, y * .3, .0)], (.05, .04, .03, .02), fr)
+def aap(o, yaw, sc):
+    F = Fr(o, yaw, sc); rb = lambda lp, d: mix((.6, .27, .12), (.45, .2, .1), .5 + .5 * nz(lp, 16))
+    ell(F, (0, 0, .2), (.12, .11, .18), None, colf=rb, rough=.1); ell(F, (.04, 0, .43), (.09, .085, .09), None, colf=rb, rough=.08)
+    ell(F, (.11, 0, .41), (.04, .06, .06), (.15, .1, .08))
+    for y in (-.03, .03): eye(F, (.13, y, .44), .009)
+    for y in (-1, 1):
+        limb(F, [(.03, y * .1, .3), (.12, y * .12, .17), (.18, y * .08, .04), (.2, y * .06, .0)], (.04, .035, .03, .02), rb)
+        limb(F, [(-.05, y * .08, .07), (.08, y * .12, .06), (.1, y * .1, .0)], (.045, .035, .025), rb)
+    limb(F, [(-.1, 0, .05), (-.15, 0, -.25), (-.08, 0, -.5), (.02, 0, -.6), (.06, 0, -.52)], (.03, .028, .025, .02, .015), rb)
+def leguaan(o, yaw, sc):
+    F = Fr(o, yaw, sc); gr = lambda lp, d: (.6, .72, .45) if d.z < -.4 else mix((.35, .62, .25), (.25, .5, .2), .5 + .5 * nz(lp, 14))
+    ell(F, (0, 0, .07), (.2, .065, .06), None, colf=gr); ell(F, (.24, 0, .09), (.07, .045, .045), None, colf=gr)
+    eye(F, (.27, .03, .11), .009); eye(F, (.27, -.03, .11), .009)
+    limb(F, [(-.18, 0, .07), (-.4, .04, .05), (-.62, -.03, .03), (-.82, .02, .02)], (.045, .03, .018, .006), lambda p, t: (.2, .35, .15) if (t * 10) % 2 < 1 else (.38, .62, .27))
+    for i in range(9): ell(F, (.18 - i * .05, 0, .13), (.008, .004, .02), (.45, .6, .3), seg=5, ring=3)
+    for x in (.1, -.12):
+        for y in (-1, 1): limb(F, [(x, y * .05, .06), (x + .02, y * .12, .04), (x + .05, y * .13, .0)], (.02, .016, .012), (.3, .55, .22))
+def vlinder(o, yaw, sc):
+    F = Fr(o, yaw, sc); ell(F, (0, 0, 0), (.06, .012, .012), (.08, .08, .08))
+    for sd in (-1, 1):
+        feather(F, (.01, 0, 0), (.25, sd, .35), (0, 0, 1), .16, .13, (.1, .45, .98), tip=(.02, .05, .15), bend=0)
+        feather(F, (-.01, 0, 0), (-.45, sd, .2), (0, 0, 1), .12, .1, (.12, .5, .95), tip=(.02, .05, .15), bend=0)
+    for y in (-.008, .008): limb(F, [(.05, y, 0), (.09, y * 4, .03)], (.003, .002), (.1, .1, .1))
+def spin(o, yaw, sc):
+    F = Fr(o, yaw, sc); hb = lambda lp, d: mix((.14, .1, .08), (.3, .2, .14), .5 + .5 * nz(lp, 40))
+    ell(F, (.04, 0, .05), (.06, .05, .03), None, colf=hb, rough=.1); ell(F, (-.07, 0, .06), (.08, .07, .06), None, colf=hb, rough=.15)
+    for i in range(4):
+        for sd in (-1, 1):
+            a = (.5 - i * .35) * sd; d = Vector((math.cos(a) * (1 if i < 2 else -1) * .6 + .2, sd * .9, 0)).normalized()
+            limb(F, [(.04, sd * .03, .05), (.04 + d.x * .08, sd * .03 + d.y * .08, .1), (.04 + d.x * .18, sd * .03 + d.y * .18, .0)], (.014, .012, .009), (.18, .13, .1), k=5)
+def mier(o, yaw, sc, blad=True):
+    F = Fr(o, yaw, sc); c = (.45, .18, .08)
+    ell(F, (-.035, 0, .02), (.03, .02, .02), c, seg=7, ring=5); ell(F, (0, 0, .02), (.015, .01, .01), c, seg=6, ring=4); ell(F, (.025, 0, .022), (.015, .014, .013), c, seg=6, ring=4)
+    if blad: feather(F, (.03, 0, .03), (0, .2, 1), (1, 0, 0), .07, .06, (.35, .62, .2), bend=0)
+
+# plekken kiezen: takken aan de kant van de kijker
+picks = []
+def perch(zlo, zhi, gap=1.6):
+    best = sorted([b for b in branch_spots if zlo < b[0].z < zhi and b[0].x < 1.2], key=lambda b: b[0].x + b[0].y)
+    for p, r in best:
+        if all((p - q).length > gap for q in picks): picks.append(p); return p + Vector((0, 0, r * .8))
+    return best[0][0] if best else Vector((-2, -2, 4))
+def ground(x, y, m=.3):
+    for k in range(60):
+        xx, yy = x + R(-.6, .6) * (k > 0), y + R(-.6, .6) * (k > 0)
+        if free(xx, yy, m): return Vector((xx, yy, H(xx, yy)))
+    return Vector((x, y, H(x, y)))
+jaguar(ground(-3.3, -1.6, .5), -2.3, 1.2)
+capibara(ground(1.25, -.9, .3), -.2, 1.1)
+kaaiman(Vector((3.3, -1.2, WL - .015)), .5, 1.3)
+for (x, dy, zz, yw) in ((2.9, .45, -.5, .2), (3.6, .6, -.42, -.3), (4.3, .4, -.58, .4)): piranha(Vector((x, Y0 + dy, zz)), yw, .75)
+slak(Vector((3.9, Y0 + .35, H(3.9, Y0 + .35))), 2.4, .6)
+kikker(ground(-1.0, -3.7, .15), .6, 1.4)
+ara(perch(3.0, 5.0), -.6, 1.0)
+toekan(perch(2.0, 3.6), -.9, .95)
+aap(perch(4.0, 6.5), -.7, 1.1)
+lp_ = perch(2.6, 4.6); luiaard(lp_, .4, 1.1)
+leguaan(perch(1.8, 3.4), .3, 1.0)
+vlinder(Vector((-1.4, -2.6, 1.5)), .5, 1.3); vlinder(Vector((.2, -3.3, 1.1)), -.8, 1.0)
+spin(lg[6] + Vector((0, -.05, .18)), .3, 1.4)
+for i in range(16):
+    t = i / 15; x = -4.0 + 2.2 * t; y = Y0 + .6 + .25 * math.sin(t * 6)
+    mier(Vector((x, y, H(x, y) + .01)), math.atan2(.25 * 6 * math.cos(t * 6) / 2.2, 1), 1.3)
+for i in range(10):
+    a = R(0, 6.28); mier(NC + Vector((math.cos(a) * R(.1, .5), -.06, -.02 + math.sin(a) * .14)), R(0, 6.28), 1.0, blad=i % 3 == 0)
+ani.obj('Dieren', M_ANI)
+
 bark.obj('Stammen en takken', M_BARK); leaves.obj('Bladeren', M_LEAF); small.obj('Kleine planten', M_MISC)
 
 # ---------- licht, camera, render ----------
@@ -414,8 +598,8 @@ sd = bpy.data.lights.new('zon', 'SUN'); sd.energy = 3.6; sd.angle = .12; sd.colo
 so = bpy.data.objects.new('zon', sd); so.rotation_euler = (math.radians(48), 0, math.radians(-35)); sc.collection.objects.link(so)
 cd = bpy.data.cameras.new('cam'); cd.lens = 40
 co = bpy.data.objects.new('cam', cd); sc.collection.objects.link(co); sc.camera = co
-co.location = (-14.0, -17.0, 12.0)
-tgt = Vector((-.2, .3, 1.9)); co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler()
+co.location = (-17.5, -22.0, 9.5)
+tgt = Vector((-.9, .3, 2.9)); co.rotation_euler = (tgt - co.location).to_track_quat('-Z', 'Y').to_euler()
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(sys.argv[3]) if len(sys.argv) > 3 else 40
 sc.cycles.use_denoising = True; sc.render.resolution_x = 1400; sc.render.resolution_y = 950
 sc.view_settings.view_transform = 'AgX' if 'AgX' in [i.identifier for i in sc.view_settings.bl_rna.properties['view_transform'].enum_items] else 'Filmic'
@@ -423,5 +607,9 @@ out = sys.argv[1] if len(sys.argv) > 1 else '/tmp/amazone.png'
 sc.render.filepath = out
 bpy.ops.render.render(write_still=True)
 print('klaar', out)
+if len(sys.argv) > 4:
+    for nm, loc, tg in (('dichtbij1', (-6.5, -9.5, 2.6), (-2.6, -1.4, 1.0)), ('dichtbij2', (-3.5, -9.0, 4.5), (-1.5, 0.0, 3.2)), ('dichtbij3', (1.0, -9.5, 1.2), (2.8, -2.5, -.2))):
+        co.location = loc; co.rotation_euler = (Vector(tg) - co.location).to_track_quat('-Z', 'Y').to_euler()
+        sc.render.filepath = out.replace('.png', '_' + nm + '.png'); bpy.ops.render.render(write_still=True)
 if len(sys.argv) > 2 and sys.argv[2].endswith('.glb'):
     bpy.ops.export_scene.gltf(filepath=sys.argv[2], export_format='GLB', use_selection=False, export_draco_mesh_compression_enable=True)
