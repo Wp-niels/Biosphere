@@ -1,7 +1,8 @@
 # BioSphere – maquette tropisch regenwoud (Amazonegebied), gebouwd met Blender (bpy).
 # Gebruik: python3 tools/blender/amazone.py [uit.png] [uit.glb]
 # Referentie: docs/referenties/amazone-maquette.webp
-import bpy, math, random, sys
+import bpy, math, random, sys, os
+WEB = '--web' in sys.argv  # lichte versie voor de website (python3 amazone.py --web uit.glb)
 from mathutils import Vector, Matrix, Euler, noise
 
 random.seed(7)
@@ -18,9 +19,9 @@ def nz(p, f=1.0, o=0.0): return noise.noise(Vector((p[0] * f + o, p[1] * f - o, 
 
 # ---------- meshbouwer ----------
 class MB:
-    def __init__(s): s.v, s.f, s.c = [], [], []
-    def add(s, verts, faces, cols):
-        o = len(s.v); s.v += verts; s.c += cols; s.f += [tuple(i + o for i in f) for f in faces]
+    def __init__(s): s.v, s.f, s.c, s.u = [], [], [], []
+    def add(s, verts, faces, cols, uvs=None):
+        o = len(s.v); s.v += verts; s.c += cols; s.u += uvs or [(0, 0)] * len(verts); s.f += [tuple(i + o for i in f) for f in faces]
     def obj(s, name, mat, smooth=True):
         me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in s.v], [], s.f); me.update()
         at = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
@@ -28,6 +29,10 @@ class MB:
         for c in s.c: flat += [c[0], c[1], c[2], 1.0]
         at.data.foreach_set('color', flat)
         me.polygons.foreach_set('use_smooth', [smooth] * len(me.polygons))
+        if any(u != (0, 0) for u in s.u):
+            uvl = me.uv_layers.new(name='UV'); li = [0] * len(me.loops); me.loops.foreach_get('vertex_index', li); fu = []
+            for vi in li: fu += s.u[vi]
+            uvl.data.foreach_set('uv', fu)
         o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); me.materials.append(mat)
         print(name, len(s.v), 'punten', len(s.f), 'vlakken'); return o
 
@@ -59,6 +64,8 @@ def leaf(mb, c, axis, nrm, L, W, col, bend=.18, fold=.05, tip=None):
     l = [m[i] + side * (W * .5 * wf[i]) + n2 * (fold * L * wf[i]) for i in (1, 2, 3)]
     r = [m[i] - side * (W * .5 * wf[i]) + n2 * (fold * L * wf[i]) for i in (1, 2, 3)]
     tc = tip or mix(col, (1, 1, .8), .12)
+    if WEB:
+        mc = mix(col, tc, .5); mb.add([m[0], l[1], m[4], r[1], m[2]], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], [col, mc, tc, mc, mc]); return
     cols = [col, col, mix(col, tc, .5), tc, tc] + [col, mix(col, tc, .5), tc] * 2
     F = [(0, 5, 1), (1, 5, 6), (1, 6, 2), (2, 6, 7), (2, 7, 3), (3, 7, 4),
          (0, 1, 8), (1, 9, 8), (1, 2, 9), (2, 10, 9), (2, 3, 10), (3, 4, 10)]
@@ -112,7 +119,7 @@ tr.inputs['Color'].default_value = (.55, .9, .85, 1); gl.inputs['Roughness'].def
 nt.links.new(fr.outputs[0], mx.inputs[0]); nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], o_.inputs['Surface'])
 
 # ---------- bodemblok ----------
-NX, NY, NR = 180, 130, 14
+NX, NY, NR = (120, 86, 10) if WEB else (180, 130, 14)
 soil = MB()
 def topcol(x, y, z):
     p = (x, y, 0)
@@ -210,7 +217,23 @@ wface([(x, Y0) for x in xs if x > xw - .1], (0, -.004)); wface([(X1, y) for y in
 wat.obj('Water', M_WATER, smooth=False)
 
 # ---------- planten ----------
-bark = MB(); leaves = MB(); small = MB()
+bark = MB(); leaves = MB(); small = MB(); crown = MB(); mush = MB()
+if WEB:  # bladatlas tekenen
+    from PIL import Image, ImageDraw
+    AT = Image.new('RGBA', (512, 512), (0, 0, 0, 0)); dr = ImageDraw.Draw(AT)
+    for i in range(90):
+        a = R(0, 6.28); r0 = 220 * math.sqrt(R(0, 1)) * .75; cx, cy = 256 + math.cos(a) * r0, 256 + math.sin(a) * r0
+        b = a + R(-.8, .8); L = R(55, 85); W = L * R(.38, .5); ca, sa = math.cos(b), math.sin(b)
+        pts = []
+        for t, wv in ((0, 0), (.25, .85), (.5, 1), (.75, .7), (1, 0)):
+            pts.append((cx + ca * L * t - sa * W * .5 * wv, cy + sa * L * t + ca * W * .5 * wv))
+        pts += [(cx + ca * L * t + sa * W * .5 * wv, cy + sa * L * t - ca * W * .5 * wv) for t, wv in ((.75, .7), (.5, 1), (.25, .85))]
+        k = R(.72, 1.0); dr.polygon(pts, fill=(int(225 * k), int(250 * k), int(205 * k), 255))
+        dr.line([(cx, cy), (cx + ca * L * .9, cy + sa * L * .9)], fill=(int(170 * k), int(200 * k), int(150 * k), 255), width=2)
+    ATP = os.path.join(os.path.dirname(os.path.abspath(sys.argv[-1])), 'blad_atlas.png'); AT.save(ATP)
+    M_CROWN = bpy.data.materials.new('kroon'); M_CROWN.use_nodes = True; ntc = M_CROWN.node_tree; bc = ntc.nodes['Principled BSDF']
+    it = ntc.nodes.new('ShaderNodeTexImage'); it.image = bpy.data.images.load(ATP)
+    ntc.links.new(it.outputs['Color'], bc.inputs['Base Color']); ntc.links.new(it.outputs['Alpha'], bc.inputs['Alpha']); bc.inputs['Roughness'].default_value = .6
 def barkc(p, t):
     c = mix((.36, .27, .19), (.25, .18, .12), .5 + .5 * nz(p, 4, 1))
     if nz(p, 2.2, 6) > .28 and t < .7: c = mix(c, (.26, .36, .13), .75)
@@ -218,6 +241,17 @@ def barkc(p, t):
 GREENS = [(.17, .40, .11), (.25, .50, .14), (.34, .57, .17), (.13, .31, .09), (.42, .60, .20), (.22, .45, .16)]
 branch_spots = []; trunk_spots = []
 def clump(c, rc, n, tint, flat=.62):
+    if WEB:  # bladplaatjes met een afbeelding van veel bladeren
+        for i in range(n // 12 + 8):
+            d = Vector((R(-1, 1), R(-1, 1), R(-.3, 1))).normalized()
+            p = c + Vector((d.x * rc * .55, d.y * rc * .55, d.z * rc * .5 * flat + rc * .12))
+            nr = (d * .7 + Vector((R(-.5, .5), R(-.5, .5), R(-.5, .5)))).normalized()
+            u = nr.cross(Vector((0, 0, 1)) if abs(nr.z) < .95 else Vector((1, 0, 0))).normalized(); v = nr.cross(u)
+            a = R(0, 6.28); u, v = u * math.cos(a) + v * math.sin(a), v * math.cos(a) - u * math.sin(a)
+            sz = rc * R(.5, .65); g = mix(random.choice(GREENS), tint, .35)
+            lit = ss(-.3, .9, (p.z - c.z) / rc); col = lin(mix(mul(g, .7), mix(g, (.6, .75, .3), .15), lit))
+            crown.add([p - u * sz - v * sz, p + u * sz - v * sz, p + u * sz + v * sz, p - u * sz + v * sz], [(0, 1, 2, 3)], [col] * 4, [(0, 0), (1, 0), (1, 1), (0, 1)])
+        return
     for i in range(n):
         d = Vector((R(-1, 1), R(-1, 1), R(-.45, 1))).normalized()
         r = rc * (.35 + .65 * math.sqrt(R(0, 1)))
@@ -354,8 +388,8 @@ def orchid(p, s, out):
         blob(small, c + out * .01 * s, .012 * s, .012 * s, .012 * s, lin((.75, .15, .45)), seg=5, ring=4)
 def mushroom(p, s):
     st = [p + Vector((0, 0, .14 * s * t / 4)) for t in range(5)]
-    tube(small, st, [.022 * s] * 5, lin((.9, .85, .72)), k=6)
-    blob(small, st[-1] + Vector((0, 0, .01 * s)), .085 * s, .085 * s, .045 * s, None, rough=.05, seg=12, ring=6,
+    tube(mush, st, [.022 * s] * 5, lin((.9, .85, .72)), k=6)
+    blob(mush, st[-1] + Vector((0, 0, .01 * s)), .085 * s, .085 * s, .045 * s, None, rough=.05, seg=12, ring=6,
          colf=lambda q, d: lin((.62, .45, .3)) if d.z > .1 else lin((.88, .82, .7)))
 
 cnt = {'b': 0, 'f': 0}
@@ -386,7 +420,7 @@ for (x, y, s) in ((-2.0, -2.9, 1.3), (-2.15, -2.75, 1.0), (-1.85, -2.7, .8)): mu
 
 # strooisel
 LITTER = [(.55, .32, .14), (.45, .25, .1), (.62, .42, .18), (.35, .2, .1), (.5, .38, .15), (.4, .3, .12)]
-for i in range(3800):
+for i in range(1800 if WEB else 3800):
     x, y = R(X0 + .05, 1.7), R(Y0 + .05, Y1 - .05)
     if H(x, y) < WL + .02: continue
     a = R(0, 6.28); leaf(small, Vector((x, y, H(x, y) + .012)), Vector((math.cos(a), math.sin(a), R(-.05, .05))), Vector((0, 0, 1)), R(.07, .12), R(.035, .06), lin(random.choice(LITTER)), bend=-.05, fold=.04)
@@ -410,6 +444,9 @@ for (x, y, r) in ((3.0, -1.6, .42), (3.9, -.4, .5), (3.2, .9, .36), (4.3, 1.9, .
 
 # ---------- dieren ----------
 ani = MB()
+def done(nm):
+    global ani
+    ani.obj('org_' + nm, M_ANI); ani = MB()
 M_ANI = mat('dier', .5, sub=.05, spec=.4)
 class Fr:
     def __init__(s, o, yaw, sc, pitch=0.0):
@@ -569,27 +606,35 @@ def ground(x, y, m=.3):
         xx, yy = x + R(-.6, .6) * (k > 0), y + R(-.6, .6) * (k > 0)
         if free(xx, yy, m): return Vector((xx, yy, H(xx, yy)))
     return Vector((x, y, H(x, y)))
-jaguar(ground(-3.3, -1.6, .5), -2.3, 1.2)
-capibara(ground(1.25, -.9, .3), -.2, 1.1)
-kaaiman(Vector((3.3, -1.2, WL - .015)), .5, 1.3)
+jaguar(ground(-3.3, -1.6, .5), -2.3, 1.2); done('jaguar')
+capibara(ground(1.25, -.9, .3), -.2, 1.1); done('capibara')
+kaaiman(Vector((3.3, -1.2, WL - .015)), .5, 1.3); done('kaaiman')
 for (x, dy, zz, yw) in ((2.9, .45, -.5, .2), (3.6, .6, -.42, -.3), (4.3, .4, -.58, .4)): piranha(Vector((x, Y0 + dy, zz)), yw, .75)
-slak(Vector((3.9, Y0 + .35, H(3.9, Y0 + .35))), 2.4, .6)
-kikker(ground(-1.0, -3.7, .15), .6, 1.4)
-ara(perch(3.0, 5.0), -.6, 1.0)
-toekan(perch(2.0, 3.6), -.9, .95)
-aap(perch(4.0, 6.5), -.7, 1.1)
-lp_ = perch(2.6, 4.6); luiaard(lp_, .4, 1.1)
-leguaan(perch(1.8, 3.4), .3, 1.0)
-vlinder(Vector((-1.4, -2.6, 1.5)), .5, 1.3); vlinder(Vector((.2, -3.3, 1.1)), -.8, 1.0)
-spin(lg[6] + Vector((0, -.05, .18)), .3, 1.4)
+done('piranha')
+slak(Vector((3.9, Y0 + .35, H(3.9, Y0 + .35))), 2.4, .6); done('appelslak')
+kikker(ground(-1.0, -3.7, .15), .6, 1.4); done('pijlgifkikker')
+ara(perch(3.0, 5.0), -.6, 1.0); done('ara')
+toekan(perch(2.0, 3.6), -.9, .95); done('toekan')
+aap(perch(4.0, 6.5), -.7, 1.1); done('brulaap')
+lp_ = perch(2.6, 4.6); luiaard(lp_, .4, 1.1); done('luiaard')
+leguaan(perch(1.8, 3.4), .3, 1.0); done('leguaan')
+vlinder(Vector((-1.4, -2.6, 1.5)), .5, 1.3); vlinder(Vector((.2, -3.3, 1.1)), -.8, 1.0); done('morphovlinder')
+spin(lg[6] + Vector((0, -.05, .18)), .3, 1.4); done('vogelspin')
 for i in range(16):
     t = i / 15; x = -4.0 + 2.2 * t; y = Y0 + .6 + .25 * math.sin(t * 6)
     mier(Vector((x, y, H(x, y) + .01)), math.atan2(.25 * 6 * math.cos(t * 6) / 2.2, 1), 1.3)
 for i in range(10):
     a = R(0, 6.28); mier(NC + Vector((math.cos(a) * R(.1, .5), -.06, -.02 + math.sin(a) * .14)), R(0, 6.28), 1.0, blad=i % 3 == 0)
-ani.obj('Dieren', M_ANI)
+done('bladsnijmier')
 
-bark.obj('Stammen en takken', M_BARK); leaves.obj('Bladeren', M_LEAF); small.obj('Kleine planten', M_MISC)
+bark.obj('Stammen en takken', M_BARK); leaves.obj('Bladeren', M_LEAF); small.obj('Kleine planten', M_MISC); mush.obj('org_paddenstoel', M_MISC)
+if WEB:
+    crown.obj('Kronen', M_CROWN)
+    kw = dict(filepath=sys.argv[-1], export_format='GLB', export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
+              export_vertex_color='ACTIVE', export_cameras=False, export_lights=False)
+    try: bpy.ops.export_scene.gltf(**kw)
+    except TypeError: kw.pop('export_vertex_color'); bpy.ops.export_scene.gltf(**kw)
+    print('glb', sys.argv[-1], os.path.getsize(sys.argv[-1])); sys.exit(0)
 
 # ---------- licht, camera, render ----------
 w = bpy.data.worlds.new('lucht'); sc.world = w; w.use_nodes = True
