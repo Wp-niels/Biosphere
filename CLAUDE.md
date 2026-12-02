@@ -4,17 +4,23 @@ BioSphere is een interactieve 3D-biologiemethode (Nederlands, voortgezet onderwi
 De gebruiker is docent, geen programmeur: antwoord **kort, in eenvoudig Nederlands**, zonder vakjargon over code.
 
 ## Bestanden
-- `index.html` – de hele website in één bestand (~570 kB, ~3200 lange regels). Three.js r128 via cdnjs. Dit is de enige bron: bewerk dit bestand direct.
+- `index.html` – alleen de HTML-opbouw; laadt `css/stijl.css` en daarna de scripts in vaste volgorde (Three.js r128 via cdnjs). Volgorde van de scripts niet veranderen.
+- `js/` – motor en app: `01-basis` (helpers, menu `LEVELS`), `02-iconen` (`ICONX`), `03-staat` (`S`, `NIV`), `04-leerstof-per-niveau` (`CUR`, `refFor`, `req`), `05-paneel-menu-zoeken`, `06-3d-hulp` (`newWorld`, `pickable`, `std`), `07-processen` (`procList`), `08-motor` (`BUILD`, `depth`, `go`, labels, klikken, opstarten).
+- `lesstof/` – teksten en opdrachten (`TOP`, `INFO`, `TAX`, `STEL`, `AMZD`), per thema één bestand.
+- `werelden/` – de 3D-werelden (`buildX`-functies), per thema één bestand. `modellen/` – Blender-modellen (alleen online te laden).
+- Alle scripts delen één globale ruimte (gewone scripts, geen modules): een `const` uit het ene bestand is in het andere bruikbaar, mits het eerder geladen wordt.
+- `docs/planning.md` – wat klaar is, wat de volgende stap is en de keuzes van de docent. Bijwerken na elke stap.
 - `docs/overdracht.md` – uitgebreide beschrijving van alle werelden, keuzes van de docent en de planning. Lees alleen het deel dat je nodig hebt.
 - `docs/leerdoelen-koppeling.md` – welke leerstof bij welk niveau/leerjaar hoort (Bvj-leerdoelen, syllabus).
 - `docs/referenties/` – referentieafbeeldingen van de docent.
-- `tools/check.mjs` – syntaxcontrole: `node tools/check.mjs` (draait ook automatisch op GitHub).
+- `tools/check.mjs` – syntaxcontrole van alle bestanden: `node tools/check.mjs`. `tools/test-werelden.mjs` – opent alle werelden in een browser en meldt fouten (draait beide automatisch op GitHub). `tools/maak-los.mjs` – maakt `biosphere-los.html` (alles in één bestand, voor het voorbeeldvenster; niet in git).
 
 ## Zuinig werken (belangrijk: de docent wil weinig credits gebruiken)
-- Lees `index.html` **nooit in zijn geheel**. Zoek met `grep -n` naar wat je nodig hebt en lees alleen die regels (regels zijn lang: gebruik `cut -c1-400` of Read met offset/limit).
-- Vaste ankers (zoek met grep): `const LEVELS=` (menu, blokken via `LVGROUP`), `const TOP=` (onderwerpen), `const INFO=`, `const ICONX=` (iconen), `const CUR=` (zichtbaarheid), `function refFor` (leerdoelverwijzing), `const LINKS=` (inzoomen), `function newWorld`, `function buildCel`, `function buildBlad`, `function buildSpier`, `function buildBot`, `function buildArm`, `function buildBloem`, `function buildMeeldraad`, `function buildStamper`, `function buildZaadbeginsel`, `function updVbar`, `const req=`, `const BUILD=id=>` (lijst werelden + `depth`), `function procList` (werelden met processtappen), `function renderHint`, `function go(`, `const TAX=` (indeling organismen, datagedreven), `const TAXM=` (modellen), `function buildTax`, `const STEL=` (orgaanstelsels), `function buildStelsel`, `function buildAarde` (biosfeer: aarde met klikgebieden in `const RG=`; kaarten ingebouwd in `const EARTHIMG=`, houd index.html onder ~1 MB anders blijft het voorbeeldvenster leeg), `function buildAmazone` (wereld `amazone`, onderwerp `regenwoud`; dieren in `const AMZD=`; laadt `modellen/amazone.js` = Blender-model, maken met `tools/blender/maak-web.sh`; werkt alleen online, niet in het voorbeeldvenster).
+- Lees bestanden **nooit in zijn geheel** als dat niet nodig is. Zoek met `grep -rn <anker> js lesstof werelden` en lees alleen die regels (regels zijn lang: gebruik `cut -c1-400` of Read met offset/limit).
+- Vaste ankers (zoek met grep): `const LEVELS=` (menu, blokken via `LVGROUP`), `const TOP=` (onderwerpen), `const INFO=`, `const ICONX=` (iconen), `const CUR=` (zichtbaarheid), `function refFor` (leerdoelverwijzing), `const LINKS=` (inzoomen), `function newWorld`, `function buildCel`, `function buildBlad`, `function buildSpier`, `function buildBot`, `function buildArm`, `function buildBloem`, `function buildMeeldraad`, `function buildStamper`, `function buildZaadbeginsel`, `function updVbar`, `const req=`, `const BUILD=id=>` (lijst werelden + `depth`), `function procList` (werelden met processtappen), `function renderHint`, `function go(`, `const TAX=` (indeling organismen, datagedreven), `const TAXM=` (modellen), `function buildTax`, `const STEL=` (orgaanstelsels), `function buildStelsel`, `function buildAarde` (biosfeer: aarde met klikgebieden in `const RG=`; kaarten ingebouwd in `const EARTHIMG=`, houd alle scripts samen onder ~1 MB, anders werkt de losse versie in het voorbeeldvenster niet), `function buildAmazone` (wereld `amazone`, onderwerp `regenwoud`; dieren in `const AMZD=`; laadt `modellen/amazone.js` = Blender-model, maken met `tools/blender/maak-web.sh`; werkt alleen online, niet in het voorbeeldvenster).
 - Bouw een nieuwe wereld door een bestaande als voorbeeld te nemen (bijv. `buildBot` of `buildSpier`), niet door alles opnieuw uit te zoeken.
-- Na elke wijziging: `node tools/check.mjs`. Geen zware browsertests tenzij de docent erom vraagt.
+- Na elke wijziging: `node tools/check.mjs`. De browsertest draait automatisch op GitHub; lokaal alleen bij grote wijzigingen.
+- Werkwijze: één onderwerp per pull request; eerst ontwerp (plaatje), na akkoord pas inbouwen; `docs/planning.md` bijwerken.
 - Vraag bij grote of onduidelijke wijzigingen eerst kort wat de docent wil; kleine dingen direct doen. Bundel wensen.
 
 ## Opbouw van de code (kort)

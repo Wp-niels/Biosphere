@@ -1,0 +1,31 @@
+# BioSphere – planning en keuzes
+
+Bijwerken na elke stap. Kort houden.
+
+## Bewaarpunten
+- **Versie 1** – commit `c88930f` op `main` (2 dec 2026): aarde, klikgebieden, regenwoud. Alles nog in één bestand.
+- **Versie 2** – na het opsplitsen van de code (dit bestand ontstond toen). De site werkt hetzelfde.
+
+## Klaar
+- Celniveau t/m moleculen en atomen; plant, blad, fotosynthese; spier, bot, arm.
+- Bloem, bestuiving, bevruchting, vrucht, zaad, kieming.
+- Indeling van organismen fase 1 (wacht op beoordeling docent).
+- Biosfeer: aarde (NASA-kaarten, dampkring, zon) met zes klikgebieden.
+- Regenwoud (Amazone): Blender-maquette met boslagen en 15 klikbare organismen (rijk en groep). Werkt alleen online.
+- Ontwerp BioNieuws: `docs/bionieuws-ontwerp.md` (nog niet gebouwd, wacht op antwoorden docent).
+
+## Werkwijze (afgesproken)
+- Eén onderwerp per pull request. Pas mergen na bekijken op de online site.
+- Eerst ontwerp (plaatje), na akkoord pas inbouwen.
+- Automatische controle op GitHub: syntax + alle werelden openen.
+
+## Volgende stappen
+1. Online plek kiezen en instellen (GitHub Pages bij openbare repository, anders Netlify of Cloudflare Pages).
+2. Regenwoud: rivier mooier, dieren verbeteren (luiaard, toekan, brulaap).
+3. Overige klikgebieden uitwerken, één voor één (voorstel: Veluwe eerst).
+4. Windbloem.
+
+## Keuzes van de docent
+- Alleen verplichte leerstof zichtbaar per niveau en leerjaar.
+- Referentieafbeeldingen zijn leidend; dieren per gebied alleen als ze daar echt leven.
+- Geen zoekopdracht ‘vind van elke diergroep een dier’.
