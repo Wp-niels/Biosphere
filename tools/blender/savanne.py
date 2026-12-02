@@ -238,10 +238,12 @@ A2 = acacia(-3.4, 0.9, 3.3, 1.6, 5, 23)  # acacia links
 A3 = acacia(0.4, 3.5, 2.5, 1.2, 4, 37)   # jonge acacia (giraf eet ervan)
 ACS = [(3.3, 2.4, 2.3), (-3.4, .9, 1.8), (.4, 3.5, 1.4)]
 
+VRIJ = [(1.0, -.85), (.6, -1.9), (1.5, -2.7), (4.3, -2.8), (5.1, -1.7), (4.6, .7), (5.4, .1), (3.9, -3.7)]
 # struiken rond de drinkplaats (groener, er is water)
 for i in range(14):
     a = R(0, 6.28); r = PR + R(.6, 1.1); x, y = PC.x + math.cos(a) * r, PC.y + math.sin(a) * r / 1.25
     if not (X0 + .3 < x < X1 - .3 and Y0 + .3 < y < Y1 - .3) or R(0, 1) < .4: continue
+    if any((x - a) ** 2 + (y - b) ** 2 < .9 ** 2 for a, b in VRIJ): continue  # plek vrijhouden voor dieren
     c = Vector((x, y, H(x, y) + .12)); s = R(.18, .3)
     blob(small, c, s, s, s * .7, None, rough=.4, seg=10, ring=7, colf=lambda p, d: lin(mix((.20, .30, .10), (.36, .44, .16), ss(-.6, .8, d.z) * (.6 + .4 * nz(p, 9)))))
 small.obj('Struiken', M_LEAF)
@@ -411,17 +413,31 @@ def mestkever(o, yaw, sc):
         for k in (-1, 1): limb(F, [(x, k * .02, .02), (x, k * .05, .0)], (.004, .003), (.05, .05, .05), k=4)
 
 def gpt(x, y): return Vector((x, y, H(x, y)))
-giraf(gpt(-.75, 3.05), .15, 1.0); done('giraf')
-olifant(gpt(-1.6, .6), -.75, 1.0); done('olifant')
+giraf(gpt(-1.3, 2.3), -.3, 1.0); done('giraf')
+olifant(gpt(-1.0, .0), -.75, 1.0); done('olifant')
 zebra(gpt(1.0, -.85), 0.05, 1.0, graze=True); zebra(gpt(.6, -1.9), .45, 1.0); zebra(gpt(1.5, -2.7), .9, .95, graze=True); done('zebra')
 for (x, y, yw, gz) in ((4.3, -2.8, 2.4, True), (5.1, -1.7, 2.8, False), (4.6, .7, 3.4, True), (5.4, .1, 3.0, True), (3.9, -3.7, 2.0, False)):
     gnoe(gpt(x, y), yw, 1.0, graze=gz)
 done('gnoe')
 leeuw(gpt(-2.3, -3.3), -1.0, 1.0); done('leeuw')
-gier(Vector((-3.2, .8, A2 + .2)), -.6, .75); gier(Vector((3.0, 2.6, A1 + .25)), -1.6, .75); done('gier')
+gier(gpt(-2.9, -1.5), -.9, .75); gier(gpt(-.3, -2.6), 2.2, .75); done('gier')
 mestkever(gpt(-.1, -1.9), 1.2, 1.4); done('mestkever')
 
 bark.obj('Stammen en takken', M_BARK); leaves.obj('org_acacia', M_LEAF)
+
+# ---------- controle: geen dier raakt een boom, rots, termietenheuvel of ander dier ----------
+from mathutils.kdtree import KDTree
+def verts(o): return [o.matrix_world @ v.co for v in o.data.vertices]
+vast = [o for o in sc.objects if o.name in ('Stammen en takken', 'org_acacia', 'Rotsen', 'org_termieten', 'Struiken')]
+pv = [p for o in vast for p in verts(o)]; kd = KDTree(len(pv))
+for i, p in enumerate(pv): kd.insert(p, i)
+kd.balance()
+dieren = [o for o in sc.objects if o.name.startswith('org_') and o.name not in ('org_acacia', 'org_termieten', 'org_gras', 'org_drinkplaats')]
+fout = 0
+for o in dieren:
+    vs = verts(o); d = min(kd.find(p)[2] for p in vs[::3])
+    if d < .12: print('BOTSING', o.name, 'afstand', round(d, 2)); fout += 1
+print('controle botsingen:', 'OK' if not fout else str(fout) + ' fout(en)')
 if WEB:
     kw = dict(filepath=sys.argv[-1], export_format='GLB', export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7,
               export_vertex_color='ACTIVE', export_cameras=False, export_lights=False)
