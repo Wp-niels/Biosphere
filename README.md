@@ -2,7 +2,7 @@
 
 Interactieve 3D-biologiemethode voor het voortgezet onderwijs. Je zoomt van organen naar weefsels, cellen, organellen en moleculen, met uitleg, oefeningen en toetsen per niveau en leerjaar.
 
-Open `index.html` in een browser om de site te bekijken.
+Open `index.html` in een browser om de site te bekijken (download dan de hele map, niet alleen dit bestand). Het regenwoud werkt alleen als de site online staat.
 
 ---
 
@@ -43,10 +43,16 @@ Open `index.html` in een browser om de site te bekijken.
 ## Wat staat waar
 | Bestand | Wat |
 |---|---|
-| `index.html` | De hele website |
+| `index.html` | Startpagina: laadt de opmaak en alle onderdelen hieronder |
+| `css/` | Opmaak (kleuren, lettertypes) |
+| `js/` | De motor: menu, leerpaneel, opdrachten, camera, klikken |
+| `lesstof/` | Alle teksten, leerdoelen, oefeningen en toetsvragen |
+| `werelden/` | De 3D-werelden |
+| `modellen/` | 3D-modellen uit Blender (regenwoud) |
+| `docs/planning.md` | Wat klaar is en wat de volgende stap is |
 | `CLAUDE.md` | Werkafspraken voor Claude Code |
 | `docs/overdracht.md` | Uitgebreide beschrijving en planning |
 | `docs/leerdoelen-koppeling.md` | Welke leerstof bij welk niveau en leerjaar hoort |
 | `docs/referenties/` | Referentieafbeeldingen voor de 3D-modellen |
-| `tools/check.mjs` | Controle op fouten in de code |
+| `tools/` | Controles, test van alle werelden, Blender-scripts, losse versie maken |
 | `.github/workflows/controle.yml` | GitHub controleert de code bij elke wijziging (groen vinkje = in orde) |

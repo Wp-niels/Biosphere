@@ -1,5 +1,5 @@
 name: Controle
-# Bij elke wijziging controleert GitHub of de code geen syntaxfouten bevat.
+# Bij elke wijziging controleert GitHub of de website in orde is.
 # Groen vinkje = in orde. Rood kruisje = er zit een fout in (klik erop voor de melding).
 on: [push, pull_request]
 jobs:
@@ -10,4 +10,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node tools/check.mjs
+      - name: Syntaxcontrole
+        run: node tools/check.mjs
+  werelden:
+    # Opent de website in een browser en bezoekt alle 3D-werelden.
+    runs-on: ubuntu-latest
+    needs: controle
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Browser installeren
+        run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Alle werelden openen
+        run: node tools/test-werelden.mjs schermafbeeldingen
+      - name: Schermafbeeldingen bewaren
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: schermafbeeldingen
+          path: schermafbeeldingen
