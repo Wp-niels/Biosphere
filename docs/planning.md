@@ -47,3 +47,7 @@ Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `d
 - **Versie 1** – commit `c88930f` (2 dec 2026): aarde, klikgebieden, regenwoud. Alles nog in één bestand.
 - **Versie 2** – commit `734fbe5`: code opgesplitst in losse bestanden. De site werkt hetzelfde.
 - **Versie 3** – na deze opruimronde (3 dec 2026): alles samengevoegd, overzicht in README.
+
+## Leeromgeving (nieuw, 3 dec)
+- Stap 1: indeling hoofdstukken/paragrafen en leerdoelen in `docs/leeromgeving-indeling.md` (concept, wacht op docent). Bvj alleen als inspiratie.
+- Volgende: ontwerpplaatje schermen → lege leeromgeving → proefparagraaf L1 §2.2 Plantencel → per hoofdstuk vullen.
