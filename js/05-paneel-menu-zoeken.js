@@ -57,7 +57,7 @@ $('#levels').addEventListener('click',e=>{const k=e.target.closest('[data-k]');i
  const b=e.target.closest('.lv>button');if(b){const lv=b.parentElement;const L=LEVELS.find(x=>x.id===lv.dataset.l);lv.classList.toggle('open');L.open=lv.classList.contains('open');b.setAttribute('aria-expanded',L.open)}});
 $('#navMin').onclick=()=>{document.body.classList.toggle('navmin');setTimeout(resize,30)};
 $('#navBtn').onclick=()=>document.body.classList.toggle('navopen');
-$('#homeBtn').onclick=()=>{go(chain(S.topic)[0]==='plantencel'?'plantencel':'cel');document.body.classList.remove('navopen')};
+$('#homeBtn').onclick=()=>{const r0=chain(S.topic)[0];go(r0==='plantencel'||r0==='bacterie'?r0:'cel');document.body.classList.remove('navopen')};
 
 /* ---------- zoeken ---------- */
 function lev(a,b){const m=[];for(let i=0;i<=b.length;i++)m[i]=[i];for(let j=0;j<=a.length;j++)m[0][j]=j;for(let i=1;i<=b.length;i++)for(let j=1;j<=a.length;j++)m[i][j]=b[i-1]===a[j-1]?m[i-1][j-1]:Math.min(m[i-1][j-1],m[i][j-1],m[i-1][j])+1;return m[b.length][a.length]}
@@ -81,13 +81,14 @@ S.via={};
 const par=x=>S.via[x]!==undefined?S.via[x]:TOP[x].parent;
 function chain(id){const c=[],seen=new Set();let x=id;while(x&&!seen.has(x)){seen.add(x);c.unshift(x);x=par(x)}return c}
 const AL=(at)=>({koolstof:{w:'atoom-C',t:'koolstof',at},stikstof:{w:'atoom-N',t:'stikstof',at},zuurstof:{w:'atoom-O',t:'zuurstof',at},waterstof:{w:'atoom-H',t:'waterstof',at},fosfor:{w:'atoom-P',t:'fosfor',at}});
-const LINKS={aarde:{amazone:{w:'amazone',t:'regenwoud',at:3.2}},cel:{celkern:{w:'chromo',t:'chromosoom',at:2.7},cytoplasma:{w:'water',t:'water',at:1.6},celmembraan:{w:'membraan',t:'membraan',at:7.6}},
+const LINKS={aarde:{amazone:{w:'amazone',t:'regenwoud',at:3.2},koraalrif:{w:'koraalrif',t:'rif',at:3.2}},cel:{celkern:{w:'chromo',t:'chromosoom',at:2.7},cytoplasma:{w:'water',t:'water',at:1.6},celmembraan:{w:'membraan',t:'membraan',at:7.6}},
  chromo:{chromosoom:{w:'nucleo',t:'nucleosoom',at:5,alt:{w:'dna',t:'dna'}},gen:{w:'dna',t:'dna',at:2.2}},
  nucleo:{nucleosoom:{w:'dna',t:'dna',at:2},dna:{w:'dna',t:'dna',at:1.5}},
  dna:{dna:{w:'bp',t:'nucleotide',at:4},basenparen:{w:'bp',t:'nucleotide',at:2.2}},
  water:{zuurstof:{w:'atoom-O',t:'zuurstof',at:1.3},waterstof:{w:'atoom-H',t:'waterstof',at:1.1}},
  bp:AL(2.4)};
 LINKS.plant={celkern:LINKS.cel.celkern,cytoplasma:LINKS.cel.cytoplasma,celmembraan:LINKS.cel.celmembraan,bladgroenkorrel:{w:'chloro',t:'chloroplast',at:2.05}};LINKS.blad={bladmoes:{w:'plant',t:'plantencel',at:4.8}};LINKS.orgblad={bladmoes:{w:'blad',t:'bladmoes',at:3.0}};LINKS.spiercel={spiercel:{w:'cel',t:'cel',at:3.4,note:'Een spiercel is een dierlijke cel. Je ziet nu het algemene model van een dierlijke cel, met de organellen die ook in een spiercel zitten.'}};LINKS.bloem={meeldraad:{w:'meeldraad',t:'meeldraad',at:1.9},stamper:{w:'stamper',t:'stamper',at:2.4}};LINKS.stamper={zaadbeginsel:{w:'zaadbeginsel',t:'zaadbeginsel',at:1.5}};LINKS.peul={zaad:{w:'zaad',t:'zaad',at:1.9}};STELIDS.forEach(t=>{const pw=taxWorld(STEL[t].org);(LINKS[pw]=LINKS[pw]||{})[t]={w:STEL[t].world,t,at:4}});STELIDS.forEach(t=>{const L=LINKS[STEL[t].world]=LINKS[STEL[t].world]||{};STEL[t].organs.forEach(o=>{if(TOP[o.t])L[o.t]={w:TOP[o.t].world,t:o.t,at:2.5}})});TAXIDS.forEach(id=>{const d=TAX[id];if(d.world&&d.parent){const pw=taxWorld(d.parent);(LINKS[pw]=LINKS[pw]||{})[id]={w:d.world,t:id,at:4.5}}});LINKS.spier={bot:{w:'bot',t:'bot',at:3.4,via:'spier'},spiercel:{w:'spiercel',t:'spiercel',at:2.1},spierweefsel:{w:'spiercel',t:'spiercel',at:2.6}};
+LINKS.bacterie={nucleoid:{w:'dna',t:'dna',at:2.4,note:'Bacterie-DNA is net zo gebouwd als jouw DNA: een dubbele helix met de basen A, T, C en G. Alleen is het rond en ligt het los in het cytoplasma.'},plasmide:{w:'dna',t:'dna',at:1.5,note:'Ook een plasmide is een dubbele helix van DNA, alleen veel korter en rond.'}};
 function lk(l){if(!l)return null;if(ok(l.t))return l;if(l.alt&&ok(l.alt.t))return Object.assign({at:l.at},l.alt);return null}
 function linkOf(id,w){w=w||S.world;return lk((LINKS[w]||{})[id]||(LINKS[TOP[id].world]||{})[id]||null)}
 function nextOf(id){const l=linkOf(id);return l&&l.t!==id?l.t:null}
