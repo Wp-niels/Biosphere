@@ -118,6 +118,7 @@ Syllabus: vmbo `BI/K/x.y` (CE tenzij SE vermeld), havo/vwo concept (`M` molecuul
 ## Afbeeldingen (keuze docent, 3 dec)
 - Vooral **2D-afbeeldingen**: overzichtelijk, biologisch correct, passend bij niveau en leerstof. Gemaakt als tekening in de code (SVG): scherp op elk scherm, licht, labels per niveau aan/uit in dezelfde tekening (basis minder labels, havo/vwo meer).
 - Waar een 3D-wereld bestaat: knop **2D ⇄ 3D** bij de afbeelding. De 3D-weergave is een **kijkmodel**: draaien en zoomen mag, maar **geen doorklikken of inzoomen naar andere werelden**, en alleen labels van de begrippen uit die paragraaf.
+- Labels (2D en 3D) zijn aanklikbaar: er verschijnt een korte uitleg over dat begrip in een venstertje op dezelfde pagina. **Geen navigatie** naar andere pagina’s of werelden.
 - Doel: leerling houdt overzicht en blijft bij de stof van de paragraaf.
 
 ---

@@ -51,4 +51,4 @@ Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `d
 ## Leeromgeving (nieuw, 3 dec)
 - Stap 1: 8 thematische hoofdstukken (H1 Basis van het leven … H8 Onderzoeken) met paragrafen per niveau/leerjaar en syllabuskoppeling in `docs/leeromgeving-indeling.md` (concept 2, wacht op docent). Syllabus leidend, Bvj inspiratie; bronnen lokaal in `docs/bronnen/` (niet in git).
 - Volgende: ontwerpplaatje schermen → lege leeromgeving → proefparagraaf L1 §2.2 Plantencel → per hoofdstuk vullen.
-- Afbeeldingen: vooral 2D (SVG, labels per niveau); knop 2D⇄3D waar een wereld bestaat; 3D = kijkmodel zonder doorklikken (keuze docent 3 dec).
+- Afbeeldingen: vooral 2D (SVG, labels per niveau); knop 2D⇄3D waar een wereld bestaat; 3D = kijkmodel zonder doorklikken; labels klikbaar voor korte uitleg, geen navigatie (keuze docent 3 dec).
