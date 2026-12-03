@@ -4,13 +4,13 @@
 
 Lees dit eerst. Daarna: `leerdoelen-koppeling-biosphere.md` (wie wat ziet, onderbouwd met Bvj-leerdoelen en syllabus).
 
-## Waar staat het
+## Waar staat het (VEROUDERD: de site staat nu op GitHub, zie README.md)
 - Live pagina (artifact): https://claude.ai/artifact/VHcMfqcaaoaqyPRjNbG49z
 - Slug: `e511926a-91e3-4f3d-92f2-f2ac91e5248d` · laatste versie bij overdracht: `1796124114-b635`
 - Eén bestand: `index.html` (~580 kB). Ophalen met read_file (paths → lokaal bestand). Bewerken, lokaal testen en daarna publish_files (mode patch, base_version = live versie).
 - Three.js r128 via cdnjs. Opslag: artifact-capabilities `db` en `user` (profiel + voortgang per leerling in `data/users/<id>/`); fallback localStorage.
 
-## Opbouw van de code (alles in index.html)
+## Opbouw van de code (sinds 2 dec opgesplitst in losse bestanden, zie CLAUDE.md)
 - **TOP**: onderwerpen met name, lv, world, parent, (rel), syn, intro[3], goals[3], th[3], deep, ex[], toets[]. Index 0/1/2 = uitlegniveau eenvoudig/standaard/verdiepend. `th` mag een functie zijn. Een doel met prefix `V|` en items met `v:1` zijn alleen voor vwo; items met `d5:1` alleen voor vwo 5–6; items met `h5:1` voor havo 5 en vwo 5–6. Niveau-afhankelijke teksten kunnen via getters (Object.defineProperty op intro/goals index 2). `procLink` op een onderwerp geeft in de introductie een knop ‘▶ Bekijk het proces’.
 - **FS()** = diepgang stofwisseling: 0 (onderbouw, vmbo, havo/vwo t/m 4), 1 (havo 5), 2 (vwo 5–6).
 - **INFO**: per onderwerp look[2], cmp, life, err en terms[[begrip, betekenis, minTier, (1 = alleen vwo, 2 = alleen vwo 5–6, 3 = havo 5 + vwo 5–6)]].
