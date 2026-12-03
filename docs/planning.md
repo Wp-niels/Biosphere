@@ -49,5 +49,5 @@ Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `d
 - **Versie 3** – na deze opruimronde (3 dec 2026): alles samengevoegd, overzicht in README.
 
 ## Leeromgeving (nieuw, 3 dec)
-- Stap 1: indeling hoofdstukken/paragrafen en leerdoelen in `docs/leeromgeving-indeling.md` (concept, wacht op docent). Bvj alleen als inspiratie.
+- Stap 1: 8 thematische hoofdstukken (H1 Basis van het leven … H8 Onderzoeken) met paragrafen per niveau/leerjaar en syllabuskoppeling in `docs/leeromgeving-indeling.md` (concept 2, wacht op docent). Syllabus leidend, Bvj inspiratie; bronnen lokaal in `docs/bronnen/` (niet in git).
 - Volgende: ontwerpplaatje schermen → lege leeromgeving → proefparagraaf L1 §2.2 Plantencel → per hoofdstuk vullen.
