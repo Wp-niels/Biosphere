@@ -81,3 +81,5 @@ body.kijk #labels .lab svg{display:none}
 .lr-stand button{background:#13263a;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14.5px}
 .lr-stand button[aria-pressed="true"]{background:var(--tq);color:#04201e;border-color:var(--tq);font-weight:700}.lr-stand small{color:var(--mut);font-size:13px;flex-basis:100%}
 .lr-uitleg h2+p::first-letter{font-weight:inherit}.lr-ctx{background:#0f2231;border-radius:12px;padding:12px 16px;margin:14px 0;border:1px dashed #2b4a62}.lr-ctx b:first-child{color:var(--warn)}
+.lr-fig .t1{fill:#e8f0f6;font-size:15px;font-weight:600}.lr-fig .t2{fill:#9db0c2;font-size:13px}.lr-fig .t3{fill:#f2bf55;font-size:14px;font-weight:700}.lr-fig .m{text-anchor:middle}.lr-fig .m text{text-anchor:middle}
+.lr-fig .dk,.lr-fig .dk text{fill:#3a2a20}
