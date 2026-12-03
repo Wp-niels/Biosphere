@@ -18,7 +18,7 @@ function enterWorld(id,topic,dir,after,from){if(!R){if(after)after();return}if(t
   if(topic){setTopic(topic)}else{applyHi();renderHint();procReset()}if(after)after()};
  if(dir&&!reduce){trans=true;$('#fade').classList.add('on');setTimeout(()=>{doit();$('#fade').classList.remove('on');setTimeout(()=>trans=false,300)},280)}else doit()}
 const worldOf=id=>TOP[id].world==='cel'&&chain(id).includes('plantencel')?'plant':TOP[id].world;
-function go(id){if(!TOP[id])return;if(id==='cel'||id==='bot')delete S.via[id];if(S.via[id]&&TOP[S.via[id]]&&TOP[S.via[id]].world==='bacterie'&&!chain(S.topic).includes(S.via[id]))delete S.via[id];if(!ok(id)){toast('Dit onderwerp hoort niet bij jouw leerstof.');return}const t=TOP[id];
+function go(id){if(!TOP[id])return;if(S.kijk){if(TOP[id].world===S.world&&typeof lerenInfo==='function')lerenInfo(id);return}if(id==='cel'||id==='bot')delete S.via[id];if(S.via[id]&&TOP[S.via[id]]&&TOP[S.via[id]].world==='bacterie'&&!chain(S.topic).includes(S.via[id]))delete S.via[id];if(!ok(id)){toast('Dit onderwerp hoort niet bij jouw leerstof.');return}const t=TOP[id];
  if(R&&cur&&cur.has.includes(id)&&t.world==='cel'&&id!==cur.has[0])S.via[id]=cur.has[0];
  if(R&&(!cur||!cur.has.includes(id))){const wd=worldOf(id);const dir=cur?(depth(wd)>depth(S.world)?'in':depth(wd)<depth(S.world)?'out':null):null;enterWorld(wd,id,dir);return}
  setTopic(id);if(R&&cur.focus[id])fly(cur.focus[id][0],cur.focus[id][1],null,cur.view&&cur.view[id])}
@@ -63,8 +63,8 @@ function isZoom(t){if(!cur||!t||!TOP[t]||!ok(t)||TOP[t].lv==='processen')return 
 function zoomTargets(){if(!cur)return[];const seen=new Set();labelList().forEach(([t,,,,m])=>{if(m&&t!==S.topic&&isZoom(t))seen.add(t)});return[...seen]}
 /* inzoomen (dubbelklik, hintknop): naar de volgende wereld met een vloeiende camerabeweging, of naar het onderdeel zelf */
 let lastTap=null;
-function selPart(t){const root=cur.has[0];if(t!==root&&!chain(root).includes(t))S.via[t]=root;setTopic(t)}
-function zoomInto(t,h){if(!cur||trans||!TOP[t]||!ok(t))return;const l=lk((LINKS[S.world]||{})[t]);
+function selPart(t){if(S.kijk){if(typeof lerenInfo==='function')lerenInfo(t);return}const root=cur.has[0];if(t!==root&&!chain(root).includes(t))S.via[t]=root;setTopic(t)}
+function zoomInto(t,h){if(S.kijk)return;if(!cur||trans||!TOP[t]||!ok(t))return;const l=lk((LINKS[S.world]||{})[t]);
  if(l){if(cur.has.includes(t)&&S.topic!==t)selPart(t);const f=cur.focus[t];if(f&&!reduce){fly(f[0],Math.max(cur.minD,(l.at||f[1])*.8),420,cur.view&&cur.view[t]);setTimeout(()=>goIn(l),400)}else goIn(l);return}
  if(h&&cur.has.includes(t)){selPart(t);const f=cur.focus[t];const d=t==='celmembraan'||t==='cytoplasma'?(f?f[1]:cam.d):(f?f[1]:Math.min(cam.d,4));fly(t==='celmembraan'?V(0,0,0):h.p,d,null,h.n||(cur.view&&t==='celkern'?cur.view.celkern:null));return}
  if(cur.has.includes(t)){selPart(t);const f=cur.focus[t];if(f)fly(f[0],f[1],null,cur.view&&cur.view[t]);return}

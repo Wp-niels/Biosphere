@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ontwerp leeromgeving – paragraaf</title>
+<style>
+:root{--bg:#08111a;--bg2:#0e1a26;--card:#101c28;--line:#223447;--ink:#e8f0f6;--mut:#9db0c2;--grn:#4bd88a;--tq:#2fd0c8;--blue:#6cb6ff;--warn:#f2bf55;--bad:#ff7a6e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;color:var(--grn)}.crumb{color:var(--mut);font-size:14px}.crumb b{color:var(--ink)}
+select{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin-left:auto}
+.wrap{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 52px)}
+nav{background:var(--bg2);border-right:1px solid var(--line);padding:12px;font-size:14px}
+nav h4{margin:14px 0 6px;color:var(--mut);font-weight:600}
+.ch{display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px}.ch.on{background:#14283a}
+.bar{height:5px;background:var(--line);border-radius:3px;margin:2px 8px 8px}.bar i{display:block;height:100%;background:var(--grn);border-radius:3px}
+.par{padding:4px 8px 4px 20px;color:var(--mut)}.par.on{color:var(--ink);border-left:3px solid var(--tq)}.par.ok::after{content:" ✓";color:var(--grn)}
+main{padding:20px 28px;max-width:860px}
+h1{margin:0 0 4px;font-size:28px}.sub{color:var(--mut);margin-bottom:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:16px 0}
+.box h3{margin:0 0 8px;font-size:17px}.goal li{margin:4px 0}.goal input{accent-color:var(--grn)}
+.t{color:var(--blue);font-weight:600;cursor:help;border-bottom:1px dotted var(--blue)}
+.ref{color:var(--tq);text-decoration:none;border-bottom:1px solid var(--tq)}
+.fig{position:relative}.tog{position:absolute;top:10px;right:10px;display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden;z-index:2}
+.tog button{background:var(--bg2);color:var(--mut);border:0;padding:5px 12px;cursor:pointer}.tog button.on{background:var(--tq);color:#04201e;font-weight:700}
+svg{width:100%;height:auto;display:block}svg .lb{cursor:pointer}svg .lb rect{fill:#0e1a26;stroke:var(--tq)}svg .lb text{fill:var(--ink);font-size:13px}
+.pop{position:absolute;max-width:260px;background:#14283a;border:1px solid var(--tq);border-radius:10px;padding:10px 12px;font-size:14px;display:none;z-index:3}
+.three{display:none;height:330px;border-radius:10px;background:radial-gradient(circle at 50% 45%,#16324a,#08111a);align-items:center;justify-content:center;color:var(--mut);text-align:center}
+.ex{border-left:4px solid var(--warn)}.deep summary{cursor:pointer;font-weight:600;color:var(--tq)}
+.must{border-left:4px solid var(--grn)}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.q .fb{margin-top:8px;padding:8px 12px;border-radius:8px;display:none}
+.back{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--tq);color:#04201e;font-weight:700;border:0;border-radius:24px;padding:10px 18px;box-shadow:0 6px 20px #0008;display:none;cursor:pointer}
+.navb{display:flex;justify-content:space-between;gap:10px;margin:24px 0}.navb a{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none}
+.done{background:var(--grn)!important;color:#04201e!important;font-weight:700}
+.note{font-size:13px;color:var(--warn)}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{display:none}main{padding:16px}h1{font-size:23px}}
+</style></head><body>
+<header><span class="logo">BioSphere · Leren</span>
+<span class="crumb">vmbo basis › leerjaar 1 › H2 Cel en bouw › <b>2.1 De cel</b></span>
+<select id="lv" onchange="setLv(this.value)"><option value="b">Voorbeeld: vmbo basis 1</option><option value="h">Voorbeeld: havo 4</option></select></header>
+<div class="wrap">
+<nav><div class="note">Ontwerp – niet alles werkt</div>
+<h4>Hoofdstukken</h4>
+<div class="ch">H1 Basis van het leven<span>3/4</span></div><div class="bar"><i style="width:75%"></i></div>
+<div class="ch on">H2 Cel en bouw<span>1/4</span></div><div class="bar"><i style="width:25%"></i></div>
+<div class="par on">2.1 De cel</div><div class="par ok">2.2 Bacteriën, schimmels, virussen</div><div class="par">2.3 Weefsels en organen</div><div class="par">2.4 Celdeling</div>
+<div class="ch">H3 Stofwisseling en energie<span>0/3</span></div><div class="bar"><i style="width:0"></i></div>
+<div class="ch">H4 Planten, dieren, gedrag<span>0/4</span></div><div class="bar"><i style="width:0"></i></div>
+<div class="ch">… H5 – H8</div>
+</nav>
+<main>
+<h1>2.1 De cel</h1><div class="sub">± 20 minuten · <span id="sublv">uitleg: eenvoudig</span></div>
+
+<div class="box goal"><h3>🎯 Leerdoelen</h3><ul id="goals"></ul></div>
+
+<p id="intro"></p>
+
+<div class="box fig"><div class="tog"><button class="on" onclick="dim(2)">2D</button><button onclick="dim(3)">3D</button></div>
+<svg id="cell" viewBox="0 0 760 330" aria-label="Plantencel en dierlijke cel">
+ <text x="190" y="22" fill="#9db0c2" font-size="14" text-anchor="middle">Plantencel</text>
+ <text x="560" y="22" fill="#9db0c2" font-size="14" text-anchor="middle">Dierlijke cel</text>
+ <!-- plantencel -->
+ <rect x="70" y="40" width="240" height="250" rx="14" fill="#5c8a3a"/>
+ <rect x="80" y="50" width="220" height="230" rx="10" fill="#c9e7a8" stroke="#2f7d4a" stroke-width="2"/>
+ <rect x="125" y="85" width="140" height="160" rx="40" fill="#b8dcf2" stroke="#5a9cc9"/>
+ <circle cx="110" cy="230" r="22" fill="#a77fd0" stroke="#6b4b94" stroke-width="2"/><circle cx="114" cy="226" r="7" fill="#5b3c80"/>
+ <g fill="#3f9a3a" stroke="#1f5e22"><ellipse cx="105" cy="80" rx="14" ry="8"/><ellipse cx="280" cy="140" rx="8" ry="14"/><ellipse cx="270" cy="255" rx="14" ry="8"/><ellipse cx="100" cy="150" rx="8" ry="14"/></g>
+ <g class="hv" fill="#e48a5a" stroke="#9c4e2a"><ellipse cx="160" cy="262" rx="11" ry="6"/><ellipse cx="285" cy="70" rx="6" ry="11"/></g>
+ <!-- dierlijke cel -->
+ <path d="M450 80 C520 30 650 40 680 110 C720 190 660 290 560 285 C470 282 420 230 430 160 C433 125 438 100 450 80Z" fill="#f6d2c4" stroke="#c97a63" stroke-width="2"/>
+ <circle cx="560" cy="165" r="36" fill="#a77fd0" stroke="#6b4b94" stroke-width="2"/><circle cx="566" cy="158" r="11" fill="#5b3c80"/>
+ <g class="hv" fill="#e48a5a" stroke="#9c4e2a"><ellipse cx="480" cy="210" rx="13" ry="7"/><ellipse cx="640" cy="120" rx="7" ry="13"/><ellipse cx="620" cy="240" rx="13" ry="7"/></g>
+ <g id="labels"></g>
+</svg>
+<div class="three" id="three"><div>🧊 Hier draait het bestaande 3D-model van de cel<br><small>alleen draaien en zoomen · labels klikbaar · geen doorklikken</small></div></div>
+<div class="pop" id="pop"></div>
+<div style="font-size:13px;color:var(--mut)">Tik op een label voor uitleg.</div></div>
+
+<div id="body"></div>
+
+<div class="box ex"><h3>🏠 In het dagelijks leven</h3><p id="ex"></p></div>
+
+<details class="box deep"><summary>Wil je meer weten? (verdieping)</summary><p id="deep"></p></details>
+
+<div class="box must"><h3>✅ Dit moet je kennen</h3><ul id="must"></ul></div>
+
+<div class="box q"><h3>❓ Controlevraag</h3><p id="qq"></p><div id="qa"></div><div class="fb" id="fb"></div></div>
+
+<div class="navb"><a href="#">← 1.4 Determineren</a><a href="#" id="mark" onclick="this.classList.toggle('done');this.textContent=this.classList.contains('done')?'✓ Bestudeerd':'Markeer als bestudeerd';return false">Markeer als bestudeerd</a><a href="#">2.2 Bacteriën →</a></div>
+</main></div>
+<button class="back" id="back" onclick="goBack()">↩ Terug naar 2.1 De cel (waar je was)</button>
+<script>
+const T=(w)=>`<span class="t" data-t="${w}">${w}</span>`;
+const INF={celmembraan:'Dun vliesje om de cel. Het bepaalt welke stoffen de cel in en uit gaan.',cytoplasma:'Vloeibare inhoud van de cel. Hier vinden veel processen plaats.',celkern:'Stuurt de cel aan. In de kern liggen de chromosomen met erfelijke informatie.',celwand:'Stevige laag buiten het celmembraan. Alleen bij planten (en schimmels en bacteriën).',vacuole:'Blaasje met vocht. Bij planten groot: geeft stevigheid.',bladgroenkorrel:'Groen korreltje waarin fotosynthese plaatsvindt. Alleen in groene plantendelen.',mitochondrion:'Hier vindt de verbranding (celademhaling) plaats; levert energie.'};
+const L={b:{lab:['celwand','celmembraan','cytoplasma','celkern','vacuole','bladgroenkorrel'],
+ goals:['Je kunt de delen van een cel noemen en aanwijzen.','Je kunt vertellen wat elk deel doet.','Je kunt een plantencel en een dierlijke cel uit elkaar houden.'],
+ intro:'Alles wat leeft, is gemaakt van cellen. Jij ook! Je bestaat uit heel veel cellen. Ze zijn zo klein dat je ze alleen met een microscoop ziet.',
+ body:`<h3>Delen van elke cel</h3><p>Elke cel heeft een ${T('celmembraan')}. Dat is een dun vliesje om de cel. Binnenin zit ${T('cytoplasma')}. In het cytoplasma ligt de ${T('celkern')}. De celkern is de baas van de cel.</p><h3>Alleen bij planten</h3><p>Een plantencel heeft nog meer: een stevige ${T('celwand')}, een grote ${T('vacuole')} en groene ${T('bladgroenkorrel')}s. In de bladgroenkorrels maakt de plant voedsel. Hoe dat gaat, leer je bij <a class="ref" href="#" onclick="jump();return false">3.2 Fotosynthese</a>.</p>`,
+ ex:'Sla is knapperig door de grote vacuoles: ze zitten vol water. Ligt sla te lang buiten de koelkast, dan verliezen de vacuoles water en wordt de sla slap.',
+ deep:'Er bestaan ook organismen van maar één cel, zoals bacteriën. Daarover lees je in 2.2.',
+ must:['Celmembraan, cytoplasma en celkern zitten in elke cel.','Celwand, vacuole en bladgroenkorrels: alleen bij planten.','De celkern stuurt de cel.'],
+ q:['Welk deel heeft een plantencel wel en een dierlijke cel niet?',[['Celkern','Nee: allebei hebben een celkern.'],['Celwand','Goed! De celwand geeft een plantencel stevigheid.',1],['Celmembraan','Nee: elke cel heeft een celmembraan.']]]},
+h:{lab:['celwand','celmembraan','cytoplasma','celkern','vacuole','bladgroenkorrel','mitochondrion'],
+ goals:['Je kunt de bouw van een eukaryote cel beschrijven, inclusief mitochondriën.','Je kunt de functie van organellen verbinden met processen in de cel.','Je kunt verklaren waarom plantencellen andere organellen hebben dan dierlijke cellen.'],
+ intro:'Je kent de cel al uit de onderbouw. Nu kijk je verder: welke organellen werken samen om de cel in leven te houden?',
+ body:`<h3>Organellen werken samen</h3><p>Het ${T('celmembraan')} regelt het transport van stoffen. In het ${T('cytoplasma')} liggen organellen. De ${T('celkern')} bevat het DNA. In ${T('mitochondrion')}s vindt de verbranding plaats: glucose + zuurstof → energie. Plantencellen hebben ook ${T('bladgroenkorrel')}s voor fotosynthese (<a class="ref" href="#" onclick="jump();return false">3.2</a>), een ${T('celwand')} van cellulose en een grote ${T('vacuole')}.</p>`,
+ ex:'Spiercellen van een marathonloper bevatten extra veel mitochondriën: ze hebben veel energie nodig.',
+ deep:'Mitochondriën en bladgroenkorrels hebben eigen DNA. Volgens de endosymbiosetheorie waren het ooit losse bacteriën.',
+ must:['Functie van celkern, membraan, mitochondrion, bladgroenkorrel, vacuole, celwand.','Plantencellen hebben ook mitochondriën.'],
+ q:['Hebben plantencellen mitochondriën?',[['Nee, ze hebben bladgroenkorrels in plaats daarvan.','Onjuist: planten moeten ook verbranden om energie te krijgen, ook ’s nachts.'],['Ja, want ook plantencellen hebben energie uit verbranding nodig.','Goed! Fotosynthese maakt glucose, verbranding haalt er energie uit.',1]]]}};
+const POS={celwand:[70,40,'l'],celmembraan:[300,180,'r'],cytoplasma:[130,70,'l'],celkern:[110,230,'l'],vacuole:[195,165,'c'],bladgroenkorrel:[280,140,'r'],mitochondrion:[640,120,'r']};
+let lv='b';
+function setLv(v){lv=v;const d=L[v];
+ document.querySelector('.crumb').innerHTML=(v=='b'?'vmbo basis › leerjaar 1':'havo › leerjaar 4')+' › H2 Cel en bouw › <b>2.1 De cel</b>';
+ sublv.textContent=v=='b'?'uitleg: eenvoudig':'uitleg: verdiepend';
+ goals.innerHTML=d.goals.map(g=>`<li><input type=checkbox> ${g}</li>`).join('');
+ intro.textContent=d.intro;body.innerHTML=d.body;ex.textContent=d.ex;deep.textContent=d.deep;must.innerHTML=d.must.map(m=>'<li>'+m+'</li>').join('');
+ qq.textContent=d.q[0];fb.style.display='none';qa.innerHTML=d.q[1].map((o,i)=>`<button onclick="ans(${i})">${o[0]}</button>`).join('');
+ document.querySelectorAll('.hv').forEach(e=>e.style.display=v=='h'?'':'none');
+ const lx={l:20,r:340,c:150};labels.innerHTML=d.lab.map((k,i)=>{const p=POS[k];const x=k=='mitochondrion'?600:(p[2]=='r'?330:p[2]=='c'?150:-5),y=p[2]=='c'?p[1]:(k=='mitochondrion'?310:p[1]);
+  const tx=k=='mitochondrion'?600:(p[2]=='r'?335:p[2]=='c'?160:10);const w=k.length*7.6+14;
+  return `<g class="lb" onclick="pop1(event,'${k}')"><line x1="${p[0]}" y1="${p[1]}" x2="${p[2]=='r'?tx:p[2]=='c'?tx+w/2:tx+w}" y2="${y}" stroke="#2fd0c8"/><rect x="${tx}" y="${y-11}" width="${w}" height="22" rx="6"/><text x="${tx+7}" y="${y+4}">${k}</text></g>`}).join('');
+ document.querySelectorAll('.t').forEach(e=>e.onclick=ev=>pop1(ev,e.dataset.t));}
+function pop1(ev,k){const r=document.querySelector('.fig').getBoundingClientRect();pop.innerHTML=`<b style="color:var(--blue)">${k}</b><br>${INF[k]}`;pop.style.display='block';
+ const f=ev.target.closest('.fig');if(f){pop.style.left=Math.min(ev.clientX-r.left,r.width-270)+'px';pop.style.top=(ev.clientY-r.top+12)+'px';f.appendChild(pop)}else{document.body.appendChild(pop);pop.style.position='fixed';pop.style.left=Math.min(ev.clientX,innerWidth-280)+'px';pop.style.top=(ev.clientY+14)+'px'}
+ setTimeout(()=>document.addEventListener('click',()=>{pop.style.display='none';pop.style.position='absolute'},{once:true}),0);}
+function dim(n){document.querySelectorAll('.tog button').forEach((b,i)=>b.classList.toggle('on',i==n-2));cell.style.display=n==2?'':'none';three.style.display=n==3?'flex':'none';}
+function ans(i){const o=L[lv].q[1][i];fb.style.display='block';fb.style.background=o[2]?'#173d2a':'#3d1d1a';fb.textContent=(o[2]?'✔ ':'✘ ')+o[1];}
+let saved=0;function jump(){saved=scrollY;back.style.display='block';document.querySelector('main').style.opacity=.35;}
+function goBack(){back.style.display='none';document.querySelector('main').style.opacity=1;scrollTo(0,saved);}
+setLv('b');
+</script></body></html>
