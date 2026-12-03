@@ -6,7 +6,7 @@ Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `d
 ## Stand van zaken (3 dec 2026)
 - Alle werk uit eerdere sessies staat in `main` (pull requests 1 t/m 5 en het savanne-ontwerp).
 - Automatische controle: alle 36 werelden openen zonder fouten.
-- De site staat nog **niet online** (zie Volgende stappen, stap 1).
+- De site staat online (gratis, GitHub Pages): https://wp-niels.github.io/Biosphere/ – wordt bijgewerkt bij elke merge naar `main`.
 
 ## Klaar
 | Blok | Wat werkt |
@@ -24,7 +24,7 @@ Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `d
 - **BioNieuws:** `docs/bionieuws-ontwerp.md`. Wacht op antwoorden docent.
 
 ## Volgende stappen (in deze volgorde)
-1. **Site online zetten** met GitHub Pages (de repository is openbaar). Docent: Settings → Pages → Branch `main`, map `/ (root)` → Save.
+1. ~~Site online zetten~~ (klaar, 3 dec).
 2. **Docent bekijkt de online site** en noteert per blok wat goed is en wat beter moet (vooral: indeling organismen fase 1, bacterie).
 3. Savanne: na akkoord inbouwen zoals het koraalrif.
 4. Regenwoud verbeteren: rivier mooier, dieren (luiaard, toekan, brulaap).
