@@ -21,6 +21,7 @@ const LVNAAM={A:'eenvoudig',B:'standaard',A2:'eenvoudig, examenstof',B2:'standaa
 async function lerenLaad(){if(LR.loaded)return;LR.loaded=true;const d=await store.get('leren');if(d&&d.p)LR.data={p:d.p,last:d.last||null}}
 const lerenBewaar=()=>store.set('leren',LR.data);
 const lp=id=>LR.data.p[id]||(LR.data.p[id]={d:0,g:{},q:{}});
+const St=(st,html)=>({st,html}); // blok alleen bij stand: e eenvoudig, s standaard, v verdiepend (bijv. 'sv')
 
 /* ---------- opbouw ---------- */
 function lerenEl(){let e=document.getElementById('leren');if(e)return e;e=document.createElement('section');e.id='leren';e.hidden=true;e.setAttribute('aria-label','Leeromgeving');
@@ -54,18 +55,22 @@ function lerenToon(id,keepHist){const p=lerenPar(id);if(!p)return;const s=lerenS
  const c=lerenInhoud(id,s.v);LR.data.last=id;lerenBewaar();
  if(!c){m.innerHTML=`<h1>${p[0]} ${p[1]}</h1><p class="lr-sub">Binnenkort beschikbaar. Deze paragraaf wordt nog geschreven.</p>${nb}`;m.scrollTop=0;return}
  const pd=lp(id),vwo=lerenProf().niv==='vwo';
- const blok=b=>typeof b==='string'?b:b.fig?lerenFig(c.fig[b.fig],s.v):b.v&&!vwo?'':b.html||'';
- m.innerHTML=`<h1>${p[0]} ${p[1]}</h1><p class="lr-sub">± ${c.min||20} minuten · uitleg: ${LVNAAM[s.v]}${s.nieuw?'':' · herhaling uit leerjaar '+s.y}</p>
+ const st=pd.s||'s',zie=x=>!x||typeof x==='string'||!x.st||x.st.includes(st);
+ const blok=b=>Array.isArray(b)?b.map(blok).join(''):typeof b==='string'?b:!zie(b)?'':b.fig?lerenFig(c.fig[b.fig],s.v):b.v&&!vwo?'':b.html||'';
+ const ST=[['e','Eenvoudig','korter, stap voor stap'],['s','Standaard','de gewone uitleg'],['v','Verdiepend','meer achtergrond en moeilijkere vragen']];
+ m.innerHTML=`<h1>${p[0]} ${p[1]}</h1><p class="lr-sub">± ${c.min||20} minuten${['A2','B2','C'].includes(s.v)?' · examenstof':''}${s.nieuw?'':' · herhaling uit leerjaar '+s.y}</p>
+ <div class="lr-stand" role="group" aria-label="Moeilijkheid van de uitleg"><span>Uitleg:</span>${ST.map(([k,n,u])=>`<button data-st="${k}" aria-pressed="${st===k}" title="${u}">${n}</button>`).join('')}<small>${ST.find(x=>x[0]===st)[2]} · past bij jouw niveau</small></div>
  ${c.voorkennis?`<div class="lr-box lr-vk"><h3>Weet je nog?</h3>${c.voorkennis}</div>`:''}
  <div class="lr-box lr-doel"><h3>Leerdoelen</h3><p class="lr-mini">Vink een leerdoel aan als je het beheerst. Een goed beantwoorde controlevraag vinkt het ook aan.</p>${c.doelen.map((d,j)=>`<label><input type="checkbox" data-g="${j}"${pd.g[j]?' checked':''}> ${d}</label>`).join('')}</div>
- ${c.waarom?`<div class="lr-box lr-waarom"><h3>Waarom leer je dit?</h3>${c.waarom}</div>`:''}
+ ${c.waarom?`<div class="lr-box lr-waarom"><h3>Waarom leer je dit?</h3>${blok(c.waarom)}</div>`:''}
  <div class="lr-uitleg">${c.uitleg.map(blok).join('')}</div>
- ${c.voorbeelden?`<div class="lr-box lr-vb"><h3>In het dagelijks leven</h3>${c.voorbeelden}</div>`:''}
- ${c.verdieping?`<details class="lr-box lr-dp"><summary>Wil je meer weten? (verdieping)</summary>${c.verdieping}</details>`:''}
+ ${c.voorbeelden?`<div class="lr-box lr-vb"><h3>In het dagelijks leven</h3>${blok(c.voorbeelden)}</div>`:''}
+ ${c.verdieping?`<details class="lr-box lr-dp"><summary>Wil je meer weten? (verdieping)</summary>${blok(c.verdieping)}</details>`:''}
  <div class="lr-box lr-begr"><h3>Begrippen</h3><dl>${Object.entries(c.begr).filter(([k])=>!c.begrLijst||c.begrLijst.includes(k)).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>
- <div class="lr-box lr-ken"><h3>Dit moet je kennen</h3><ul>${c.kennen.map(k=>`<li>${k}</li>`).join('')}</ul></div>
- <div class="lr-box lr-vr"><h3>Controlevragen</h3>${c.vragen.map((q,j)=>`<div class="lr-q" data-q="${j}"><p><b>${j+1}.</b> ${q.q}</p>${q.o.map((o,k)=>`<button data-o="${k}">${o[0]}</button>`).join('')}<div class="lr-fb" hidden></div></div>`).join('')}</div>
+ <div class="lr-box lr-ken"><h3>Dit moet je kennen</h3><ul>${c.kennen.filter(zie).map(k=>`<li>${k.html||k}</li>`).join('')}</ul></div>
+ <div class="lr-box lr-vr"><h3>Controlevragen</h3>${c.vragen.map((q,j)=>[q,j]).filter(([q])=>zie(q)).map(([q,j],n)=>`<div class="lr-q" data-q="${j}"><p><b>${n+1}.</b> ${q.q}</p>${q.o.map((o,k)=>`<button data-o="${k}">${o[0]}</button>`).join('')}<div class="lr-fb" hidden></div></div>`).join('')}</div>
  <button class="lr-af${pd.d?' on':''}" id="lrAf">${pd.d?'✓ Bestudeerd':'Markeer als bestudeerd'}</button>${nb}`;
+ m.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{pd.s=b.dataset.st;lerenBewaar();const y=m.scrollTop;lerenToon(id,true);m.scrollTop=y});
  m.querySelectorAll('[data-g]').forEach(b=>b.onchange=()=>{pd.g[b.dataset.g]=b.checked?1:0;lerenBewaar();lerenNav()});
  m.querySelectorAll('.lr-q').forEach(qd=>{const q=c.vragen[+qd.dataset.q];qd.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=q.o[+b.dataset.o];const fb=qd.querySelector('.lr-fb');fb.hidden=false;fb.className='lr-fb '+(o[2]?'ok':'no');fb.innerHTML=(o[2]?'✔ Goed. ':'✘ Niet goed. ')+o[1];
   qd.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(o[2]?'ok':'no');pd.q[qd.dataset.q]=o[2]?1:0;if(o[2]&&q.g!=null){pd.g[q.g]=1;const cb=m.querySelector(`[data-g="${q.g}"]`);if(cb)cb.checked=true}lerenBewaar();lerenNav()})});

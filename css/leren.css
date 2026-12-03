@@ -77,3 +77,7 @@ body.kijk #app{grid-template-columns:minmax(0,1fr)}
  .lr-x{font-size:13px!important}
 }
 body.kijk #labels .lab svg{display:none}
+.lr-stand{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 16px}.lr-stand span{color:var(--mut);font-size:14px;margin-right:2px}
+.lr-stand button{background:#13263a;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14.5px}
+.lr-stand button[aria-pressed="true"]{background:var(--tq);color:#04201e;border-color:var(--tq);font-weight:700}.lr-stand small{color:var(--mut);font-size:13px;flex-basis:100%}
+.lr-uitleg h2+p::first-letter{font-weight:inherit}.lr-ctx{background:#0f2231;border-radius:12px;padding:12px 16px;margin:14px 0;border:1px dashed #2b4a62}.lr-ctx b:first-child{color:var(--warn)}
