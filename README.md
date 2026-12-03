@@ -2,7 +2,7 @@
 
 Interactieve 3D-biologiemethode voor het voortgezet onderwijs. Leerlingen zoomen van de aarde naar organismen, organen, weefsels, cellen, moleculen en atomen, met uitleg, oefeningen en toetsen per niveau en leerjaar.
 
-- **Bekijken:** zodra GitHub Pages aan staat: `https://wp-niels.github.io/biosphere/` (zie onderaan).
+- **Bekijken:** zodra GitHub Pages aan staat: `https://wp-niels.github.io/Biosphere/` (zie onderaan).
 - **Wat klaar is en wat de volgende stap is:** `docs/planning.md`.
 
 ---
@@ -76,6 +76,6 @@ Zuinig met credits: één duidelijke opdracht per keer, kleine wensen bundelen.
 
 1. Ga in GitHub naar je repository → **Settings** → **Pages**.
 2. Bij *Source* kies je **Deploy from a branch**, bij *Branch* **main** en **/ (root)** → **Save**.
-3. Na een paar minuten staat de site op `https://wp-niels.github.io/biosphere/`. Bij elke merge naar `main` wordt hij vanzelf bijgewerkt.
+3. Na een paar minuten staat de site op `https://wp-niels.github.io/Biosphere/`. Bij elke merge naar `main` wordt hij vanzelf bijgewerkt.
 
 Leerlingprofielen en voortgang worden in de eigen browser van de leerling bewaard; er is nog geen inlog.
