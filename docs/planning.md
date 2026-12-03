@@ -53,3 +53,5 @@ Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `d
 - Volgende: ontwerpplaatje schermen → lege leeromgeving → proefparagraaf L1 §2.2 Plantencel → per hoofdstuk vullen.
 - Afbeeldingen: vooral 2D (SVG, labels per niveau); knop 2D⇄3D waar een wereld bestaat; 3D = kijkmodel zonder doorklikken; labels klikbaar voor korte uitleg, geen navigatie (keuze docent 3 dec).
 - Besluiten 3 dec: meiose/populaties ook basis; los van PTA; kruisverwijzingen als link met knop ‘Terug naar waar je was’; begrippen blauw. Volgende: ontwerpplaatje paragraafpagina (2.1 De cel).
+- Stap 3 klaar (3 dec): leeromgeving ingebouwd. Knop ‘Leren’ in de kopbalk. Bestanden: `leren/00-indeling.js` (LH: hoofdstukken/paragrafen/leerjaren), `leren/h2-cel-en-bouw.js` (LP['2.1'] volledig: varianten A/B/A2/B2/C, 2D-tekening met labels per niveau), `js/09-leren.js` (motor), `css/leren.css`. Voortgang in opslag ‘leren’ (bestudeerd, leerdoelen, vragen). 3D-kijkmodel via `S.kijk` (go/selPart/zoomInto geblokkeerd in 08-motor). Overige paragrafen: ‘binnenkort’.
+- Volgende: docent beoordeelt 2.1; daarna per hoofdstuk vullen (nieuw gesprek per hoofdstuk, voorbeeld = LP['2.1']).
