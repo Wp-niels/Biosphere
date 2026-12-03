@@ -1,35 +1,49 @@
 # BioSphere – planning en keuzes
 
-Bijwerken na elke stap. Kort houden.
+Dit is het **ene document** waarin staat wat klaar is en wat de volgende stap is. Bijwerken na elke stap. Kort houden.
+Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `docs/overdracht.md` (naslag).
 
-## Bewaarpunten
-- **Versie 1** – commit `c88930f` op `main` (2 dec 2026): aarde, klikgebieden, regenwoud. Alles nog in één bestand.
-- **Versie 2** – na het opsplitsen van de code (dit bestand ontstond toen). De site werkt hetzelfde.
+## Stand van zaken (3 dec 2026)
+- Alle werk uit eerdere sessies staat in `main` (pull requests 1 t/m 5 en het savanne-ontwerp).
+- Automatische controle: alle 36 werelden openen zonder fouten.
+- De site staat nog **niet online** (zie Volgende stappen, stap 1).
 
 ## Klaar
-- Celniveau t/m moleculen en atomen; plant, blad, fotosynthese; spier, bot, arm.
-- Bloem, bestuiving, bevruchting, vrucht, zaad, kieming.
-- Bacterie (Cellen): staafvormige bacterie met kapsel, celwand, celmembraan, nucleoïde, plasmiden, ribosomen, reservekorrels, zweepdraden en pili. Inzoomen van nucleoïde/plasmide naar DNA. Mesosoom bewust weggelaten (preparatie-artefact). Nog geen leerdoelverwijzing.
-- Indeling van organismen fase 1 (wacht op beoordeling docent).
-- Biosfeer: aarde (NASA-kaarten, dampkring, zon) met zes klikgebieden.
-- Regenwoud (Amazone): Blender-maquette met boslagen en 15 klikbare organismen (rijk en groep). Werkt alleen online.
-- Koraalrif (Great Barrier Reef): diepe maquette met zandgeul tussen twee rifwanden; echte koraalscans (Smithsonian, CC0) en dieren van de docent; 13 klikbare organismen. Werkt alleen online. Maken: `tools/blender/maak-web-koraalrif.sh`.
-- Ontwerp BioNieuws: `docs/bionieuws-ontwerp.md` (nog niet gebouwd, wacht op antwoorden docent).
+| Blok | Wat werkt |
+|---|---|
+| Kleinste bouwstenen | Atomen (O, H, C, N, P, Si), water, DNA, basenparen, nucleosoom, chromosoom; DNA-replicatie, eiwitsynthese |
+| Cellen | Dierlijke cel, plantencel, spiercel, membraan van dichtbij, bladgroenkorrel; bacterie (kapsel, celwand, nucleoïde, plasmiden, zweepdraden, pili – nog geen leerdoelverwijzing) |
+| Weefsels en organen | Blad en bladmoes; spier, bot en beenweefsel, buigspier/strekspier (arm) |
+| Bloemplant | Bloem, meeldraad, stamper, zaadbeginsel; bestuiving, bevruchting, vrucht (peul), zaad (boon), kieming |
+| Processen | Diffusie, osmose, turgor/plasmolyse, actief transport, endo-/exocytose, fotosynthese |
+| Organismen | Indeling fase 1: rijken, dierenrijk, zoogdieren › mens › bewegingsstelsel (**wacht op beoordeling docent**) |
+| Biosfeer | Aarde met zes klikgebieden. Ingebouwd: regenwoud (Amazone, 15 organismen) en koraalrif (13 organismen). Beide werken alleen online. |
+
+## Ontwerpen (nog niet ingebouwd)
+- **Savanne (Serengeti):** Blender-maquette `tools/blender/savanne.py` (droge tijd: gras, 3 schermacacia's, drinkplaats, termietenheuvel, rotsen; giraf, olifant, zebra, gnoe, leeuw, gier, mestkever). Wacht op akkoord docent.
+- **BioNieuws:** `docs/bionieuws-ontwerp.md`. Wacht op antwoorden docent.
+
+## Volgende stappen (in deze volgorde)
+1. **Site online zetten** met GitHub Pages (de repository is openbaar). Docent: Settings → Pages → Branch `main`, map `/ (root)` → Save.
+2. **Docent bekijkt de online site** en noteert per blok wat goed is en wat beter moet (vooral: indeling organismen fase 1, bacterie).
+3. Savanne: na akkoord inbouwen zoals het koraalrif.
+4. Regenwoud verbeteren: rivier mooier, dieren (luiaard, toekan, brulaap).
+5. Overige klikgebieden één voor één (Veluwe, Noordpool, Eindhoven).
+6. Windbloem.
 
 ## Werkwijze (afgesproken)
-- Eén onderwerp per pull request. Pas mergen na bekijken op de online site.
+- Eén onderwerp per sessie en per pull request. Pas samenvoegen na bekijken op de online site.
 - Eerst ontwerp (plaatje), na akkoord pas inbouwen.
-- Automatische controle op GitHub: syntax + alle werelden openen.
-
-## Volgende stappen
-1. Online plek kiezen en instellen (GitHub Pages bij openbare repository, anders Netlify of Cloudflare Pages).
-2. Regenwoud: rivier mooier, dieren verbeteren (luiaard, toekan, brulaap).
-3. Overige klikgebieden uitwerken, één voor één (koraalrif klaar; voorstel: Veluwe).
-   Werkwijze die goed werkte: referentieplaatjes van de docent + echte 3D-modellen (docent of Smithsonian CC0) in Blender.
-4. Windbloem.
+- Werkwijze die goed werkte voor gebieden: referentieplaatjes van de docent + echte 3D-modellen (docent of Smithsonian CC0) in Blender.
+- Automatische controle op GitHub bij elke wijziging (groen vinkje = in orde).
 
 ## Keuzes van de docent
 - Alleen verplichte leerstof zichtbaar per niveau en leerjaar.
 - Referentieafbeeldingen zijn leidend; dieren per gebied alleen als ze daar echt leven.
 - Geen zoekopdracht ‘vind van elke diergroep een dier’.
 - Koraalrif: zwaardvis en witte haai niet gebruikt (leven niet op het rif). Doejong of dolfijn kan erbij als er een model is.
+
+## Bewaarpunten
+- **Versie 1** – commit `c88930f` (2 dec 2026): aarde, klikgebieden, regenwoud. Alles nog in één bestand.
+- **Versie 2** – commit `734fbe5`: code opgesplitst in losse bestanden. De site werkt hetzelfde.
+- **Versie 3** – na deze opruimronde (3 dec 2026): alles samengevoegd, overzicht in README.
