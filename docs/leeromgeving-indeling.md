@@ -85,7 +85,7 @@ Syllabus: vmbo `BI/K/x.y` (CE tenzij SE vermeld), havo/vwo concept (`M` molecuul
 | 6.5 | Anticonceptie en soa's | 2,3 | 2,3 | 2,3 | 2,4 | 2,4 | BI/K/12.5 |
 | 6.6 | DNA, chromosomen en genen 🧊 | 2 | 2,3 | 2,3 | 2,4 | 2,4 | BI/K/13.2 · M8.1 |
 | 6.7 | Erfelijkheid: kruisingen en stambomen | 2 | 2,3 | 2,3 | 2,4 | 2,4 | BI/K/13.4 · M7.1 |
-| 6.8 | Meiose en recombinatie | – | 3 | 3 | 4 | 4 | BI/K/13.3 · M8.3 |
+| 6.8 | Meiose en recombinatie | 3 | 3 | 3 | 4 | 4 | BI/K/13.3 · M8.3 |
 | 6.9 | Van DNA naar eiwit: replicatie, eiwitsynthese, genregulatie 🧊 | – | – | – | 5 | 5 | M1, M3.1, M4, M5 (SE) |
 | 6.10 | Mutaties en biotechnologie | – | 3 | 3 | 4,5 | 4,5 | BI/K/13.5 · M8.2 |
 | 6.11 | Evolutie en soortvorming | 2 | 2,3 | 2,3 | 2,4 | 2,4 | BI/K/13.6 · M8.4, P4 |
@@ -96,7 +96,7 @@ Syllabus: vmbo `BI/K/x.y` (CE tenzij SE vermeld), havo/vwo concept (`M` molecuul
 | 7.1 | Ecosystemen: biotische en abiotische factoren 🧊 | 2,3 | 2,3 | 2,3 | 2,4 | 2,4 | BI/K/6.6 · P2 |
 | 7.2 | Voedselketens, -webben en piramides | 2,3 | 2,3 | 2,3 | 2,4 | 2,4 | BI/K/6.5 · P3.1 |
 | 7.3 | Energiestroom en kringlopen (koolstof, stikstof) | 3 | 3 | 3 | 2,4 | 2,4 | BI/K/6.5 · P1.1, P1.2 |
-| 7.4 | Populaties en evenwicht | – | 3 | 3 | 4 | 4 | P1.3, P2.1, P4.1 |
+| 7.4 | Populaties en evenwicht | 3 | 3 | 3 | 4 | 4 | P1.3, P2.1, P4.1 |
 | 7.5 | Biodiversiteit en natuurbeheer 🧊 | 3 | 3 | 3 | 4 | 4 | BI/K/7 (SE) · P5 (SE) |
 | 7.6 | Mens, milieu en klimaat | 2,3 | 2,3 | 2,3 | 2,4 | 2,4 | BI/K/7 (SE) · P3.2 |
 | 7.7 | Duurzame keuzes: voedsel en energie | 3 | 3 | 3 | 4 | 4 | BI/K/7 (SE) · P3.2 |
@@ -129,8 +129,9 @@ Syllabus: vmbo `BI/K/x.y` (CE tenzij SE vermeld), havo/vwo concept (`M` molecuul
 - **Doorlopend in elk hoofdstuk:** A1 informatievaardigheden, A10 beleven, A15 contexten, A16 kennisontwikkeling (bijvoorbeeld via een klein onderzoekje met een link naar H8).
 - **Uit Bvj overgenomen** (niet in de syllabus, wel nuttig): levensfasen van de mens (6.3), metamorfose (6.2), bloedgroepen (5.6).
 
-## Keuzes om te bespreken
-1. Plantenvoortplanting staat in H6 (bij voortplanting), niet in H4. Akkoord?
-2. Microscoop staat in H8 en niet in H2. Akkoord?
-3. vmbo basis: meiose en populaties overslaan (staan niet in hun syllabus). Akkoord?
-4. Klopt de verdeling over de leerjaren met uw PTA? (Ik heb de volgorde van Bvj aangehouden.)
+## Besluiten docent (3 dec)
+- Plantenvoortplanting in H6; microscoop in H8.
+- Meiose (6.8) en populaties (7.4) ook voor vmbo basis (leerjaar 3).
+- Indeling staat los van het PTA.
+- **Verwijzingen tussen hoofdstukken mogen**, als klikbare link naar die paragraaf. Daarna altijd een duidelijke knop **‘Terug naar waar je was’** (zelfde plek op de pagina).
+- **Begrippen in blauw** in de tekst.
