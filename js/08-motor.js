@@ -1,5 +1,5 @@
 /* BioSphere – 3D-motor: werelden laden, camera, inzoomen, labels, klikken en opstarten */
-const BUILD=id=>id.startsWith('atoom-')?buildAtom(id.slice(6)):TAXW[id]?buildTax(id):STELW[id]?buildStelsel(id):({cel:buildCel,dna:buildDNA,water:buildWater,chromo:buildChromo,nucleo:buildNucleo,bp:buildBP,membraan:buildMembraan,replicatie:buildReplicatie,eiwit:buildEiwit,plant:buildPlant,chloro:buildChloro,foto:buildFoto,blad:buildBlad,orgblad:buildOrgBlad,spier:buildSpier,spiercel:buildSpiercel,bot:buildBot,arm:buildArm,bloem:buildBloem,meeldraad:buildMeeldraad,stamper:buildStamper,zaadbeginsel:buildZaadbeginsel,bestuiving:buildBestuiving,bevruchting:buildBevruchting,peul:buildPeul,zaad:buildZaad,kieming:buildKieming,aarde:buildAarde,amazone:buildAmazone})[id]();
+const BUILD=id=>id.startsWith('atoom-')?buildAtom(id.slice(6)):TAXW[id]?buildTax(id):STELW[id]?buildStelsel(id):({cel:buildCel,dna:buildDNA,water:buildWater,chromo:buildChromo,nucleo:buildNucleo,bp:buildBP,membraan:buildMembraan,replicatie:buildReplicatie,eiwit:buildEiwit,plant:buildPlant,chloro:buildChloro,foto:buildFoto,blad:buildBlad,orgblad:buildOrgBlad,spier:buildSpier,spiercel:buildSpiercel,bot:buildBot,arm:buildArm,bloem:buildBloem,meeldraad:buildMeeldraad,stamper:buildStamper,zaadbeginsel:buildZaadbeginsel,bestuiving:buildBestuiving,bevruchting:buildBevruchting,peul:buildPeul,zaad:buildZaad,kieming:buildKieming,aarde:buildAarde,amazone:buildAmazone,bacterie:buildBacterie})[id]();
 
 function init3D(){try{if(!window.THREE)throw 0;R=new THREE.WebGLRenderer({canvas:$('#cv'),antialias:!low,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,low?1.25:1.75));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.localClippingEnabled=true}catch(e){$('#noGL').style.display='grid';return false}
  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(45,1,.05,200);ray=new THREE.Raycaster();cam.tg=V(0,0,0);
@@ -18,11 +18,11 @@ function enterWorld(id,topic,dir,after,from){if(!R){if(after)after();return}if(t
   if(topic){setTopic(topic)}else{applyHi();renderHint();procReset()}if(after)after()};
  if(dir&&!reduce){trans=true;$('#fade').classList.add('on');setTimeout(()=>{doit();$('#fade').classList.remove('on');setTimeout(()=>trans=false,300)},280)}else doit()}
 const worldOf=id=>TOP[id].world==='cel'&&chain(id).includes('plantencel')?'plant':TOP[id].world;
-function go(id){if(!TOP[id])return;if(id==='cel'||id==='bot')delete S.via[id];if(!ok(id)){toast('Dit onderwerp hoort niet bij jouw leerstof.');return}const t=TOP[id];
+function go(id){if(!TOP[id])return;if(id==='cel'||id==='bot')delete S.via[id];if(S.via[id]&&TOP[S.via[id]]&&TOP[S.via[id]].world==='bacterie'&&!chain(S.topic).includes(S.via[id]))delete S.via[id];if(!ok(id)){toast('Dit onderwerp hoort niet bij jouw leerstof.');return}const t=TOP[id];
  if(R&&cur&&cur.has.includes(id)&&t.world==='cel'&&id!==cur.has[0])S.via[id]=cur.has[0];
  if(R&&(!cur||!cur.has.includes(id))){const wd=worldOf(id);const dir=cur?(depth(wd)>depth(S.world)?'in':depth(wd)<depth(S.world)?'out':null):null;enterWorld(wd,id,dir);return}
  setTopic(id);if(R&&cur.focus[id])fly(cur.focus[id][0],cur.focus[id][1],null,cur.view&&cur.view[id])}
-const depth=w=>w.startsWith('atoom-')?6:TAXD[w]!==undefined?TAXD[w]:({aarde:-8,amazone:-7,peul:-1.5,zaad:-1,kieming:-2,bestuiving:-2,bevruchting:-1.5,bloem:-2,meeldraad:-1.5,stamper:-1.5,zaadbeginsel:-1,arm:-3,bot:-2,spier:-2,spiercel:0,orgblad:-2,blad:-1,cel:0,plant:0,chromo:1,chloro:1,foto:2,membraan:1,water:2,nucleo:2,eiwit:2,dna:3,replicatie:3,bp:4})[w];
+const depth=w=>w.startsWith('atoom-')?6:TAXD[w]!==undefined?TAXD[w]:({aarde:-8,amazone:-7,peul:-1.5,zaad:-1,kieming:-2,bestuiving:-2,bevruchting:-1.5,bloem:-2,meeldraad:-1.5,stamper:-1.5,zaadbeginsel:-1,arm:-3,bot:-2,spier:-2,spiercel:0,bacterie:0,orgblad:-2,blad:-1,cel:0,plant:0,chromo:1,chloro:1,foto:2,membraan:1,water:2,nucleo:2,eiwit:2,dna:3,replicatie:3,bp:4})[w];
 function upTarget(){const c=chain(S.topic);const pp=c[c.length-2];if(pp&&ok(pp)&&cur.has.includes(pp))return pp;for(let i=c.length-2;i>=0;i--){if(ok(c[i])&&!cur.has.includes(c[i]))return c[i]}return null}
 function isoOn(){return S.focus&&!S.markers&&!S.pointTask}
 function applyVis(w){if(!w)return;const iso=isoOn()&&w===cur&&S.topic!==w.has[0]&&!(w.noIso||[]).includes(S.topic);const kf=(w.keepFor||{})[S.topic]||[];w.group.traverse(o=>{if(o.isGroup||o===w.group)return;const t=o.userData.topic;let v=o.userData.decor?FULL():t?!!res(t):true;
@@ -48,11 +48,11 @@ function placeLegend(){const lg=$('#legend'),h=$('#hint');if(!lg)return;if(inner
 let lastUpToast=0;
 function zoomTo(want,user){if(!cur||trans)return;tween=null;
  if(user){const l=lk((LINKS[S.world]||{})[S.topic]);if(l&&l.at&&want<l.at){goIn(l);return}
-  if(want>cur.maxD*1.001&&cam.d>=cur.maxD*.98){if(goUp())return;if(Date.now()-lastUpToast>4000){lastUpToast=Date.now();toast(S.world==='cel'?'Uitzoomen naar weefsels kan via de spiercel: kies Cellen › Spiercel en zoom daar in of uit.':S.world==='orgblad'?'Verder uitzoomen (naar de hele plant) komt later.':S.world==='spier'?'Verder uitzoomen: bekijk Buigspier en strekspier (Organen) voor de spier aan het skelet.':S.world==='bot'||S.world==='arm'?'Verder uitzoomen (naar het hele skelet) komt later.':'Verder uitzoomen komt later.')}}}
+  if(want>cur.maxD*1.001&&cam.d>=cur.maxD*.98){if(goUp())return;if(Date.now()-lastUpToast>4000){lastUpToast=Date.now();toast(S.world==='cel'?'Uitzoomen naar weefsels kan via de spiercel: kies Cellen › Spiercel en zoom daar in of uit.':S.world==='orgblad'?'Verder uitzoomen (naar de hele plant) komt later.':S.world==='spier'?'Verder uitzoomen: bekijk Buigspier en strekspier (Organen) voor de spier aan het skelet.':S.world==='bot'||S.world==='arm'?'Verder uitzoomen (naar het hele skelet) komt later.':S.world==='bacterie'?'Verder uitzoomen (naar een kolonie bacteriën) komt later.':'Verder uitzoomen komt later.')}}}
  cam.d=Math.max(cur.minD,Math.min(cur.maxD,want));syncSlider();dirty=true}
 $('#zIn').onclick=()=>zoomTo(cam.d/1.25,true);$('#zOut').onclick=()=>zoomTo(cam.d*1.25,true);
 $('#zr').oninput=e=>{if(!cur)return;const k=e.target.value/100;zoomTo(Math.exp(Math.log(cur.maxD)-k*(Math.log(cur.maxD)-Math.log(cur.minD))),false)};
-$('#upBtn').onclick=()=>{if(!cur)return;if(!goUp()){if(['bot','arm','spier','orgblad','bloem','bestuiving','bevruchting','peul','kieming'].includes(S.world))toast('Verder uitzoomen komt later.');else go(cur.has[0]==='plantencel'?'plantencel':'cel')}};
+$('#upBtn').onclick=()=>{if(!cur)return;if(!goUp()){if(['bot','arm','spier','orgblad','bloem','bestuiving','bevruchting','peul','kieming','bacterie'].includes(S.world))toast('Verder uitzoomen komt later.');else go(cur.has[0]==='plantencel'?'plantencel':'cel')}};
 $('#legend').addEventListener('click',e=>{const b=e.target.closest('[data-pair]');if(!b||!R)return;S.pair=b.dataset.pair;delete W.bp;if(S.world==='bp')enterWorld('bp',S.topic,null)});
 $('#labBtn').onclick=e=>{S.labels=!S.labels;e.currentTarget.setAttribute('aria-pressed',S.labels);drawLabels()};
 /* labels van de huidige wereld: [onderwerp, tekst, klasse, punt] (alleen verplichte leerstof) */
@@ -94,6 +94,9 @@ function hit(ev){const r=$('#cv').getBoundingClientRect();const m=new THREE.Vect
    if(ORG.includes(t)&&res(t))return mkHit(x);
    if(vac)return mkHit(vac);if(first)return pick(first);return mkHit(x)}
   if(vac)return mkHit(vac);if(first)return pick(first);return null}
+ if(S.world==='bacterie'){const dir=ray.ray.direction;let cy=null,kp=null;for(const x of hs){const u=x.object.userData;if(u.cyto){if(!cy)cy=x;continue}
+  if(u.topic==='kapsel'&&!u.cap){const gz=x.face?Math.abs(x.face.normal.clone().transformDirection(x.object.matrixWorld).dot(dir)):1;if(x===hs[0]&&gz<.4)return mkHit(x);if(!kp)kp=x;continue}return mkHit(x)}
+  if(cy)return mkHit(cy);if(kp)return mkHit(kp);return null}
  return mkHit(hs[0])}
 function mkHit(h){const o=h.object;let p=new THREE.Vector3();if(o.isInstancedMesh&&h.instanceId!=null){const mx=new THREE.Matrix4();o.getMatrixAt(h.instanceId,mx);p.setFromMatrixPosition(mx)}else o.getWorldPosition(p);let n=null;if(o.userData.topic==='mitochondrion'&&S.world==='cel'&&o.parent&&o.parent.type==='Group'){o.parent.getWorldPosition(p);n=V(0,0,-1).applyQuaternion(o.parent.quaternion)}return{topic:res(o.userData.topic),p,n}}
 function bind3D(){const c=$('#cv'),pts=new Map();let down=null,pinch=null;

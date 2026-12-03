@@ -9,6 +9,7 @@ Bijwerken na elke stap. Kort houden.
 ## Klaar
 - Celniveau t/m moleculen en atomen; plant, blad, fotosynthese; spier, bot, arm.
 - Bloem, bestuiving, bevruchting, vrucht, zaad, kieming.
+- Bacterie (Cellen): staafvormige bacterie met kapsel, celwand, celmembraan, nucleoïde, plasmiden, ribosomen, reservekorrels, zweepdraden en pili. Inzoomen van nucleoïde/plasmide naar DNA. Mesosoom bewust weggelaten (preparatie-artefact). Nog geen leerdoelverwijzing.
 - Indeling van organismen fase 1 (wacht op beoordeling docent).
 - Biosfeer: aarde (NASA-kaarten, dampkring, zon) met zes klikgebieden.
 - Regenwoud (Amazone): Blender-maquette met boslagen en 15 klikbare organismen (rijk en groep). Werkt alleen online.
