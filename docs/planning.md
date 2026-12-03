@@ -57,3 +57,4 @@ Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `d
 - Volgende: docent beoordeelt 2.1; daarna per hoofdstuk vullen (nieuw gesprek per hoofdstuk, voorbeeld = LP['2.1']).
 - 2.1 herschreven (uitgebreider, verhaal, begrippen in de tekst uitgelegd, voorbeelden) + knoppen Eenvoudig/Standaard/Verdiepend per paragraaf (blokken met `St(stand,html)`; keuze bewaard per paragraaf). Wacht op beoordeling docent.
 - Uitlegtekeningen bij 2.1: inzoomen hand→cel, cel als bedrijf (metafoor), stevig/slap (vacuole als waterballon), fotosynthese↔verbranding (B2), route eiwit (C). Tekeningen alleen waar ze helpen (keuze docent).
+- Tekeningen 2.1 kritisch herzien (docent): plantencel langwerpig, labels precies op het onderdeel, ER vast aan kernmembraan, inzoomen nu via ui (geen huidcellen), bedrijf-metafoor met gemarkeerde celdelen, lekke band, energie in één cel, exocytose.

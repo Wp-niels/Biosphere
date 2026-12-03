@@ -1,37 +1,6 @@
 /* BioSphere Leren – H2 Cel en bouw van organismen. Opbouw: zie js/09-leren.js (varianten A, B, A2, B2, C). */
 LP['2.1']={
-fig:{cel:{titel:'Plantencel en dierlijke cel (schematisch)',vb:'0 0 980 360',w3d:'cel',
- bij:'Links een plantencel, rechts een dierlijke cel. In werkelijkheid zijn ze 3D en veel kleiner (ongeveer 0,01 tot 0,1 mm).',
- alleen:{mito:['B2','C'],org:['C']},
- svg:`<text x="315" y="38" class="lr-st">Plantencel</text><text x="680" y="38" class="lr-st">Dierlijke cel</text>
- <rect x="190" y="60" width="250" height="260" rx="14" fill="#7aa34e" stroke="#4d7a2c" stroke-width="2"/>
- <rect x="200" y="70" width="230" height="240" rx="9" fill="#d6eeb8" stroke="#2c7a46" stroke-width="2.5"/>
- <rect x="252" y="108" width="140" height="150" rx="45" fill="#bfe0f5" stroke="#5a9cc9" stroke-width="1.5"/>
- <circle cx="228" cy="282" r="22" fill="#b08ad8" stroke="#6b4b94" stroke-width="2"/><circle cx="232" cy="278" r="7" fill="#5b3c80"/>
- <g fill="#48a23f" stroke="#1f5e22" stroke-width="1.5"><ellipse cx="236" cy="92" rx="16" ry="9"/><ellipse cx="222" cy="180" rx="9" ry="16"/><ellipse cx="412" cy="150" rx="9" ry="16"/><ellipse cx="400" cy="288" rx="16" ry="9"/></g>
- <g stroke="#1f5e22" stroke-width="1"><path d="M226 92h20M216 175v10M228 175v10M406 145v10M418 145v10M390 288h20"/></g>
- <g class="mito" fill="#ee9a64" stroke="#9c4e2a" stroke-width="1.5"><ellipse cx="300" cy="290" rx="12" ry="7"/><ellipse cx="415" cy="95" rx="7" ry="12"/><path d="M291 290q4-5 9 0t9 0M415 86q-5 4 0 9t0 9" fill="none"/></g>
- <ellipse cx="680" cy="195" rx="130" ry="115" fill="#f6d6c8" stroke="#c97a63" stroke-width="2.5"/>
- <circle cx="690" cy="185" r="40" fill="#b08ad8" stroke="#6b4b94" stroke-width="2"/><circle cx="698" cy="176" r="11" fill="#5b3c80"/>
- <g class="mito" fill="#ee9a64" stroke="#9c4e2a" stroke-width="1.5"><ellipse cx="610" cy="262" rx="14" ry="8"/><ellipse cx="745" cy="268" rx="14" ry="8"/><ellipse cx="768" cy="140" rx="8" ry="14"/><path d="M599 262q5-5 11 0t11 0M734 268q5-5 11 0t11 0" fill="none"/></g>
- <g class="org" fill="none" stroke="#5f8fc7" stroke-width="2.5"><path d="M605 150q12-14 24-2t24-2"/><path d="M600 168q12-14 24-2t24-2"/><path d="M604 186q10-12 22-2"/></g>
- <g class="org" fill="#3d5f8f"><circle cx="612" cy="146" r="2.2"/><circle cx="628" cy="148" r="2.2"/><circle cx="645" cy="144" r="2.2"/><circle cx="607" cy="164" r="2.2"/><circle cx="624" cy="166" r="2.2"/><circle cx="640" cy="162" r="2.2"/><circle cx="660" cy="250" r="2"/><circle cx="700" cy="292" r="2"/><circle cx="770" cy="200" r="2"/></g>
- <g class="org" fill="none" stroke="#d6a33a" stroke-width="3"><path d="M600 226q14 8 28 0"/><path d="M598 235q16 9 32 0"/><path d="M600 244q14 8 28 0"/></g>`,
- labels:[
-  {t:'celwand',x:191,y:100,lx:175,ly:88},
-  {t:'celmembraan',x:200,y:132,lx:175,ly:130},
-  {t:'bladgroenkorrel',x:222,y:180,lx:175,ly:175},
-  {t:'cytoplasma',x:236,y:224,lx:175,ly:220},
-  {t:'celkern',x:216,y:284,lx:175,ly:266},
-  {t:'mitochondrion',x:296,y:292,lx:175,ly:314,v:['B2','C']},
-  {t:'vacuole',x:388,y:205,lx:452,ly:205,r:1},
-  {t:'celmembraan',x:779,y:120,lx:835,ly:96,r:1},
-  {t:'celkern',x:718,y:182,lx:835,ly:150,r:1},
-  {t:'cytoplasma',x:772,y:215,lx:835,ly:205,r:1},
-  {t:'mitochondrion',x:752,y:268,lx:835,ly:262,r:1,v:['B2','C']},
-  {t:'ER',k:'endoplasmatisch reticulum',x:630,y:150,lx:556,ly:118,v:['C']},
-  {t:'ribosoom',x:612,y:164,lx:556,ly:156,v:['C']},
-  {t:'Golgi-systeem',x:604,y:236,lx:556,ly:244,v:['C']}]}},
+fig:{},
 begr:{
  'cel':'De kleinste eenheid van een organisme die zelf kan leven. Alle organismen bestaan uit één of meer cellen.',
  'celmembraan':'Dun vliesje om de cel. Het laat sommige stoffen wel door en andere niet. Zo bepaalt het welke stoffen de cel in en uit gaan.',
@@ -187,67 +156,115 @@ C:{min:40,
   {q:'Welk organel maakt eiwitten?',g:1,st:'e',o:[['Ribosoom','Ribosomen koppelen aminozuren tot eiwitten.',1],['Vacuole','De vacuole slaat stoffen op.'],['Mitochondrion','Het mitochondrion levert ATP.']]},
   {q:'Een onderzoeker remt de mitochondriën van een kliercel. Wat gebeurt er waarschijnlijk met de uitscheiding van eiwitten?',g:3,st:'v',o:[['Die neemt toe, want er is meer glucose over.','Uitscheiding kost juist energie.'],['Die neemt af, want eiwitsynthese en transport in blaasjes kosten ATP.','Zonder ATP uit de mitochondriën stokt de productieketen.',1],['Die verandert niet, want mitochondriën maken geen eiwitten.','Ze maken de eiwitten niet, maar leveren wel de energie.']]}]}
 };
-/* extra uitlegtekeningen 2.1 (metaforen en voorbeelden) */
+/* uitlegtekeningen 2.1 (cel, inzoomen, metafoor, stevig/slap, energie, eiwitroute) */
 Object.assign(LP['2.1'].fig,{
-zoom:{titel:'Inzoomen: van hand naar cel',vb:'0 0 900 250',labels:[],bij:'Elke stap is ongeveer 10 tot 50 keer zo sterk vergroot als de vorige.',
- svg:`<defs><marker id="pz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2fd0c8"/></marker></defs>
- <g fill="#e9b89a" stroke="#b07a5c" stroke-width="2"><rect x="62" y="95" width="80" height="85" rx="22"/><rect x="62" y="40" width="17" height="70" rx="8"/><rect x="82" y="30" width="17" height="80" rx="8"/><rect x="102" y="34" width="17" height="76" rx="8"/><rect x="122" y="46" width="16" height="64" rx="8"/><rect x="30" y="105" width="44" height="17" rx="8" transform="rotate(-35 52 113)"/></g>
- <circle cx="112" cy="140" r="16" fill="none" stroke="#2fd0c8" stroke-width="2.5"/>
- <circle cx="330" cy="115" r="70" fill="#e9b89a" stroke="#2fd0c8" stroke-width="2.5"/><g fill="none" stroke="#b07a5c" stroke-width="1.6"><path d="M268 95q30-12 60 0t60 0M262 118q34-12 68 0t66 0M268 141q30-12 60 0t58 0"/></g><circle cx="335" cy="118" r="9" fill="none" stroke="#fff" stroke-width="2"/>
- <circle cx="560" cy="115" r="70" fill="#f3d3c2" stroke="#2fd0c8" stroke-width="2.5"/><g fill="#f6dccd" stroke="#c97a63" stroke-width="1.5"><path d="M500 90l30-14 28 12 0 30-30 12-28-12z"/><path d="M558 88l30-12 28 14 0 28-30 12-28-12z"/><path d="M528 130l30-12 28 12 0 30-30 12-28-14z"/><path d="M500 132l28-2 0 30-26 0z"/><path d="M586 130l28 2-2 28-26 0z"/></g><g fill="#9b77c9"><circle cx="529" cy="103" r="6"/><circle cx="587" cy="101" r="6"/><circle cx="557" cy="145" r="6"/></g><circle cx="557" cy="145" r="22" fill="none" stroke="#fff" stroke-width="2"/>
- <circle cx="790" cy="115" r="70" fill="#f6d6c8" stroke="#2fd0c8" stroke-width="2.5"/><path d="M745 95l45-22 45 20 0 46-45 22-45-20z" fill="#f9e0d3" stroke="#c97a63" stroke-width="2.5"/><circle cx="792" cy="117" r="17" fill="#b08ad8" stroke="#6b4b94" stroke-width="2"/>
- <g stroke="#2fd0c8" stroke-width="2" marker-end="url(#pz)"><path d="M160 110h85"/><path d="M405 115h75"/><path d="M635 115h75"/></g>
- <g class="t1 m"><text x="100" y="215">Je hand</text><text x="330" y="215">Huid (loep)</text><text x="560" y="215">Huidcellen (microscoop)</text><text x="790" y="215">Eén cel</text></g>
- <g class="t2 m"><text x="100" y="236">± 18 cm</text><text x="330" y="236">± 1 cm</text><text x="560" y="236">± 0,2 mm</text><text x="790" y="236">± 0,03 mm</text></g>`},
-bedrijf:{titel:'Vergelijking: de cel als een bedrijf',vb:'0 0 900 330',bij:'Een vergelijking helpt om te onthouden wat een celdeel doet. Maar let op: een cel is geen gebouw, alles gebeurt met stoffen.',
- labels:[],
- svg:`<g class="t3"><text x="20" y="28">Elke cel</text><text x="470" y="28">Alleen bij een plantencel</text></g>
- <g class="t2"><text x="20" y="48">bedrijf</text><text x="250" y="48">cel</text><text x="470" y="48">bedrijf / huis</text><text x="700" y="48">cel</text></g>
- <g fill="none" stroke="#9db0c2" stroke-width="2"><rect x="30" y="70" width="64" height="48" rx="4"/><path d="M30 94h22M72 94h22"/><path d="M52 94v-24M72 94v-24"/></g><circle cx="62" cy="82" r="7" fill="#f2bf55"/><path d="M55 104h14v14h-14z" fill="#f2bf55"/>
- <text class="t1" x="108" y="90">Portier</text><text class="t2" x="108" y="108">laat alleen bepaalde</text><text class="t2" x="108" y="122">mensen door</text>
- <path d="M240 95h-12" stroke="#2fd0c8" stroke-width="2"/><path d="M250 70q40 25 0 50" fill="none" stroke="#2c7a46" stroke-width="4"/><g fill="#4bd88a"><circle cx="242" cy="82" r="4"/><circle cx="270" cy="100" r="4"/></g><text class="t1" x="290" y="92">celmembraan</text><text class="t2" x="290" y="110">bepaalt wat in en uit gaat</text>
- <g fill="none" stroke="#9db0c2" stroke-width="2"><circle cx="50" cy="175" r="16"/><circle cx="80" cy="190" r="11"/></g><g fill="#9db0c2"><circle cx="50" cy="175" r="5"/><circle cx="80" cy="190" r="4"/></g>
- <text class="t1" x="108" y="172">Werkvloer</text><text class="t2" x="108" y="190">hier wordt gewerkt</text>
- <rect x="244" y="158" width="36" height="36" rx="8" fill="#d6eeb8"/><g fill="#6a9c48"><circle cx="254" cy="168" r="2.5"/><circle cx="268" cy="182" r="2.5"/><circle cx="262" cy="170" r="2"/></g><text class="t1" x="290" y="172">cytoplasma</text><text class="t2" x="290" y="190">hier gebeurt het werk</text>
- <g fill="none" stroke="#9db0c2" stroke-width="2"><rect x="34" y="236" width="56" height="44" rx="3"/><path d="M44 250h36M44 262h36M44 274h22"/></g>
- <text class="t1" x="108" y="252">Kantoor</text><text class="t2" x="108" y="270">met de handleiding</text>
- <circle cx="262" cy="258" r="18" fill="#b08ad8" stroke="#6b4b94" stroke-width="2"/><circle cx="266" cy="254" r="6" fill="#5b3c80"/><text class="t1" x="290" y="252">celkern</text><text class="t2" x="290" y="270">stuurt de cel, bevat de</text><text class="t2" x="290" y="284">erfelijke informatie</text>
- <path d="M450 60v250" stroke="#223447" stroke-width="2"/>
- <g fill="none" stroke="#9db0c2" stroke-width="2"><path d="M478 72h70M478 86h70M478 100h70M478 114h70"/><path d="M500 72v14M526 86v14M500 100v14M526 114v0"/></g>
- <text class="t1" x="560" y="90">Stevige muur</text><text class="t2" x="560" y="108">geeft vorm</text>
- <rect x="690" y="70" width="40" height="40" rx="5" fill="#7aa34e" stroke="#4d7a2c" stroke-width="2"/><rect x="697" y="77" width="26" height="26" rx="3" fill="#d6eeb8"/><text class="t1" x="742" y="90">celwand</text><text class="t2" x="742" y="108">stevigheid en vorm</text>
- <ellipse cx="512" cy="180" rx="30" ry="24" fill="#bfe0f5" stroke="#5a9cc9" stroke-width="2"/><path d="M512 204l-4 10h8z" fill="#5a9cc9"/>
- <text class="t1" x="560" y="172">Waterballon</text><text class="t2" x="560" y="190">vol = stevig</text>
- <rect x="690" y="158" width="40" height="40" rx="12" fill="#bfe0f5" stroke="#5a9cc9" stroke-width="2"/><text class="t1" x="742" y="172">vacuole</text><text class="t2" x="742" y="190">celvocht, stevigheid</text>
- <g fill="#f2bf55"><circle cx="492" cy="246" r="9"/></g><g stroke="#f2bf55" stroke-width="2"><path d="M492 230v-6M478 238l-5-4M506 238l5-4"/></g><rect x="482" y="258" width="56" height="26" rx="3" fill="#2f5a7a" stroke="#9db0c2" stroke-width="2"/><path d="M500 258v26M520 258v26M482 271h56" stroke="#9db0c2"/>
- <text class="t1" x="560" y="252">Zonnepaneel</text><text class="t2" x="560" y="270">energie uit licht</text>
- <ellipse cx="710" cy="262" rx="20" ry="12" fill="#48a23f" stroke="#1f5e22" stroke-width="2"/><path d="M696 262h28" stroke="#1f5e22"/><text class="t1" x="742" y="252">bladgroenkorrel</text><text class="t2" x="742" y="270">fotosynthese</text>`},
-turgor:{titel:'Stevig of slap: de vacuole als waterballon',vb:'0 0 900 270',labels:[],bij:'Links: genoeg water. De vacuole drukt de cel tegen de celwand, net als lucht in een opgepompte band. Rechts: te weinig water. Er is minder druk en de cel wordt slap.',
+cel:{titel:'Plantencel en dierlijke cel (schematisch)',vb:'0 0 1000 380',w3d:'cel',
+ bij:'Links een plantencel, rechts een dierlijke cel, allebei als doorsnede. In het echt zijn ze driedimensionaal en ongeveer 0,01 tot 0,1 mm groot.',
+ alleen:{mito:['B2','C'],org:['C']},
+ svg:`<text x="315" y="32" class="lr-st">Plantencel</text><text x="720" y="32" class="lr-st">Dierlijke cel</text>
+ <rect x="230" y="50" width="170" height="300" rx="10" fill="#7aa34e" stroke="#4d7a2c" stroke-width="2"/>
+ <rect x="239" y="59" width="152" height="282" rx="6" fill="#d6eeb8" stroke="#2c7a46" stroke-width="2.5"/>
+ <rect x="262" y="82" width="106" height="200" rx="30" fill="#bfe0f5" stroke="#5a9cc9" stroke-width="1.8"/>
+ <circle cx="290" cy="312" r="20" fill="#b08ad8" stroke="#6b4b94" stroke-width="2"/><circle cx="294" cy="308" r="6" fill="#5b3c80"/>
+ <g fill="#48a23f" stroke="#1f5e22" stroke-width="1.5"><ellipse cx="250" cy="120" rx="7" ry="15"/><ellipse cx="250" cy="200" rx="7" ry="15"/><ellipse cx="380" cy="150" rx="7" ry="15"/><ellipse cx="380" cy="240" rx="7" ry="15"/><ellipse cx="330" cy="70" rx="15" ry="7"/><ellipse cx="355" cy="318" rx="15" ry="7"/></g>
+ <g stroke="#1f5e22" stroke-width="1"><path d="M246 115v10M254 115v10M246 195v10M254 195v10M376 145v10M384 145v10M376 235v10M384 235v10M325 66v8M335 66v8M350 314v8M360 314v8"/></g>
+ <g class="mito" fill="#ee9a64" stroke="#9c4e2a" stroke-width="1.5"><ellipse cx="250" cy="270" rx="6" ry="11"/><ellipse cx="288" cy="70" rx="11" ry="6"/><path d="M250 261q-4 4 0 9t0 9M279 70q5-4 9 0t9 0" fill="none"/></g>
+ <ellipse cx="720" cy="200" rx="140" ry="120" fill="#f6d6c8" stroke="#c97a63" stroke-width="2.5"/>
+ <circle cx="730" cy="195" r="42" fill="#b08ad8" stroke="#6b4b94" stroke-width="2.5"/><circle cx="740" cy="185" r="11" fill="#5b3c80"/>
+ <g class="mito" fill="#ee9a64" stroke="#9c4e2a" stroke-width="1.5"><ellipse cx="680" cy="112" rx="15" ry="8"/><ellipse cx="796" cy="262" rx="16" ry="9"/><ellipse cx="800" cy="135" rx="9" ry="15"/><path d="M668 112q6-5 12 0t12 0M783 262q6-5 13 0t13 0M800 123q-5 6 0 12t0 12" fill="none"/></g>
+ <g class="org" fill="none" stroke="#5f8fc7" stroke-width="3"><path d="M701 166Q665 140 635 160"/><path d="M688 190Q652 166 620 188"/><path d="M692 212Q660 196 630 216"/></g>
+ <g class="org" fill="#2f4f7f"><circle cx="666.5" cy="151.5" r="2.6"/><circle cx="647" cy="153.8" r="2.6"/><circle cx="670.3" cy="180.9" r="2.6"/><circle cx="636.3" cy="179.9" r="2.6"/><circle cx="660.5" cy="205" r="2.6"/><circle cx="639" cy="210.8" r="2.6"/><circle cx="760" cy="290" r="2.2"/><circle cx="830" cy="200" r="2.2"/><circle cx="700" cy="300" r="2.2"/></g>
+ <g class="org" fill="none" stroke="#d6a33a" stroke-width="3.5"><path d="M625 255Q650 268 675 255"/><path d="M622 265Q650 280 678 265"/><path d="M625 275Q650 290 675 275"/></g><g class="org" fill="#f3d27a" stroke="#d6a33a" stroke-width="1.5"><circle cx="686" cy="250" r="4"/><circle cx="690" cy="283" r="4"/></g>`,
+ labels:[
+  {t:'celwand',x:234.5,y:100,lx:200,ly:72},
+  {t:'celmembraan',x:239,y:160,lx:200,ly:116},
+  {t:'bladgroenkorrel',x:250,y:200,lx:200,ly:164},
+  {t:'cytoplasma',x:252,y:240,lx:200,ly:212},
+  {t:'mitochondrion',x:250,y:272,lx:200,ly:260,v:['B2','C']},
+  {t:'celkern',x:284,y:316,lx:200,ly:312},
+  {t:'vacuole',x:345,y:190,lx:420,ly:190,r:1},
+  {t:'celmembraan',x:813,y:110,lx:880,ly:88,r:1},
+  {t:'celkern',x:748,y:208,lx:880,ly:150,r:1},
+  {t:'cytoplasma',x:822,y:222,lx:880,ly:212,r:1},
+  {t:'mitochondrion',x:806,y:264,lx:880,ly:272,r:1,v:['B2','C']},
+  {t:'ribosoom',x:647,y:153.8,lx:560,ly:118,v:['C']},
+  {t:'ER',k:'endoplasmatisch reticulum',x:653,y:177.5,lx:560,ly:172,v:['C']},
+  {t:'Golgi-systeem',x:650,y:272.5,lx:560,ly:262,v:['C']}]},
+zoom:{titel:'Inzoomen: van ui naar cel',vb:'0 0 900 270',labels:[],bij:'Het vliesje tussen de rokken van een ui is maar één cellaag dik. Daarom zie je de cellen onder de microscoop goed. Een ui groeit onder de grond: de cellen hebben geen bladgroenkorrels.',
+ svg:`<defs><marker id="pz" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2fd0c8"/></marker><clipPath id="cz3"><circle cx="560" cy="120" r="68"/></clipPath></defs>
+ <path d="M100 58C72 66 52 108 56 148C60 184 82 200 100 200C118 200 140 184 144 148C148 108 128 66 100 58Z" fill="#d9a55b" stroke="#8a5a2b" stroke-width="2"/><path d="M100 58C96 48 98 36 104 28M100 58C104 48 110 42 114 40" fill="none" stroke="#8a5a2b" stroke-width="2"/><g stroke="#b9853f" stroke-width="1.4" fill="none"><path d="M100 64C86 90 80 130 88 196M100 64C114 90 120 130 112 196M100 62V198"/></g><g stroke="#c9b79a" stroke-width="1.5"><path d="M88 200l-6 10M96 201l-2 11M104 201l2 11M112 200l6 10"/></g>
+ <circle cx="112" cy="150" r="13" fill="none" stroke="#2fd0c8" stroke-width="2.5"/>
+ <circle cx="330" cy="120" r="70" fill="#1a2a36" stroke="#2fd0c8" stroke-width="2.5"/><path d="M272 150C290 90 360 76 392 96L384 112C356 98 302 108 290 158Z" fill="#f3ecd0" stroke="#c9b37a" stroke-width="2"/><path d="M290 158C302 108 356 98 384 112L388 104C350 94 312 110 300 140" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/><path d="M300 140C312 122 330 112 350 112L344 134C330 132 318 140 312 150Z" fill="#fffbe8" fill-opacity=".55" stroke="#ffffff" stroke-width="1.2"/><text class="t2" x="350" y="150">vliesje</text>
+ <circle cx="328" cy="128" r="10" fill="none" stroke="#2fd0c8" stroke-width="2"/>
+ <circle cx="560" cy="120" r="70" fill="#f4f0dc" stroke="#2fd0c8" stroke-width="2.5"/>
+ <g clip-path="url(#cz3)" fill="#f8f5e6" stroke="#8b8f6a" stroke-width="2"><path d="M480 60h70v22h-70zM550 60h75v22h-75zM625 60h60v22h-60zM480 82h40v22h-40zM520 82h72v22h-72zM592 82h70v22h-70zM662 82h30v22h-30zM480 104h68v22h-68zM548 104h70v22h-70zM618 104h70v22h-70zM480 126h35v22h-35zM515 126h72v22h-72zM587 126h72v22h-72zM659 126h30v22h-30zM480 148h66v22h-66zM546 148h72v22h-72zM618 148h70v22h-70zM480 170h40v22h-40zM520 170h70v22h-70zM590 170h70v22h-70z"/></g>
+ <g clip-path="url(#cz3)" fill="#4a6fc9"><ellipse cx="530" cy="71" rx="5" ry="4"/><ellipse cx="570" cy="93" rx="5" ry="4"/><ellipse cx="640" cy="93" rx="5" ry="4"/><ellipse cx="520" cy="115" rx="5" ry="4"/><ellipse cx="600" cy="115" rx="5" ry="4"/><ellipse cx="560" cy="137" rx="5" ry="4"/><ellipse cx="630" cy="137" rx="5" ry="4"/><ellipse cx="530" cy="159" rx="5" ry="4"/><ellipse cx="600" cy="159" rx="5" ry="4"/><ellipse cx="560" cy="181" rx="5" ry="4"/></g>
+ <rect x="548" y="104" width="70" height="22" fill="none" stroke="#2fd0c8" stroke-width="2.5"/>
+ <circle cx="790" cy="120" r="70" fill="#1a2a36" stroke="#2fd0c8" stroke-width="2.5"/><rect x="728" y="96" width="124" height="48" rx="4" fill="#c9cfa8" stroke="#7d8560" stroke-width="2"/><rect x="733" y="101" width="114" height="38" rx="3" fill="#f6f2df" stroke="#a7ae86" stroke-width="1.5"/><rect x="743" y="106" width="96" height="28" rx="10" fill="#dcecf5" stroke="#8fb6cc" stroke-width="1.2"/><ellipse cx="742" cy="120" rx="7" ry="9" fill="#4a6fc9"/>
+ <g stroke="#2fd0c8" stroke-width="2" marker-end="url(#pz)"><path d="M155 125h95"/><path d="M405 120h75"/><path d="M635 120h75"/></g>
+ <g class="t1 m"><text x="100" y="232">Een ui</text><text x="330" y="232">Rok met vliesje</text><text x="560" y="232">Vliesje (microscoop)</text><text x="790" y="232">Eén cel</text></g>
+ <g class="t2 m"><text x="100" y="254">± 6 cm</text><text x="330" y="254">stukje ± 1 cm</text><text x="560" y="254">beeld ± 1 mm, kernen gekleurd</text><text x="790" y="254">± 0,25 mm</text></g>`},
+bedrijf:{titel:'Vergelijking: de cel als een bedrijf',vb:'0 0 920 330',labels:[],bij:'Een vergelijking helpt om te onthouden wat een celdeel doet. Maar een cel is geen gebouw: alles gebeurt met stoffen. Het gekleurde deel van elk celletje rechts is het celdeel waar het om gaat.',
+ svg:`<g class="t3"><text x="20" y="26">Elke cel</text><text x="480" y="26">Alleen bij een plantencel</text></g>
+ <path d="M462 40v280" stroke="#223447" stroke-width="2"/>
+ <g transform="translate(0,0)">
+ <rect x="22" y="62" width="62" height="52" fill="#1d3346" stroke="#9db0c2" stroke-width="2"/><rect x="40" y="80" width="22" height="34" fill="#0b1722" stroke="#9db0c2" stroke-width="2"/><circle cx="74" cy="84" r="6" fill="#f2bf55"/><path d="M68 92h12v16h-12z" fill="#f2bf55"/><path d="M93 76l5 6 8-12" fill="none" stroke="#4bd88a" stroke-width="3"/><path d="M93 96l12 12M105 96l-12 12" stroke="#ff7a6e" stroke-width="3"/>
+ <text class="t1" x="116" y="84">Portier</text><text class="t2" x="116" y="102">laat de één binnen,</text><text class="t2" x="116" y="116">de ander niet</text>
+ <ellipse cx="276" cy="88" rx="30" ry="23" fill="#3a4855" stroke="#4bd88a" stroke-width="5"/><circle cx="279" cy="88" r="8" fill="#56636f"/>
+ <text class="t1" x="316" y="84">celmembraan</text><text class="t2" x="316" y="102">bepaalt welke stoffen</text><text class="t2" x="316" y="116">in en uit gaan</text>
+ <rect x="22" y="176" width="70" height="10" rx="5" fill="#56636f"/><circle cx="28" cy="181" r="7" fill="#9db0c2"/><circle cx="86" cy="181" r="7" fill="#9db0c2"/><rect x="32" y="160" width="14" height="14" fill="#f2bf55"/><rect x="58" y="160" width="14" height="14" fill="#f2bf55"/><path d="M40 196h40" stroke="#9db0c2" stroke-width="2" stroke-dasharray="4 3"/>
+ <text class="t1" x="116" y="170">Werkvloer</text><text class="t2" x="116" y="188">hier wordt gemaakt</text><text class="t2" x="116" y="202">en afgebroken</text>
+ <ellipse cx="276" cy="178" rx="30" ry="23" fill="#2fd0c8" fill-opacity=".55" stroke="#8a97a3" stroke-width="2"/><circle cx="279" cy="178" r="8" fill="#56636f"/>
+ <text class="t1" x="316" y="170">cytoplasma</text><text class="t2" x="316" y="188">vloeistof waarin</text><text class="t2" x="316" y="202">het werk gebeurt</text>
+ <path d="M24 262l26-6v34l-26 6zM76 262l-26-6v34l26 6z" fill="#eef2f6" stroke="#9db0c2" stroke-width="2"/><path d="M30 268l14-3M30 276l14-3M30 284l14-3M56 265l14 3M56 273l14 3M56 281l14 3" stroke="#56636f" stroke-width="1.5"/>
+ <text class="t1" x="116" y="256">Directie</text><text class="t2" x="116" y="274">met de handleiding</text><text class="t2" x="116" y="288">voor alles</text>
+ <ellipse cx="276" cy="268" rx="30" ry="23" fill="#3a4855" stroke="#8a97a3" stroke-width="2"/><circle cx="279" cy="268" r="10" fill="#b08ad8" stroke="#e1d0f5" stroke-width="2"/>
+ <text class="t1" x="316" y="256">celkern</text><text class="t2" x="316" y="274">stuurt de cel; bevat</text><text class="t2" x="316" y="288">de erfelijke informatie</text>
+ </g>
+ <g fill="#b5653f" stroke="#0b1722" stroke-width="2"><rect x="482" y="64" width="32" height="14"/><rect x="514" y="64" width="32" height="14"/><rect x="482" y="78" width="16" height="14"/><rect x="498" y="78" width="32" height="14"/><rect x="530" y="78" width="16" height="14"/><rect x="482" y="92" width="32" height="14"/><rect x="514" y="92" width="32" height="14"/><rect x="482" y="106" width="16" height="14"/><rect x="498" y="106" width="32" height="14"/><rect x="530" y="106" width="16" height="14"/></g>
+ <text class="t1" x="566" y="84">Stevige muur</text><text class="t2" x="566" y="102">houdt de vorm</text>
+ <rect x="720" y="64" width="62" height="46" rx="4" fill="#3a4855" stroke="#4bd88a" stroke-width="6"/><rect x="734" y="74" width="34" height="26" rx="8" fill="#56636f"/>
+ <text class="t1" x="796" y="84">celwand</text><text class="t2" x="796" y="102">stevigheid, vorm</text>
+ <path d="M514 154c-20 0-30 16-30 30 0 18 16 32 30 34 14-2 30-16 30-34 0-14-10-30-30-30z" fill="#7fc0ea" stroke="#3d86b8" stroke-width="2"/><path d="M509 218l5 8 5-8z" fill="#3d86b8"/><path d="M500 170q6-8 14-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+ <text class="t1" x="566" y="176">Waterballon</text><text class="t2" x="566" y="194">vol water = stevig</text>
+ <rect x="720" y="160" width="62" height="46" rx="4" fill="#3a4855" stroke="#8a97a3" stroke-width="5"/><rect x="732" y="170" width="38" height="26" rx="9" fill="#7fc0ea" stroke="#d8efff" stroke-width="2"/>
+ <text class="t1" x="796" y="180">vacuole</text><text class="t2" x="796" y="198">celvocht; stevigheid</text>
+ <circle cx="494" cy="252" r="10" fill="#f2bf55"/><g stroke="#f2bf55" stroke-width="2"><path d="M494 236v-6M480 244l-5-4M508 244l5-4M478 256h-6"/></g><path d="M512 270h40l-4 22h-32z" fill="#9db0c2" stroke="#56636f" stroke-width="2"/><path d="M508 270h48" stroke="#56636f" stroke-width="3"/><path d="M524 262q-4-6 0-12M536 262q-4-6 0-12" fill="none" stroke="#9db0c2" stroke-width="1.8"/>
+ <text class="t1" x="566" y="262">Zonnekeuken</text><text class="t2" x="566" y="280">maakt voedsel</text><text class="t2" x="566" y="294">met energie uit licht</text>
+ <rect x="720" y="254" width="62" height="46" rx="4" fill="#3a4855" stroke="#8a97a3" stroke-width="5"/><rect x="734" y="264" width="34" height="26" rx="8" fill="#56636f"/><g fill="#48c23f" stroke="#c8ffc0" stroke-width="1.5"><ellipse cx="727" cy="270" rx="4" ry="8"/><ellipse cx="775" cy="284" rx="4" ry="8"/><ellipse cx="751" cy="259" rx="8" ry="4"/></g>
+ <text class="t1" x="796" y="274">bladgroenkorrel</text><text class="t2" x="796" y="292">fotosynthese</text>`},
+turgor:{titel:'Stevig of slap: de vacuole als waterballon',vb:'0 0 900 300',labels:[],bij:'Links: genoeg water. De volle vacuole drukt het celmembraan tegen de celwand, net als een opgepompte binnenband tegen de buitenband. Rechts: te weinig water. De vacuole krimpt, de druk valt weg en de celwanden worden niet meer strak gespannen: de cel en het blad worden slap.',
  svg:`<defs><marker id="pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2bf55"/></marker></defs>
- <rect x="60" y="40" width="190" height="160" rx="10" fill="#7aa34e" stroke="#4d7a2c" stroke-width="2"/><rect x="69" y="49" width="172" height="142" rx="7" fill="#d6eeb8" stroke="#2c7a46" stroke-width="2"/><rect x="82" y="60" width="146" height="120" rx="30" fill="#bfe0f5" stroke="#5a9cc9" stroke-width="2"/>
- <g stroke="#f2bf55" stroke-width="2.5" marker-end="url(#pt)"><path d="M155 120v-48"/><path d="M155 120v48"/><path d="M155 120h-62"/><path d="M155 120h62"/></g>
- <path d="M500 44q45 12 95 0t95 4q-10 40 0 80t-4 76q-45-10 -95 0t-95-4q10-40 0-78t4-78z" fill="#93b766" stroke="#4d7a2c" stroke-width="2"/><path d="M512 56q40 10 85 0t80 4q-8 36 0 70t-4 64q-42-8 -84 0t-80-4q8-34 0-68t3-66z" fill="#e2f1cc" stroke="#2c7a46" stroke-width="2"/><rect x="556" y="96" width="80" height="58" rx="22" fill="#bfe0f5" stroke="#5a9cc9" stroke-width="2"/>
- <circle cx="320" cy="120" r="34" fill="none" stroke="#9db0c2" stroke-width="12"/><circle cx="320" cy="120" r="34" fill="none" stroke="#2c3e50" stroke-width="6"/>
- <path d="M760 152q14-26 28-26t30 8 30 0q8 10 -2 18t-38 2-48-2z" fill="#2c3e50" stroke="#9db0c2" stroke-width="3"/>
- <g class="t1 m"><text x="155" y="230">Veel water: stevig</text><text x="595" y="230">Weinig water: slap</text><text x="320" y="185">opgepompte band</text><text x="800" y="185">lekke band</text></g>
- <g class="t2 m"><text x="155" y="250">knapperige sla</text><text x="595" y="250">slappe sla, hangende plant</text></g>`},
-energie:{titel:'Fotosynthese en verbranding horen bij elkaar',vb:'0 0 900 260',labels:[],bij:'Wat de bladgroenkorrel maakt (glucose en zuurstof), gebruikt het mitochondrion. Wat het mitochondrion afgeeft (koolstofdioxide en water), gebruikt de bladgroenkorrel weer.',
- svg:`<defs><marker id="pe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2fd0c8"/></marker></defs>
- <circle cx="70" cy="60" r="22" fill="#f2bf55"/><g stroke="#f2bf55" stroke-width="3"><path d="M100 70l60 35M96 86l50 40"/></g><text class="t2" x="40" y="104">licht</text>
- <ellipse cx="230" cy="140" rx="70" ry="40" fill="#48a23f" stroke="#1f5e22" stroke-width="2.5"/><path d="M180 140h100M190 128h80M190 152h80" stroke="#1f5e22" stroke-width="1.5"/><text class="t1 m" x="230" y="205">bladgroenkorrel</text><text class="t2 m" x="230" y="224">fotosynthese</text>
- <ellipse cx="670" cy="140" rx="75" ry="38" fill="#ee9a64" stroke="#9c4e2a" stroke-width="2.5"/><path d="M610 140q12-18 24 0t24 0 24 0 24 0 24 0" fill="none" stroke="#9c4e2a" stroke-width="2"/><text class="t1 m" x="670" y="205">mitochondrion</text><text class="t2 m" x="670" y="224">verbranding</text>
- <g stroke="#2fd0c8" stroke-width="2.5" fill="none" marker-end="url(#pe)"><path d="M300 110q150-70 300 0"/><path d="M600 172q-150 70 -300 0"/><path d="M745 140h70"/></g>
- <text class="t3 m" x="450" y="58">glucose + zuurstof</text><text class="t3 m" x="450" y="250">koolstofdioxide + water</text><text class="t3" x="760" y="128">energie</text><text class="t2" x="760" y="160">voor de cel</text>`},
-route:{titel:'De route van een eiwit dat de cel uitscheidt',vb:'0 0 900 300',labels:[],bij:'1 DNA-informatie in de kern · 2 ribosomen op het ruw ER maken het eiwit · 3 Golgi-systeem bewerkt en verpakt · 4 blaasje versmelt met het celmembraan (exocytose). Mitochondriën leveren de energie (ATP).',
- svg:`<defs><marker id="pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2bf55"/></marker></defs>
- <rect x="40" y="30" width="820" height="240" rx="110" fill="#f6d6c8" stroke="#c97a63" stroke-width="3"/>
- <circle cx="170" cy="150" r="62" fill="#b08ad8" stroke="#6b4b94" stroke-width="3"/><path d="M140 140q15-25 30 0t30 0" fill="none" stroke="#3d2a5e" stroke-width="2.5"/>
- <g fill="none" stroke="#5f8fc7" stroke-width="3"><path d="M260 100q20-15 40 0t40 0 40 0"/><path d="M255 130q22-15 44 0t44 0 40 0"/><path d="M260 160q20-15 40 0t40 0 40 0"/></g>
- <g fill="#3d5f8f"><circle cx="268" cy="96" r="3"/><circle cx="292" cy="92" r="3"/><circle cx="318" cy="98" r="3"/><circle cx="344" cy="94" r="3"/><circle cx="264" cy="126" r="3"/><circle cx="290" cy="122" r="3"/><circle cx="316" cy="128" r="3"/><circle cx="270" cy="156" r="3"/><circle cx="300" cy="152" r="3"/></g>
- <g fill="none" stroke="#d6a33a" stroke-width="4"><path d="M520 110q30 12 60 0"/><path d="M515 126q35 14 70 0"/><path d="M520 142q30 12 60 0"/><path d="M528 158q22 9 44 0"/></g>
- <g fill="#ffe08a" stroke="#d6a33a" stroke-width="2"><circle cx="455" cy="125" r="9"/><circle cx="660" cy="130" r="9"/><circle cx="742" cy="140" r="9"/></g><path d="M820 140q14 0 20 -10" fill="none" stroke="#c97a63" stroke-width="3"/><g fill="#ffe08a"><circle cx="858" cy="118" r="5"/><circle cx="872" cy="128" r="4"/></g>
- <ellipse cx="420" cy="230" rx="38" ry="18" fill="#ee9a64" stroke="#9c4e2a" stroke-width="2"/><text class="t2 m dk" x="420" y="262">mitochondrion: ATP</text><path d="M440 214l40-60" stroke="#ee9a64" stroke-width="2" stroke-dasharray="5 4"/>
- <g stroke="#f2bf55" stroke-width="2.5" fill="none" marker-end="url(#pr)"><path d="M230 140h22"/><path d="M390 128h52"/><path d="M468 125h40"/><path d="M600 130h48"/><path d="M672 132h58"/><path d="M754 140h56"/></g>
- <g font-weight="700" fill="#04201e"><circle cx="170" cy="75" r="13" fill="#f2bf55"/><circle cx="320" cy="62" r="13" fill="#f2bf55"/><circle cx="550" cy="82" r="13" fill="#f2bf55"/><circle cx="800" cy="100" r="13" fill="#f2bf55"/><text x="165" y="80">1</text><text x="315" y="67">2</text><text x="545" y="87">3</text><text x="795" y="105">4</text></g>
- <g class="t1 m dk"><text x="170" y="240">celkern</text><text x="320" y="200">ruw ER + ribosomen</text><text x="550" y="200">Golgi-systeem</text><text x="780" y="200">celmembraan</text></g>`}
+ <rect x="80" y="30" width="120" height="190" rx="8" fill="#7aa34e" stroke="#4d7a2c" stroke-width="2"/><rect x="88" y="38" width="104" height="174" rx="5" fill="#d6eeb8" stroke="#2c7a46" stroke-width="2"/><rect x="96" y="46" width="88" height="158" rx="18" fill="#bfe0f5" stroke="#5a9cc9" stroke-width="2"/><circle cx="102" cy="196" r="9" fill="#b08ad8" stroke="#6b4b94"/>
+ <g stroke="#f2bf55" stroke-width="2.5" marker-end="url(#pt)"><path d="M140 115v-58"/><path d="M140 135v58"/><path d="M128 125h-24"/><path d="M152 125h24"/></g>
+ <path d="M520 44Q560 58 600 44Q588 125 600 206Q560 192 520 206Q532 125 520 44Z" fill="#93b766" stroke="#4d7a2c" stroke-width="2"/><path d="M528 53Q560 65 592 53Q581 125 592 197Q560 185 528 197Q539 125 528 53Z" fill="#d6eeb8" stroke="#2c7a46" stroke-width="2"/><path d="M536 62Q560 72 584 62Q574 125 584 188Q560 178 536 188Q546 125 536 62Z" fill="#bfe0f5" stroke="#5a9cc9" stroke-width="2"/><circle cx="541" cy="182" r="8" fill="#b08ad8" stroke="#6b4b94"/>
+ <path d="M262 196h120" stroke="#56636f" stroke-width="2"/><circle cx="322" cy="150" r="44" fill="#2c3e50"/><circle cx="322" cy="150" r="44" fill="none" stroke="#9db0c2" stroke-width="2" stroke-dasharray="6 5"/><circle cx="322" cy="150" r="29" fill="#0b1722" stroke="#9db0c2" stroke-width="3"/><circle cx="322" cy="150" r="4" fill="#9db0c2"/><g stroke="#9db0c2" stroke-width="1.5"><path d="M322 150l0-27M322 150l23 13M322 150l-23 13M322 150l0 27M322 150l23-13M322 150l-23-13"/></g>
+ <path d="M690 206h150" stroke="#56636f" stroke-width="2"/><path d="M727 181A40 40 0 1 1 805 181C810 191 818 200 824 206H708C714 200 722 191 727 181Z" fill="#2c3e50"/><path d="M727 181A40 40 0 1 1 805 181" fill="none" stroke="#9db0c2" stroke-width="2" stroke-dasharray="6 5"/><path d="M712 202q54 5 108 0M720 196q46 4 92 0" fill="none" stroke="#56636f" stroke-width="1.5"/><circle cx="766" cy="172" r="28" fill="#0b1722" stroke="#9db0c2" stroke-width="3"/><circle cx="766" cy="172" r="4" fill="#9db0c2"/><g stroke="#9db0c2" stroke-width="1.5"><path d="M766 172l0-26M766 172l22 13M766 172l-22 13M766 172l0 26M766 172l22-13M766 172l-22-13"/></g>
+ <g class="t1 m"><text x="140" y="250">Veel water: stevig</text><text x="560" y="250">Weinig water: slap</text><text x="322" y="222">opgepompte band</text><text x="766" y="228">lekke band</text></g>
+ <g class="t2 m"><text x="140" y="270">druk op de celwand</text><text x="560" y="270">geen druk, wanden slap</text><text x="140" y="288">knapperige sla</text><text x="560" y="288">slappe sla, hangende plant</text></g>`},
+energie:{titel:'Fotosynthese en verbranding in één plantencel',vb:'0 0 900 300',labels:[],bij:'In een bladcel werken bladgroenkorrels en mitochondriën samen. Wat de bladgroenkorrel maakt (glucose en zuurstof), gebruikt het mitochondrion. Wat het mitochondrion afgeeft (koolstofdioxide en water), kan de bladgroenkorrel weer gebruiken. Overdag maakt een plant meer glucose dan hij verbrandt: het overschot wordt opgeslagen of vervoerd, en extra zuurstof gaat naar buiten.',
+ svg:`<defs><marker id="pe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2fd0c8"/></marker><marker id="pl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2bf55"/></marker></defs>
+ <circle cx="60" cy="52" r="24" fill="#f2bf55"/><text class="t2 m" x="60" y="96">licht</text>
+ <rect x="120" y="40" width="740" height="230" rx="16" fill="#d6eeb8" fill-opacity=".12" stroke="#7aa34e" stroke-width="6"/><text class="t2" x="134" y="262">plantencel (bladcel)</text>
+ <g stroke="#f2bf55" stroke-width="3" marker-end="url(#pl)"><path d="M86 66l100 52"/></g>
+ <ellipse cx="260" cy="155" rx="72" ry="40" fill="#48a23f" stroke="#1f5e22" stroke-width="2.5"/><path d="M208 155h104M218 142h84M218 168h84" stroke="#1f5e22" stroke-width="1.5"/><text class="t1 m" x="260" y="215">bladgroenkorrel</text><text class="t2 m" x="260" y="234">fotosynthese</text>
+ <ellipse cx="660" cy="155" rx="75" ry="38" fill="#ee9a64" stroke="#9c4e2a" stroke-width="2.5"/><path d="M600 155q12-18 24 0t24 0 24 0 24 0 24 0" fill="none" stroke="#9c4e2a" stroke-width="2"/><text class="t1 m" x="660" y="215">mitochondrion</text><text class="t2 m" x="660" y="234">verbranding</text>
+ <g stroke="#2fd0c8" stroke-width="2.5" fill="none" marker-end="url(#pe)"><path d="M330 125q130-60 260 0"/><path d="M590 188q-130 60 -260 0"/></g><g stroke="#f2bf55" stroke-width="3" marker-end="url(#pl)"><path d="M737 155h70"/></g>
+ <text class="t3 m" x="460" y="84">glucose + zuurstof</text><text class="t3 m" x="460" y="250">koolstofdioxide + water</text><text class="t3" x="752" y="140">energie</text><text class="t2" x="752" y="178">voor het werk</text><text class="t2" x="752" y="194">in de cel</text>`},
+route:{titel:'De route van een eiwit dat de cel uitscheidt',vb:'0 0 940 300',labels:[],bij:'1 In de kern wordt een kopie (mRNA) van het gen gemaakt · 2 ribosomen op het ruw ER maken het eiwit; het ER sluit aan op de kernmembraan · 3 blaasjes brengen het eiwit naar het Golgi-systeem, dat het bewerkt en verpakt · 4 het blaasje versmelt met het celmembraan en het eiwit komt buiten de cel (exocytose). Mitochondriën leveren de energie (ATP).',
+ svg:`<defs><marker id="pr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0841a"/></marker></defs>
+ <path d="M150 30H790A110 110 0 0 1 790 250H150A110 110 0 0 1 150 30Z" fill="#f6d6c8" stroke="#c97a63" stroke-width="3"/>
+ <circle cx="170" cy="140" r="62" fill="#b08ad8" stroke="#6b4b94" stroke-width="4"/><g fill="#f6d6c8"><circle cx="231" cy="128" r="3"/><circle cx="226" cy="165" r="3"/><circle cx="200" cy="85" r="3"/></g><path d="M140 130q15-25 30 0t30 0" fill="none" stroke="#3d2a5e" stroke-width="2.5"/>
+ <g fill="none" stroke="#5f8fc7" stroke-width="3"><path d="M228 112C260 92 300 100 330 92S380 96 392 104"/><path d="M232 140C262 122 300 132 332 122S382 128 394 134"/><path d="M228 168C258 152 300 162 330 152S378 156 390 162"/></g>
+ <g fill="#2f4f7f"><circle cx="262" cy="98" r="3"/><circle cx="296" cy="99" r="3"/><circle cx="330" cy="88" r="3"/><circle cx="362" cy="95" r="3"/><circle cx="266" cy="126" r="3"/><circle cx="300" cy="130" r="3"/><circle cx="334" cy="118" r="3"/><circle cx="364" cy="124" r="3"/><circle cx="264" cy="155" r="3"/><circle cx="300" cy="160" r="3"/><circle cx="334" cy="148" r="3"/></g>
+ <g fill="#ffe08a" stroke="#c0841a" stroke-width="2"><circle cx="430" cy="134" r="9"/><circle cx="642" cy="134" r="9"/></g>
+ <g fill="none" stroke="#d6a33a" stroke-width="5" stroke-linecap="round"><path d="M500 104q36 14 72 0"/><path d="M494 122q42 16 84 0"/><path d="M494 140q42 16 84 0"/><path d="M500 158q36 14 72 0"/></g>
+ <rect x="895" y="121" width="12" height="38" fill="#0b1722"/>
+ <path d="M899 121C880 118 866 128 866 140C866 152 880 162 899 159" fill="#ffe08a" fill-opacity=".55" stroke="#c97a63" stroke-width="3"/>
+ <g fill="#ffe08a" stroke="#c0841a" stroke-width="1.2"><circle cx="912" cy="132" r="4"/><circle cx="922" cy="145" r="4"/><circle cx="910" cy="152" r="3.5"/></g>
+ <ellipse cx="430" cy="200" rx="38" ry="17" fill="#ee9a64" stroke="#9c4e2a" stroke-width="2"/><path d="M398 200q8-10 16 0t16 0 16 0 16 0" fill="none" stroke="#9c4e2a" stroke-width="1.5"/><path d="M456 188l34-26M406 188l-22-22" stroke="#c97a3a" stroke-width="2" stroke-dasharray="5 4"/><text class="t2 m dk" x="430" y="236">mitochondrion: ATP</text>
+ <g stroke="#c0841a" stroke-width="2.5" fill="none" marker-end="url(#pr)"><path d="M398 128h20"/><path d="M442 134h44"/><path d="M586 134h44"/><path d="M654 134h204"/></g>
+ <g font-weight="700"><circle cx="170" cy="62" r="13" fill="#f2bf55"/><circle cx="310" cy="70" r="13" fill="#f2bf55"/><circle cx="536" cy="78" r="13" fill="#f2bf55"/><circle cx="842" cy="78" r="13" fill="#f2bf55"/><g fill="#04201e"><text x="165" y="67">1</text><text x="305" y="75">2</text><text x="531" y="83">3</text><text x="837" y="83">4</text></g></g>
+ <g class="t1 m dk"><text x="170" y="230">celkern</text><text x="310" y="200">ruw ER + ribosomen</text><text x="536" y="200">Golgi-systeem</text><text x="830" y="200">celmembraan</text></g>
+ <text class="t2 m dk" x="250" y="86" font-size="11">mRNA</text>`}
 });
