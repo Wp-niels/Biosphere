@@ -12,7 +12,7 @@ const LH=[
  ['1.6','Ontstaan van het leven',{v:[6]}]]},
 {n:2,t:'Cel en bouw van organismen',d:'Alles wat leeft is opgebouwd uit cellen.',p:[
  ['2.1','De cel: dier en plant',{b:[1,3],k:[1,3],g:[1,3],h:[1,4],v:[1,4]}],
- ['2.2','Bacteriën, schimmels en virussen',{b:[1,3],k:[1,3],g:[1,3],h:[1,4],v:[1,4]}],
+ ['2.2','Bacteriën, schimmels en virussen',{b:[1,3],k:[1,3],g:[1,3],h:[1,3,4],v:[1,3,4]}],
  ['2.3','Weefsels, organen en orgaanstelsels',{b:[1,3],k:[1,3],g:[1,3],h:[1,4],v:[1,4]}],
  ['2.4','Celdeling en celcyclus',{b:[1],k:[1,3],g:[1,3],h:[1,5],v:[1,5]}],
  ['2.5','Organellen en transport door het membraan',{h:[4,5],v:[4,5]}],

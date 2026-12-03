@@ -34,7 +34,7 @@ Syllabus: vmbo `BI/K/x.y` (CE tenzij SE vermeld), havo/vwo concept (`M` molecuul
 | § | Titel | B | K | GT | H | V | Syllabus |
 |---|---|---|---|---|---|---|---|
 | 2.1 | De cel: dier en plant 🧊 | 1,3 | 1,3 | 1,3 | 1,4 | 1,4 | BI/K/4.2 |
-| 2.2 | Bacteriën, schimmels en virussen 🧊 | 1,3 | 1,3 | 1,3 | 1,4 | 1,4 | BI/K/4.3, BI/K/5 (SE) |
+| 2.2 | Bacteriën, schimmels en virussen 🧊 | 1,3 | 1,3 | 1,3 | 1,3,4 | 1,3,4 | BI/K/4.3, BI/K/5 (SE) |
 | 2.3 | Weefsels, organen en orgaanstelsels 🧊 | 1,3 | 1,3 | 1,3 | 1,4 | 1,4 | BI/K/4.5, 4.6 · O1.1 |
 | 2.4 | Celdeling en celcyclus | 1 | 1,3 | 1,3 | 1,5 | 1,5 | BI/K/13.3 · M6 (SE) |
 | 2.5 | Organellen en transport door het membraan 🧊 | – | – | – | 4,5 | 4,5 | M2.1, M2.2 |
