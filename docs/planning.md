@@ -74,3 +74,12 @@ Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `d
   - 1.6 `leren/h1-6-ontstaan-van-het-leven.js` (alleen C, vwo 6; rode draad ‘zwanenhalskolf van Pasteur’; Miller-Urey, RNA-wereld, protocel, LUCA, Grote Oxidatie, endosymbiose, 24-uursklok).
 - Nieuw hulpmiddel: `node tools/maak-voorbeeld.mjs 1.3 [niveau] [leerjaar]` maakt `biosphere-voorbeeld.html` (losse site die meteen de paragraaf opent, met knoppen voor niveau, leerjaar en paragraaf). Niet in git.
 - Volgende: docent beoordeelt H1 (voorbeeldlinks per paragraaf); daarna H3 vullen (nieuw gesprek, voorbeeld = LP['2.2'] en LP['2.3']).
+- H3 geschreven (4 dec, wacht op beoordeling docent), elk een eigen bestand, zelfde opbouw als H1 (St-blokken e/s/v, tekeningen met klikbare labels, begrippen, ‘Dit moet je kennen’, controlevragen met uitleg). Alleen de varianten die de indeling vraagt:
+  - 3.1 `leren/h3-1-energie.js` (A, B, A2, B2; rode draad ‘fietsen op een koude ochtend’; energieketen zon → fiets, waar blijft je energie, autotroof/heterotroof, fotosynthese ↔ verbranding, energiebalans (B2)).
+  - 3.2 `leren/h3-2-fotosynthese.js` (A, B, A2, B2, C; rode draad ‘de wilg van Van Helmont’; plant in/uit (3D fotosynthese), joodproef, beperkende factor, dag/nacht; C: bladdoorsnede, lichtreacties/Calvincyclus in hoofdlijnen (3D bladgroenkorrel), compensatiepunt; vwo: isotopenproef).
+  - 3.3 `leren/h3-3-verbranding.js` (A, B, A2, B2, C; rode draad ‘de 400 meter’; spiercel (3D mitochondrion), kalkwater, gisting, in-/uitgeademde lucht; C: glycolyse/citroenzuurcyclus/ademhalingsketen, melkzuur- en alcoholische gisting; vwo: RQ).
+  - 3.4 `leren/h3-4-enzymen.js` (A, B, A2, B2, C; rode draad ‘pudding met verse ananas’; slot-sleutel, temperatuur, pH, verteringsenzymen; C: activeringsenergie, verzadiging, remmers, cofactoren, regulatie; vwo: induced fit, allosterie).
+  - 3.5 `leren/h3-5-assimilatie-dissimilatie.js` (alleen C; rode draad ‘kiemende boon wordt eerst lichter’; stofwisselingsschema, ATP/ADP, koolstof- en voortgezette assimilatie; vwo: exergoon/endergoon).
+  - 3.6 `leren/h3-6-fotosynthese-celademhaling-detail.js` (alleen C, vwo 5; rode draad ‘bruin vet van een baby’; chemiosmose, mitochondrion (3D), glycolyse t/m oxidatieve fosforylering met balans, lichtreacties, Calvincyclus, fotorespiratie, C4/CAM).
+  - Verwijzingen naar nog niet geschreven paragrafen (o.a. 5.3, 5.4, 5.5, 6.9, 7.2, 7.3, 8.2) tonen nu nog ‘binnenkort’.
+- Volgende: docent beoordeelt H1 en H3 (voorbeeldlinks); daarna H4 vullen.
