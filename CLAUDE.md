@@ -14,7 +14,7 @@ De gebruiker is docent, geen programmeur: antwoord **kort, in eenvoudig Nederlan
 - `docs/leerdoelen-koppeling.md` – welke leerstof bij welk niveau/leerjaar hoort (Bvj-leerdoelen, syllabus).
 - `docs/referenties/` – referentieafbeeldingen van de docent.
 - `leren/` + `js/09-leren.js` + `css/leren.css` – leeromgeving ‘Leren’ (H1–H8). Indeling `const LH=` in `leren/00-indeling.js`; inhoud per paragraaf `LP['x.y']` in `leren/hX-*.js` (voorbeeld: `LP['2.1']`). Helpers `Bg('begrip')` (blauw, klikbaar) en `Rf('3.2')` (verwijzing met terugknop). Varianten A/B/A2/B2/C (zie kop van `js/09-leren.js`). Afspraken: `docs/leeromgeving-indeling.md`.
-- `tools/check.mjs` – syntaxcontrole van alle bestanden: `node tools/check.mjs`. `tools/test-werelden.mjs` – opent alle werelden in een browser en meldt fouten (draait beide automatisch op GitHub). `tools/maak-los.mjs` – maakt `biosphere-los.html` (alles in één bestand, voor het voorbeeldvenster; niet in git).
+- `tools/check.mjs` – syntaxcontrole van alle bestanden: `node tools/check.mjs`. `tools/test-werelden.mjs` – opent alle werelden in een browser en meldt fouten (draait beide automatisch op GitHub). `tools/maak-los.mjs` – maakt `biosphere-los.html` (alles in één bestand, voor het voorbeeldvenster; niet in git). `tools/maak-voorbeeld.mjs 1.3 [niveau] [jaar]` – idem, opent meteen paragraaf 1.3 van Leren met knoppen voor niveau/leerjaar (`biosphere-voorbeeld.html`, niet in git).
 
 ## Zuinig werken (belangrijk: de docent wil weinig credits gebruiken)
 - Lees bestanden **nooit in zijn geheel** als dat niet nodig is. Zoek met `grep -rn <anker> js lesstof werelden` en lees alleen die regels (regels zijn lang: gebruik `cut -c1-400` of Read met offset/limit).
