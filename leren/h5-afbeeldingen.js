@@ -3,7 +3,8 @@
    en worden automatisch links/rechts (z:'l'/'r') of boven/onder (z:'t'/'b') netjes onder elkaar gezet. */
 const AFBVB={'actine-myosine':[112,154,1550,610],gewricht:[424,0,660,1024],gewrichtstypen:[24,148,1730,688],hart:[60,128,866,1224],
  hersenen:[227,34,1044,947],oog:[188,48,1168,918],oor:[0,0,1536,1024],skelet:[176,24,672,1432],spijsvertering:[219,17,584,1477],
- zenuwcel:[20,17,1962,606],zenuwstelsel:[0,0,1199,1312]};
+ zenuwcel:[20,17,1962,606],zenuwstelsel:[0,0,1199,1312],hormoonklieren:[94,32,919,1302],'spier-fibril':[25,216,1407,629],
+ 'hersenen-voor':[287,42,961,945],arm:[55,104,1599,616]};
 const afbSrc=n=>(window.AFBDATA&&AFBDATA[n])||`afbeeldingen/${n}.svg`;
 function Afb(o){const [ax,ay,aw,ah]=AFBVB[o.n],[cx,cy,cw,ch]=o.crop||[ax,ay,aw,ah];
  const W=1000,top=o.top||20;let s=(o.h||600)/ch;if(cw*s>(o.bw||600))s=(o.bw||600)/cw;
@@ -91,3 +92,21 @@ hersenen:Afb({n:'hersenen',h:440,titel:'De hersenen (zijaanzicht, links)',
  tx:[['plannen',400,390,'t2','fill:#4a0f1c;font-weight:700;font-size:17px'],['motorisch',650,193,'t2','fill:#4a0f1c;font-weight:700;font-size:17px'],['gevoel',820,230,'t2','fill:#4a0f1c;font-weight:700;font-size:17px'],
   ['zien',1120,529,'t2','fill:#4a0f1c;font-weight:700;font-size:17px'],['horen',760,600,'t2','fill:#4a0f1c;font-weight:700;font-size:17px']],
  labels:[{t:'grote hersenen',p:[480,280],z:'l'},{t:'hersenstam',p:[783,761],z:'l'},{t:'kleine hersenen',p:[1038,796],z:'r'},{t:'ruggenmerg',p:[852,935],z:'r'}]})});
+
+Object.assign(LP['5.2'].fig,{
+arm:Afb({n:'arm',bw:600,top:20,titel:'Buigspier en strekspier in de arm',w3d:'armspieren',
+ bij:'Links: buigen. De tweehoofdige armspier (buigspier) trekt samen (donkerrood) en de driehoofdige armspier (strekspier) is ontspannen (lichtrood). Rechts: strekken, andersom. Een spier kan alleen trekken, niet duwen.',
+ labels:[{t:'tweehoofdige armspier',p:[359,472],z:'l'},{t:'driehoofdige armspier',p:[239,520],z:'l'},{t:'pees',p:[383,536],z:'l'},
+  {t:'opperarmbeen',p:[279,424],z:'l',v:['B','B2','C']},{t:'gewricht',p:[351,624],z:'l',v:['B','B2','C']},
+  {t:'tweehoofdige armspier',p:[1070,456],z:'r'},{t:'driehoofdige armspier',p:[950,504],z:'r'}],
+ tx:[['buigen',420,740,'t1 m'],['strekken',1250,740,'t1 m']],onder:34}),
+bouw:Afb({n:'spier-fibril',bw:860,top:46,titel:'Van spier tot spierfibril',w3d:'spier',alleen:{sc:['C']},
+ bij:'Een spier bestaat uit spierbundels, een bundel uit spiervezels (lange cellen met veel kernen), en een vezel uit spierfibrillen met een streeppatroon.',
+ labels:[{t:'pees',p:[138,258],z:'t'},{t:'spierschede',p:[447,413],z:'t'},{t:'spierbundel',p:[503,533],z:'t'},{t:'spiervezel',p:[813,518],z:'t'},
+  {t:'spierfibril',p:[1263,518],z:'t',v:['B','B2','C']},{t:'spier',p:[109,638],z:'b'},{t:'kern',k:'spiervezel',p:[778,462],z:'b'}]})});
+
+Object.assign(LP['5.10'].fig,{
+klieren:Afb({n:'hormoonklieren',h:620,titel:'De hormoonklieren',
+ bij:'De hormoonklieren (geel) liggen verspreid door het lichaam. Ze geven hun hormonen af aan het bloed. De nieren (donkerrood) zijn geen hormoonklier; de bijnieren liggen er bovenop.',
+ labels:[{t:'hypothalamus',p:[526,202],z:'l',v:['C']},{t:'hypofyse',p:[512,239],z:'r'},{t:'schildklier',p:[328,459],z:'l'},{t:'bijnier',p:[287,639],z:'l'},
+  {t:'nier',p:[273,680],z:'l'},{t:'alvleesklier',p:[333,689],z:'r'},{t:'zaadbal',k:'geslachtsklier',p:[315,845],z:'l'},{t:'eierstok',k:'geslachtsklier',p:[751,813],z:'r'}]})});

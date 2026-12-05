@@ -1,6 +1,6 @@
 # Afbeeldingen nog te maken – Hoofdstuk 5 (mens)
 
-Klaar (in huisstijl, in Leren): skelet, gewricht, soorten gewrichten, kruisbrugcyclus, verteringsstelsel, hart (buitenkant), oog, oor, zenuwstelsel, zenuwcel, hersenen.
+Klaar (in huisstijl, in Leren): skelet, gewricht, soorten gewrichten, kruisbrugcyclus, verteringsstelsel, hart (buitenkant), oog, oor, zenuwstelsel, zenuwcel, hersenen, buigspier en strekspier, van spier tot spierfibril, hormoonklieren. Ook gemaakt (nog geen plek): hersenen vooraanzicht.
 Grafieken, regelschema's en tabellen komen later (zie onderaan).
 
 Niveaus: A = basis/kader 1–2 · B = mavo/havo/vwo 1–2 · A2 = basis/kader 3–4 · B2 = mavo 3–4 en havo/vwo 3 · C = havo/vwo 4–6
@@ -9,8 +9,6 @@ Niveaus: A = basis/kader 1–2 · B = mavo/havo/vwo 1–2 · A2 = basis/kader 3�
 |---|---|---|
 | 5.1 | Lengtedoorsnede van een pijpbeen | A, B, A2, B2 |
 | 5.1 | Proef: waaruit bestaat bot? (bot in zoutzuur / bot verhit) | A, B, A2, B2 |
-| 5.2 | Buigspier en strekspier in de arm | A, B, A2, B2 |
-| 5.2 | Van spier tot spierfibril (spier → spierbundel → spiervezel → fibril) | alle |
 | 5.2 | Sarcomeer in rust en samengetrokken | C |
 | 5.2 | De onderarm als hefboom | C |
 | 5.3 | De energiebalans (weegschaal: opname ↔ verbruik) | alle |
@@ -38,7 +36,6 @@ Niveaus: A = basis/kader 1–2 · B = mavo/havo/vwo 1–2 · A2 = basis/kader 3�
 | 5.8 | Bijziend en verziend, met en zonder bril | A2, B2, C |
 | 5.9 | Reflexboog: hand van een hete pan | alle |
 | 5.9 | Een synaps | B2, C |
-| 5.10 | De hormoonklieren (in het lichaam) | B, A2, B2, C |
 | 5.11 | De eerste verdediging: barrières | A2, B2 |
 | 5.11 | Een eetcel ruimt bacteriën op (fagocytose) | A2, B2, C |
 | 5.11 | Antistoffen binden aan antigenen | A2, B2, C |

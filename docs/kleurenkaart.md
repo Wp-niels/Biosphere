@@ -58,6 +58,9 @@ Lijnen altijd met ronde uiteinden. Geen lichtblauwe buitenrand om organen.
 | pees | `#f4ede4` |
 | actine (dunne filamenten) | `#f2545b` |
 | myosine (dikke filamenten) | `#3aa0f0` |
+| ontspannen spier, doorsnede spierbundel | `#e58a90` |
+| lijnen in spier | `#a63a46` |
+| bindweefsel om spierbundels | `#f7c1c1` |
 | huid | `#fdab90` |
 | huidlijn | `#b5533f` |
 
@@ -81,7 +84,13 @@ Lijnen altijd met ronde uiteinden. Geen lichtblauwe buitenrand om organen.
 | kronkels dunne darm (lijnen) | `#e0836a` |
 | lever | `#b6434a` |
 | galblaas | `#6ab04c` |
-| speekselklieren, alvleesklier | `#fdbb57` |
+| klieren (speekselklieren, alvleesklier, hormoonklieren) | `#fdbb57` |
+
+## Overige organen
+| Onderdeel | Kleur |
+|---|---|
+| nier | `#b84a5c` |
+| baarmoeder, zaadleider | `#f58ca0` |
 
 ## Zintuigen
 | Onderdeel | Kleur |

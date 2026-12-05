@@ -43,6 +43,17 @@ def modellen(lab, X, Y, I):
     lab[m & (lab == I('#a4d1fd'))] = I('#a8c8f5'); lab[m & (lab == I('#7fb6f5'))] = I('#6fa0e8')
     return lab
 
+def klieren_fix(lab, X, Y, I):
+    om = lab == I('#6fb3e0')
+    lab[nd.binary_fill_holes(nd.binary_closing(om, iterations=14)) & (lab == I(BG))] = I('#0b2440')            # lichaam vullen
+    hs = Y < 330; kl = (X - 632)**2 + (Y - 250)**2 < 60**2                     # hersenen bovenin, kleine hersenen rond
+    lab[hs & (lab == I('#fdbb57'))] = I('#f9c934')
+    lab[hs & kl & (lab == I('#f08a93'))] = I('#ae8ac8'); lab[hs & kl & (lab == I('#b84a5c'))] = I('#7a5aa6')
+    lab[hs & ~kl & (lab == I('#b84a5c'))] = I('#8c2c3a')
+    lab[~hs & (lab == I('#f08a93')) & (Y < 520)] = I('#fdbb57')               # schildklier
+    lab[~hs & (lab == I('#f08a93'))] = I('#f58ca0')                            # baarmoeder, zaadleiders
+    return lab
+
 CFG = {
  'gewricht': dict(titel='Bouw van een gewricht', kleuren=[
     ('#091a2f', BG), ('#fee3c3', '#fee4c1'), ('#feeedd', '#fee4c1'), ('#fdd49b', '#fbd39a'),
@@ -80,4 +91,22 @@ CFG = {
     ('#f88a5a', '#ff7a59'), ('#c6dffb', '#6fb3e0')], dun={'#6fb3e0'}, fix=modellen, min=150, extra=['#a8c8f5', '#6fa0e8']),
  'actine-myosine': dict(titel='Actine en myosine', kleuren=[
     ('#01182e', BG), ('#f4434f', '#f2545b'), ('#38a4f6', '#3aa0f0')], min=100, glad=2),
+ 'hormoonklieren': dict(titel='Hormoonklieren', kleuren=[
+    ('#011734', BG), ('#a0e7f5', '#6fb3e0'), ('#b6f0fb', '#6fb3e0'), ('#95cdde', '#6fb3e0'), ('#fb808a', '#f08a93'),
+    ('#fbcb4e', '#fdbb57'), ('#fcb331', '#fdbb57'), ('#fed1da', '#fdbb57'), ('#d35f6a', '#b84a5c'), ('#ca545d', '#b84a5c')],
+    dun={'#6fb3e0', '#8c2c3a', '#7a5aa6'}, fix=klieren_fix, min=150, extra=['#0b2440', '#f9c934', '#ae8ac8', '#7a5aa6', '#8c2c3a', '#f58ca0'],
+    onder={'#8c2c3a': '#f08a93', '#7a5aa6': '#ae8ac8'}),
+ 'spier-fibril': dict(titel='Van spier tot spierfibril', kleuren=[
+    ('#0b1723', BG), ('#132331', '#0b2440'), ('#152432', '#0b2440'), ('#728da8', '#6fb3e0'), ('#64e6e4', '#6fb3e0'),
+    ('#e37679', '#c94b55'), ('#ea8084', '#c94b55'), ('#cc5e62', '#a63a46'), ('#f09397', '#e58a90'), ('#f3a4a8', '#e58a90'),
+    ('#fcb1b3', '#f7c1c1'), ('#f8d7cc', '#f4ede4'), ('#a785aa', '#8e4fb5')], dun={'#6fb3e0', '#a63a46'}, min=150, glad=4,
+    onder={'#a63a46': '#c94b55'}),
+ 'hersenen-voor': dict(titel='Hersenen (vooraanzicht)', kleuren=[
+    ('#0c1b2f', BG), ('#fca09c', '#f08a93'), ('#d56267', '#8c2c3a'), ('#b75359', '#8c2c3a'), ('#aa84bb', '#ae8ac8'),
+    ('#836298', '#7a5aa6'), ('#fed249', '#f9c934'), ('#db9742', '#f9c934')], dun={'#8c2c3a', '#7a5aa6'},
+    onder={'#8c2c3a': '#f08a93', '#7a5aa6': '#ae8ac8'}, min=200),
+ 'arm': dict(titel='Buigspier en strekspier', kleuren=[
+    ('#02142e', BG), ('#fde4c5', '#fee4c1'), ('#f9e7ce', '#fee4c1'), ('#faf0df', '#fee4c1'), ('#debc98', '#fbd39a'),
+    ('#ea5057', '#c94b55'), ('#f8a6a0', '#e58a90'), ('#e9948e', '#e58a90'), ('#eedbdf', '#f4ede4'), ('#e5ccc1', '#f4ede4'),
+    ('#f9833e', '#ff7a59'), ('#aad2f9', '#a4d1fd'), ('#d3e3f2', '#a4d1fd'), ('#5ba6ee', '#7fb6f5')], dun={'#fbd39a'}, min=150),
 }
