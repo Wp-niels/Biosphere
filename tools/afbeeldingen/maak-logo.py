@@ -1,111 +1,76 @@
-# Logo BioSphere: ronde cel met kern en vijf gelijke eiwitten, DNA-helix ervoor die overgaat in een blad.
-# Gebruik: python3 tools/afbeeldingen/maak-logo.py <kleur> <uitvoer.svg>   (maat: ontwerp van de docent, 562 x 475)
-import math, sys
+# Logo BioSphere. Cel, kern en eiwitten zijn wiskundig perfect getekend; DNA en blad zijn overgetrokken
+# van het ontwerp van de docent (tools/afbeeldingen/bronnen/logo.png), glad gemaakt en zonder losse vlekjes.
+# Gebruik: python3 tools/afbeeldingen/maak-logo.py <kleur> <uitvoer.svg>
+import math, sys, os, numpy as np, potrace
+from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage as nd
 K = sys.argv[1] if len(sys.argv) > 1 else '#2fd0c8'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'logo.svg'
-CX, CY, R = 285, 243, 141                      # cel (perfect rond)
-KERN = (243, 200, 54)                          # kern (doorzichtig) met glimlijn
+HIER = os.path.dirname(os.path.abspath(__file__))
+S = 4                                           # rekenen op 4x de maat van het ontwerp
+CX, CY, R = 285, 243, 141                       # cel (perfect rond)
+KX, KY, KR = 243, 200, 54                       # kern
+HOEK = (-90, -137, -43, 185, -5)                # vijf gelijke eiwitten
 
-# ---- eiwitten: alle vijf precies gelijk
-def eiwit(ang):
-    a = math.radians(ang); ux, uy = math.cos(a), math.sin(a)
-    x1, y1 = CX+ux*(R+5), CY+uy*(R+5); x2, y2 = CX+ux*(R+44), CY+uy*(R+44)
+im = Image.open(f'{HIER}/bronnen/logo.png').convert('L'); W, H = im.size
+g = np.asarray(im.resize((W*S, H*S), Image.BICUBIC)).astype(float)
+teal = g < 175                                  # ontwerp: groenblauw = donker, achtergrond = wit
+Y, X = np.mgrid[0:H*S, 0:W*S] / S
+
+def vorm(teken):
+    m = Image.new('L', (W*S, H*S), 0); teken(ImageDraw.Draw(m)); return np.asarray(m) > 127
+def eiwitten(dr, extra=0):
+    for a in HOEK:
+        r = math.radians(a); ux, uy = math.cos(r), math.sin(r); px, py = -uy, ux
+        w = 11 + extra; p0, p1 = R + 5 - extra, R + 45
+        dr.polygon([((CX+ux*p0+px*w)*S, (CY+uy*p0+py*w)*S), ((CX+ux*p1+px*w)*S, (CY+uy*p1+py*w)*S),
+                    ((CX+ux*p1-px*w)*S, (CY+uy*p1-py*w)*S), ((CX+ux*p0-px*w)*S, (CY+uy*p0-py*w)*S)], fill=255)
+        hx, hy = CX+ux*(R+64), CY+uy*(R+64)
+        dr.polygon([((hx + ux*(24+extra)*math.cos(t) + px*(40+extra)*math.sin(t))*S,
+                     (hy + uy*(24+extra)*math.cos(t) + py*(40+extra)*math.sin(t))*S) for t in np.linspace(0, 2*math.pi, 240)], fill=255)
+cel = vorm(lambda d: d.ellipse([(CX-R)*S, (CY-R)*S, (CX+R)*S, (CY+R)*S], fill=255))
+eiw = vorm(eiwitten)
+celzone = vorm(lambda d: (d.ellipse([(CX-R-9)*S, (CY-R-9)*S, (CX+R+9)*S, (CY+R+9)*S], fill=255), eiwitten(d, 9)))
+kern = (X-KX)**2 + (Y-KY)**2 < KR**2
+def glad(m, k=1.0): return np.asarray(Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.GaussianBlur(S*k))) > 127
+def groot(m, a):
+    L, n = nd.label(m); sz = nd.sum(m, L, range(1, n+1)); k = np.zeros(n+1, bool); k[1:] = sz > a*S*S; return k[L]
+
+# witte uitsparing van het DNA binnen de cel (uit het ontwerp)
+wit = groot(cel & ~teal & (Y > CY + 60), 150)
+wit = glad(nd.binary_closing(nd.binary_opening(wit, iterations=2*S), iterations=S), 1.2)
+# DNA en blad: groenblauw buiten de cel, plus de strengen/sporten in de uitsparing
+Lw, nw = nd.label(wit); my = nd.mean(Y, Lw, range(1, nw+1)); boog = Lw == 1 + int(np.argmin(my))   # witte boog onder de cel
+rij = np.arange(H*S)[:, None]
+heeft = boog.any(0); ytop = np.where(heeft, np.where(boog, rij, 10**9).min(0), 10**9).astype(float)
+xs_ = np.nonzero(heeft)[0]; ytop[xs_] = nd.gaussian_filter1d(ytop[xs_], 3*S)
+ytop = np.interp(np.arange(W*S), xs_, ytop[xs_])                                        # boog doortrekken tot de celrand               # bovenrand van de boog glad
+romp = nd.binary_opening(cel & (rij < ytop[None, :]), iterations=6*S)
+dna = (teal & ~(celzone & (Y < 322)) & ~cel) | (teal & cel & ~romp)
+dna = groot(glad(nd.binary_closing(nd.binary_opening(dna, iterations=S), iterations=S), 0.9), 200)
+dna = dna & ~groot(~dna, 0) | ~groot(~dna, 25)
+def pad(m):
+    pl = potrace.Bitmap(~m).trace(turdsize=60*S, alphamax=1.0, opticurve=True, opttolerance=0.3)
+    f = lambda p: f"{p.x/S:.1f} {p.y/S:.1f}"; dd = ''
+    for c in pl:
+        dd += f"M{f(c.start_point)}"
+        for sg in c.segments:
+            dd += f"L{f(sg.c)}L{f(sg.end_point)}" if sg.is_corner else f"C{f(sg.c1)} {f(sg.c2)} {f(sg.end_point)}"
+        dd += 'Z'
+    return dd
+def eiwit(a):
+    r = math.radians(a); ux, uy = math.cos(r), math.sin(r)
     hx, hy = CX+ux*(R+64), CY+uy*(R+64)
-    return (f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}" stroke-width="22" stroke-linecap="butt"/>'
-            f'<ellipse cx="{hx:.1f}" cy="{hy:.1f}" rx="40" ry="24" transform="rotate({ang+90} {hx:.1f} {hy:.1f})" stroke="none"/>')
-EIW = ''.join(eiwit(a) for a in (-90, -137, -43, 185, -5))
-
-# ---- middenlijn van de DNA-helix (Catmull-Rom door vaste punten)
-PT = [(150, 268), (110, 280), (70, 296), (46, 318), (52, 344), (95, 362), (150, 371), (210, 378), (300, 380), (396, 372)]
-def spline(p, n=40):
-    q = [p[0]] + p + [p[-1]]; out = []
-    for i in range(1, len(q)-2):
-        p0, p1, p2, p3 = q[i-1], q[i], q[i+1], q[i+2]
-        for k in range(n):
-            t = k/n; t2, t3 = t*t, t*t*t
-            out.append(tuple(0.5*((2*p1[j]) + (-p0[j]+p2[j])*t + (2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2 + (-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3) for j in (0, 1)))
-    out.append(p[-1]); return out
-M = spline(PT)
-S = [0.0]
-for i in range(1, len(M)): S.append(S[-1] + math.dist(M[i-1], M[i]))
-def nearest(pt): return min(range(len(M)), key=lambda i: math.dist(M[i], pt))
-i_dun, i_vol, i210 = nearest((52, 344)), nearest((120, 368)), nearest((210, 378))
-HALF = S[-1] - S[i210]                         # halve slag: kruisingen bij x=210 en aan het eind
-def amp(i):
-    s = S[i]
-    if s <= S[i_dun]: return 11
-    if s >= S[i_vol]: return 44
-    f = (s - S[i_dun]) / (S[i_vol] - S[i_dun]); return 11 + 33*(0.5 - 0.5*math.cos(math.pi*f))
-def norm(i):
-    a, b = M[max(0, i-1)], M[min(len(M)-1, i+1)]; dx, dy = b[0]-a[0], b[1]-a[1]; l = math.hypot(dx, dy)
-    return -dy/l, dx/l
-def freq(i):  # dunne deel: korte slagen, dikke deel: lange slag
-    f = (amp(i) - 11) / 33; return math.pi/30*(1-f) + math.pi/HALF*f
-PH = [0.0]*len(M)
-for i in range(i210+1, len(M)): PH[i] = PH[i-1] + freq(i)*(S[i]-S[i-1])
-for i in range(i210-1, -1, -1): PH[i] = PH[i+1] - freq(i)*(S[i+1]-S[i])
-def off(i, sgn, extra=0.0):
-    ph = PH[i]; a = amp(i)*math.sin(ph)*sgn; n = norm(i)
-    return M[i][0]+n[0]*a, M[i][1]+n[1]*a
-def d(ps): return 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in ps)
-def dik(i): return 4.5 if S[i] < S[i_dun] + 20 else (4.5 + 6.5*min(1, (S[i]-S[i_dun]-20)/60))
-
-# strengen in stukjes met eigen dikte
-def streng(sgn, a, b):
-    out = []
-    for i in range(a, b):
-        out.append(f'<path d="{d([off(i, sgn), off(i+1, sgn)])}" stroke-width="{dik(i):.1f}"/>')
-    return ''.join(out)
-def sporten(a, b):
-    out = []; stap = 26
-    s = S[a] + 8
-    while s < S[b] - 6:
-        i = min(range(a, b), key=lambda k: abs(S[k]-s))
-        p, q = off(i, 1), off(i, -1); L = math.dist(p, q)
-        w = 3 if amp(i) < 15 else 7.5
-        inset = (dik(i)/2 + (w*0.4 + 3 if w > 4 else 1.5))
-        if L > 2*inset + (12 if w > 4 else 4):
-            ux, uy = (q[0]-p[0])/L, (q[1]-p[1])/L
-            out.append(f'<path d="M{p[0]+ux*inset:.1f} {p[1]+uy*inset:.1f}L{q[0]-ux*inset:.1f} {q[1]-uy*inset:.1f}" stroke-width="{w}" stroke-linecap="butt"/>')
-        s += stap if amp(i) >= 15 else 13
-    return ''.join(out)
-N = len(M) - 1
-i_voor = nearest((52, 344))                   # vanaf hier ligt de helix vóór de cel
-GAP = 7
-# vorm van de helix (strengen + ruimte ertussen) om uit de cel te sparen
-A_ = [off(i, 1) for i in range(i_voor, N+1)]; B_ = [off(i, -1) for i in range(i_voor, N+1)]
-omh = d(A_ + B_[::-1]) + 'Z'
-omh_lijn = d(A_) + d(B_)
-strengA = d([off(i, 1) for i in range(i_vol, N+1)])  # bovenliggende streng bij de kruising
-
-# ---- blad: steel uit het eind van de helix
-B = M[-1]
-blad = (f'M{B[0]-6:.1f} {B[1]+4:.1f}C{B[0]+4:.1f} {B[1]-40:.1f} {B[0]+40:.1f} {B[1]-80:.1f} {B[0]+90:.1f} {B[1]-88:.1f}'
-        f'C{B[0]+115:.1f} {B[1]-92:.1f} {B[0]+135:.1f} {B[1]-95:.1f} {B[0]+150:.1f} {B[1]-100:.1f}'
-        f'C{B[0]+142:.1f} {B[1]-50:.1f} {B[0]+115:.1f} {B[1]+5:.1f} {B[0]+45:.1f} {B[1]+14:.1f}'
-        f'C{B[0]+22:.1f} {B[1]+17:.1f} {B[0]+5:.1f} {B[1]+14:.1f} {B[0]-6:.1f} {B[1]+4:.1f}Z')
-nerf = f'M{B[0]+12:.1f} {B[1]-4:.1f}C{B[0]+45:.1f} {B[1]-30:.1f} {B[0]+80:.1f} {B[1]-55:.1f} {B[0]+120:.1f} {B[1]-72:.1f}'
-
-CEL = f'<circle cx="{CX}" cy="{CY}" r="{R}" stroke="none"/>' + EIW
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 0 530 450" width="530" height="450">
-<title>BioSphere</title>
-<defs>
- <mask id="bsCel" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="500"><rect width="600" height="500" fill="#fff"/>
-  <path d="{omh}" fill="#000"/><path d="{omh_lijn}" fill="none" stroke="#000" stroke-width="{11+2*GAP}"/><circle cx="{KERN[0]}" cy="{KERN[1]}" r="{KERN[2]}" fill="#000"/>
-  <path d="{blad}" fill="#000" stroke="#000" stroke-width="{2*GAP}"/></mask>
- <mask id="bsAchter" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="500"><rect width="600" height="500" fill="#fff"/>
-  <g fill="#000" stroke="#000">{CEL.replace('stroke="none"', f'stroke-width="{2*GAP}"').replace('stroke-width="22"', f'stroke-width="{22+2*GAP}"')}</g></mask>
- <mask id="bsStreng" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="500"><rect width="600" height="500" fill="#fff"/>
-  <path d="{strengA}" fill="none" stroke="#000" stroke-width="{11+2*GAP}" stroke-linecap="round"/></mask>
- <mask id="bsBlad" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="500"><rect width="600" height="500" fill="#fff"/>
-  <path d="{nerf}" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round"/></mask>
-</defs>
-<g fill="{K}" stroke="{K}" stroke-linecap="round" stroke-linejoin="round">
- <g fill="none" mask="url(#bsAchter)">{streng(-1, 0, i_voor)}{streng(1, 0, i_voor)}{sporten(0, i_voor)}</g>
- <g mask="url(#bsCel)">{CEL}</g>
- <path d="M{KERN[0]-38} {KERN[1]+2}A38 38 0 0 1 {KERN[0]+1} {KERN[1]-38}" fill="none" stroke-width="13"/>
- <g fill="none"><g mask="url(#bsStreng)">{streng(-1, i_voor, N)}{sporten(i_voor, N)}</g>{streng(1, i_voor, N)}</g>
- <path d="{blad}" stroke="none" mask="url(#bsBlad)"/>
-</g></svg>
-'''
+    return (f'<path d="M{CX+ux*(R+5):.1f} {CY+uy*(R+5):.1f}L{CX+ux*(R+45):.1f} {CY+uy*(R+45):.1f}" stroke="{K}" stroke-width="22"/>'
+            f'<ellipse cx="{hx:.1f}" cy="{hy:.1f}" rx="40" ry="24" transform="rotate({a+90} {hx:.1f} {hy:.1f})"/>')
+wit = ((X-CX)**2 + (Y-CY)**2 < (R+3)**2) & ~romp & ~dna          # iets ruimer dan de cel: geen randlijntje
+vol = ((cel | eiw) & ~wit) | dna
+ys, xs = np.nonzero(vol); m = 8
+x0, y0, x1, y1 = xs.min()/S - m, ys.min()/S - m, xs.max()/S + m, ys.max()/S + m
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.0f} {y0:.0f} {x1-x0:.0f} {y1-y0:.0f}" width="{x1-x0:.0f}" height="{y1-y0:.0f}">\n'
+       f'<title>BioSphere</title>\n<defs><mask id="bsUit" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">'
+       f'<rect width="{W}" height="{H}" fill="#fff"/><path fill="#000" d="{pad(wit)}"/><circle cx="{KX}" cy="{KY}" r="{KR}" fill="#000"/></mask></defs>\n'
+       f'<g fill="{K}" mask="url(#bsUit)"><circle cx="{CX}" cy="{CY}" r="{R}"/>' + ''.join(eiwit(a) for a in HOEK) + '</g>\n'
+       f'<path fill="{K}" fill-rule="evenodd" d="{pad(dna)}"/>\n'
+       f'<path fill="none" stroke="{K}" stroke-width="13" stroke-linecap="round" d="M{KX-38} {KY+2}A38 38 0 0 1 {KX+1} {KY-38}"/>\n</svg>\n')
 open(OUT, 'w').write(svg); print(OUT, len(svg)//1024, 'kB')
