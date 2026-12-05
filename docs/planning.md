@@ -9,6 +9,7 @@ Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `d
 - De site staat online (gratis, GitHub Pages): https://wp-niels.github.io/Biosphere/ – wordt bijgewerkt bij elke merge naar `main`.
 
 ## Klaar
+- Afbeeldingen in één huisstijl (5 dec): kleurenkaart `docs/kleurenkaart.md` (1 kleur per onderdeel, geen achtergrond); 11 SVG's in `afbeeldingen/` + `afbeeldingen/overzicht.html`; script `tools/afbeeldingen/overtrek.py`. Keuzes docent: kransslagaders rood, spier ≠ gewrichtskapsel, gehoorbeentjes botkleur, lichaamsomtrek mag blijven, doorzichtige achtergrond.
 | Blok | Wat werkt |
 |---|---|
 | Kleinste bouwstenen | Atomen (O, H, C, N, P, Si), water, DNA, basenparen, nucleosoom, chromosoom; DNA-replicatie, eiwitsynthese |

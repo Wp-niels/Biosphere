@@ -7,10 +7,12 @@ De scripts in `tools/afbeeldingen/` gebruiken alleen kleuren uit deze lijst.
 ## Algemeen
 | Onderdeel | Kleur |
 |---|---|
-| achtergrond | `#0a1b2f` |
+| achtergrond | geen (doorzichtig); `#0a1b2f` is alleen de kleur die bij het overtrekken wordt weggehaald |
 | lichaam (silhouet, vulling) | `#0b2440` |
 | lichaamsomtrek / kaderlijn | `#6fb3e0` |
 | pijl (beweging, richting) | `#ff7a59` |
+| modelvorm (schema, bijv. kogel/scharnier) | `#6fa0e8` |
+| lichte kant modelvorm | `#a8c8f5` |
 | schaduw/donkere rand (algemeen) | 25 % donkerder dan de vlakkleur (alleen waar nodig) |
 
 ## Lijndikte (bij afbeelding van 1536 px breed; naar verhouding bij andere maten)
@@ -32,18 +34,19 @@ Lijnen altijd met ronde uiteinden. Geen lichtblauwe buitenrand om organen.
 | zenuwcel (cellichaam, uitlopers) | `#c9b0f0` |
 | celkern | `#8e4fb5` |
 | myelineschede | `#f9c934` (= zenuw) |
+| lagen myelineschede | `#d9a21e` |
 | insnoering (van Ranvier) | `#6fb3e0` |
 
 ## Bot, kraakbeen en gewricht
 | Onderdeel | Kleur |
 |---|---|
-| bot | `#fee4c1` |
+| bot (ook gehoorbeentjes) | `#fee4c1` |
 | beenvlies / buitenrand bot | `#fbd39a` |
 | sponsachtig bot (gaatjes) | `#eab184` |
 | holtes in schedel (oogkassen, neus) | `#8f7f6c` |
 | kraakbeen | `#a4d1fd` |
 | rand kraakbeen | `#7fb6f5` |
-| gewrichtsholte met gewrichtssmeer | `#833b44` |
+| holte met vocht (gewrichtssmeer, middenoor, oogkamer) | `#833b44` |
 | gewrichtskapsel | `#e45e5e` |
 | kapselbanden (buitenlaag) | `#f29a95` |
 | vet | `#fdc85a` |
@@ -51,7 +54,7 @@ Lijnen altijd met ronde uiteinden. Geen lichtblauwe buitenrand om organen.
 ## Spieren en huid
 | Onderdeel | Kleur |
 |---|---|
-| spier | `#e45e5e` |
+| spier | `#c94b55` |
 | pees | `#f4ede4` |
 | actine (dunne filamenten) | `#f2545b` |
 | myosine (dikke filamenten) | `#3aa0f0` |
@@ -66,7 +69,8 @@ Lijnen altijd met ronde uiteinden. Geen lichtblauwe buitenrand om organen.
 | schaduw hart | `#d65153` |
 | zuurstofrijk bloed / slagader | `#f26d6a` |
 | zuurstofarm bloed / ader | `#6f9ee6` |
-| kransslagaders | `#c9474b` (in het origineel geel; rood is wetenschappelijk juist) |
+| binnenkant / schaduw ader | `#4f7ccc` |
+| kransslagaders | `#b5303a` (in het origineel geel; rood is wetenschappelijk juist) |
 | bloedvaatjes (bijv. netvlies) | `#e5483f` |
 
 ## Spijsvertering
@@ -84,9 +88,8 @@ Lijnen altijd met ronde uiteinden. Geen lichtblauwe buitenrand om organen.
 | oorschelp | `#fdab90` (= huid) |
 | gehoorgang (wand) | `#cc5f6a` |
 | slijmvlies / roze rand | `#fe8a82` |
-| middenoor (holte) | `#833b44` (= holte) |
+| middenoor | `#833b44` (= holte) |
 | trommelvlies, hoornvlies | `#d8eefb` |
-| gehoorbeentjes | `#ffd445` |
 | slakkenhuis, evenwichtsorgaan | `#cbbbec` |
 | lijnen slakkenhuis | `#5d4084` |
 | harde oogvlies | `#fbf0ef` |
