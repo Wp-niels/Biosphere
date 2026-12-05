@@ -1,0 +1,99 @@
+# Kleurenkaart BioSphere-afbeeldingen
+
+Eén vaste kleur per onderdeel. Hetzelfde onderdeel heeft in élke afbeelding exact dezelfde kleur
+(bijv. hersenen los én in het zenuwstelsel). Gebaseerd op `afbeeldingen/zenuwstelsel.svg` en `afbeeldingen/oor.svg`.
+De scripts in `tools/afbeeldingen/` gebruiken alleen kleuren uit deze lijst.
+
+## Algemeen
+| Onderdeel | Kleur |
+|---|---|
+| achtergrond | `#0a1b2f` |
+| lichaam (silhouet, vulling) | `#0b2440` |
+| lichaamsomtrek / kaderlijn | `#6fb3e0` |
+| pijl (beweging, richting) | `#ff7a59` |
+| schaduw/donkere rand (algemeen) | 25 % donkerder dan de vlakkleur (alleen waar nodig) |
+
+## Lijndikte (bij afbeelding van 1536 px breed; naar verhouding bij andere maten)
+| Soort lijn | Dikte |
+|---|---|
+| omtrek (lichaam, kader) | 6 px |
+| detaillijn (hersenlijnen, huidlijn, plooien) | 4 px |
+| fijne lijn (bloedvaatjes, ringen) | 2,5 px |
+Lijnen altijd met ronde uiteinden. Geen lichtblauwe buitenrand om organen.
+
+## Zenuwstelsel
+| Onderdeel | Kleur |
+|---|---|
+| grote hersenen | `#f08a93` |
+| hersenlijnen (groeven) | `#8c2c3a` |
+| kleine hersenen | `#ae8ac8` |
+| lijnen kleine hersenen | `#7a5aa6` |
+| hersenstam, ruggenmerg, zenuwen | `#f9c934` |
+| zenuwcel (cellichaam, uitlopers) | `#c9b0f0` |
+| celkern | `#8e4fb5` |
+| myelineschede | `#f9c934` (= zenuw) |
+| insnoering (van Ranvier) | `#6fb3e0` |
+
+## Bot, kraakbeen en gewricht
+| Onderdeel | Kleur |
+|---|---|
+| bot | `#fee4c1` |
+| beenvlies / buitenrand bot | `#fbd39a` |
+| sponsachtig bot (gaatjes) | `#eab184` |
+| holtes in schedel (oogkassen, neus) | `#8f7f6c` |
+| kraakbeen | `#a4d1fd` |
+| rand kraakbeen | `#7fb6f5` |
+| gewrichtsholte met gewrichtssmeer | `#833b44` |
+| gewrichtskapsel | `#e45e5e` |
+| kapselbanden (buitenlaag) | `#f29a95` |
+| vet | `#fdc85a` |
+
+## Spieren en huid
+| Onderdeel | Kleur |
+|---|---|
+| spier | `#e45e5e` |
+| pees | `#f4ede4` |
+| actine (dunne filamenten) | `#f2545b` |
+| myosine (dikke filamenten) | `#3aa0f0` |
+| huid | `#fdab90` |
+| huidlijn | `#b5533f` |
+
+## Hart en bloed
+| Onderdeel | Kleur |
+|---|---|
+| hartspier (kamers) | `#f27578` |
+| boezems | `#f9a3a3` |
+| schaduw hart | `#d65153` |
+| zuurstofrijk bloed / slagader | `#f26d6a` |
+| zuurstofarm bloed / ader | `#6f9ee6` |
+| kransslagaders | `#c9474b` (in het origineel geel; rood is wetenschappelijk juist) |
+| bloedvaatjes (bijv. netvlies) | `#e5483f` |
+
+## Spijsvertering
+| Onderdeel | Kleur |
+|---|---|
+| mond, slokdarm, maag, dikke darm | `#e8727c` |
+| dunne darm | `#fbb296` |
+| lever | `#b6434a` |
+| galblaas | `#6ab04c` |
+| speekselklieren, alvleesklier | `#fdbb57` |
+
+## Zintuigen
+| Onderdeel | Kleur |
+|---|---|
+| oorschelp | `#fdab90` (= huid) |
+| gehoorgang (wand) | `#cc5f6a` |
+| slijmvlies / roze rand | `#fe8a82` |
+| middenoor (holte) | `#833b44` (= holte) |
+| trommelvlies, hoornvlies | `#d8eefb` |
+| gehoorbeentjes | `#ffd445` |
+| slakkenhuis, evenwichtsorgaan | `#cbbbec` |
+| lijnen slakkenhuis | `#5d4084` |
+| harde oogvlies | `#fbf0ef` |
+| vaatvlies, straalvormig lichaam | `#f4a09a` |
+| netvlies | `#ffe27a` |
+| glasachtig lichaam | `#fd9b48` |
+| lens | `#c4edff` |
+| iris | `#2e6bb8` |
+| pupil | `#0b2a5c` |
+| oogzenuw, gehoorzenuw | `#f9c934` (= zenuw) |
