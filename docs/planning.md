@@ -11,7 +11,7 @@ Hoe de site in elkaar zit: zie `README.md` (plattegrond). Details per wereld: `d
 ## Klaar
 - Afbeeldingen in één huisstijl (5 dec): kleurenkaart `docs/kleurenkaart.md` (1 kleur per onderdeel, geen achtergrond); 11 SVG's in `afbeeldingen/` + `afbeeldingen/overzicht.html`; script `tools/afbeeldingen/overtrek.py`. Keuzes docent: kransslagaders rood, spier ≠ gewrichtskapsel, gehoorbeentjes botkleur, lichaamsomtrek mag blijven, doorzichtige achtergrond.
 - Nieuwe afbeeldingen ingebouwd in Leren H5 (5 dec): `leren/h5-afbeeldingen.js` vervangt 11 figuren (skelet, gewricht, soorten gewrichten, kruisbrugcyclus, verteringsstelsel, hart, oog, oor, zenuwstelsel, zenuwcel, hersenen); labels opnieuw geplaatst met `Afb()` (punten in de afbeelding, labels automatisch). Hart: kleppen niet zichtbaar (buitenkant), labels zeilklep/halvemaanvormige klep vervallen. `maak-los`/`maak-voorbeeld` zetten de afbeeldingen in het bestand.
-- Nog 4 afbeeldingen in huisstijl (5 dec): arm (buig-/strekspier, 5.2), spier-fibril (5.2), hormoonklieren (5.10) ingebouwd met labels; hersenen-voor gemaakt, plek nog kiezen. Nieuwe kaartkleuren: ontspannen spier, spierlijn, bindweefsel, nier, baarmoeder.
+- Nog 4 afbeeldingen in huisstijl (5 dec): arm (buig-/strekspier, 5.2), spier-fibril (5.2), hormoonklieren (5.10) ingebouwd met labels; hersenen-voor in 5.9 naast zijaanzicht; 5.6 toont nu hart van buiten én de schematische tekening met kleppen. Nieuwe kaartkleuren: ontspannen spier, spierlijn, bindweefsel, nier, baarmoeder.
 | Blok | Wat werkt |
 |---|---|
 | Kleinste bouwstenen | Atomen (O, H, C, N, P, Si), water, DNA, basenparen, nucleosoom, chromosoom; DNA-replicatie, eiwitsynthese |

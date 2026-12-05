@@ -60,8 +60,8 @@ kanaal:Afb({n:'spijsvertering',crop:[219,17,584,960],h:640,titel:'Het verterings
   {t:'maag',p:[594,565]},{t:'twaalfvingerige darm',p:[469,642],z:'r',v:['B','B2','C']},{t:'alvleesklier',p:[560,648]},{t:'dunne darm',p:[530,765]},{t:'endeldarm',p:[509,868],z:'r'}]})});
 
 Object.assign(LP['5.6'].fig,{
-hart:Afb({n:'hart',h:600,titel:'Bouw van het hart (vooraanzicht)',
- bij:'Blauw: zuurstofarm bloed (rechterhelft). Rood: zuurstofrijk bloed (linkerhelft). Je kijkt tegen de voorkant van iemand aan: de rechterhelft van het hart zie je links. De kleppen zitten binnenin en zie je hier niet.',
+hartbuiten:Afb({n:'hart',h:600,titel:'Het hart van buiten (vooraanzicht)',
+ bij:'Blauw: zuurstofarm bloed (rechterhelft). Rood: zuurstofrijk bloed (linkerhelft). Je kijkt tegen de voorkant van iemand aan: de rechterhelft van het hart zie je links. De kleppen zitten binnenin: die zie je in de schematische tekening hieronder.',
  labels:[{t:'holle ader',p:[282,306]},{t:'rechterboezem',k:'boezem',p:[224,672]},{t:'rechterkamer',k:'kamer',p:[301,951]},{t:'tussenschot',p:[436,1143],z:'l'},
   {t:'aorta',p:[580,354]},{t:'longslagader',p:[734,450]},{t:'longader',p:[868,585]},{t:'linkerboezem',k:'boezem',p:[734,633]},{t:'kransslagader',p:[637,903]},{t:'linkerkamer',k:'kamer',p:[734,1143]}]})});
 
@@ -110,3 +110,9 @@ klieren:Afb({n:'hormoonklieren',h:620,titel:'De hormoonklieren',
  bij:'De hormoonklieren (geel) liggen verspreid door het lichaam. Ze geven hun hormonen af aan het bloed. De nieren (donkerrood) zijn geen hormoonklier; de bijnieren liggen er bovenop.',
  labels:[{t:'hypothalamus',p:[526,202],z:'l',v:['C']},{t:'hypofyse',p:[512,239],z:'r'},{t:'schildklier',p:[328,459],z:'l'},{t:'bijnier',p:[287,639],z:'l'},
   {t:'nier',p:[273,680],z:'l'},{t:'alvleesklier',p:[333,689],z:'r'},{t:'zaadbal',k:'geslachtsklier',p:[315,845],z:'l'},{t:'eierstok',k:'geslachtsklier',p:[751,813],z:'r'}]})});
+
+Object.assign(LP['5.9'].fig,{
+hersenenvoor:Afb({n:'hersenen-voor',h:420,titel:'De hersenen (vooraanzicht)',
+ bij:'Van voren zie je de twee hersenhelften met daartussen een diepe groef. Je kijkt iemand aan: de rechterhersenhelft zie je links. Onderaan de kleine hersenen en de hersenstam.',
+ labels:[{t:'rechterhersenhelft',k:'grote hersenen',p:[500,400]},{t:'kleine hersenen',p:[560,820],z:'l'},
+  {t:'linkerhersenhelft',k:'grote hersenen',p:[1000,400]},{t:'hersenstam',p:[760,820],z:'r'}]})});

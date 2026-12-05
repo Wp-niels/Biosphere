@@ -1,6 +1,6 @@
 # Afbeeldingen nog te maken – Hoofdstuk 5 (mens)
 
-Klaar (in huisstijl, in Leren): skelet, gewricht, soorten gewrichten, kruisbrugcyclus, verteringsstelsel, hart (buitenkant), oog, oor, zenuwstelsel, zenuwcel, hersenen, buigspier en strekspier, van spier tot spierfibril, hormoonklieren. Ook gemaakt (nog geen plek): hersenen vooraanzicht.
+Klaar (in huisstijl, in Leren): skelet, gewricht, soorten gewrichten, kruisbrugcyclus, verteringsstelsel, hart (buitenkant), oog, oor, zenuwstelsel, zenuwcel, hersenen, buigspier en strekspier, van spier tot spierfibril, hormoonklieren. hersenen vooraanzicht (5.9), hart van buiten naast de schematische tekening (5.6).
 Grafieken, regelschema's en tabellen komen later (zie onderaan).
 
 Niveaus: A = basis/kader 1–2 · B = mavo/havo/vwo 1–2 · A2 = basis/kader 3–4 · B2 = mavo 3–4 en havo/vwo 3 · C = havo/vwo 4–6
