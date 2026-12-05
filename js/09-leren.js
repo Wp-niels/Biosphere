@@ -79,7 +79,7 @@ function lerenToon(id,keepHist){const p=lerenPar(id);if(!p)return;const s=lerenS
 
 /* ---------- 2D-afbeelding met labels en 3D-knop ---------- */
 function lerenFig(f,v){if(!f)return'';const lab=(f.labels||[]).filter(l=>!l.v||l.v.includes(v));
- const L=lab.map(l=>{const w=l.t.length*7.4+16,x=l.r?l.lx:l.lx-w;return `<g class="lr-lab" data-k="${(l.k||l.t).toLowerCase()}" tabindex="0" role="button"><line x1="${l.x}" y1="${l.y}" x2="${l.r?l.lx:l.lx}" y2="${l.ly}"/><circle cx="${l.x}" cy="${l.y}" r="2.6"/><rect x="${x}" y="${l.ly-12}" width="${w}" height="24" rx="7"/><text x="${x+8}" y="${l.ly+5}">${l.t}</text></g>`}).join('');
+ const L=lab.map(l=>{const w=l.t.length*7.4+16,x=l.c?l.lx-w/2:l.r?l.lx:l.lx-w;return `<g class="lr-lab" data-k="${(l.k||l.t).toLowerCase()}" tabindex="0" role="button"><line x1="${l.x}" y1="${l.y}" x2="${l.r?l.lx:l.lx}" y2="${l.ly}"/><circle cx="${l.x}" cy="${l.y}" r="2.6"/><rect x="${x}" y="${l.ly-12}" width="${w}" height="24" rx="7"/><text x="${x+8}" y="${l.ly+5}">${l.t}</text></g>`}).join('');
  const hv=f.alleen?Object.entries(f.alleen).map(([cls,vs])=>vs.includes(v)?'':`.${cls}{display:none}`).join(''):'';
  return `<figure class="lr-fig"><div class="lr-figtop"><b>${f.titel}</b>${f.w3d?`<div class="lr-tog" role="group" aria-label="Weergave"><button class="on" aria-pressed="true">2D</button><button data-3d="${f.w3d}" aria-pressed="false">3D</button></div>`:''}</div>
  <svg viewBox="${f.vb}" role="img" aria-label="${f.titel}"><style>${hv}</style>${f.svg}${L}</svg><figcaption>${f.bij||''}${lab.length?' <span class="lr-mini">Tik op een label voor uitleg.</span>':''}</figcaption></figure>`}

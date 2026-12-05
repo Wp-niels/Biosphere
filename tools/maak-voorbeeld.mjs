@@ -1,12 +1,14 @@
 // Maakt biosphere-voorbeeld.html: de losse site (zoals tools/maak-los.mjs) die meteen een paragraaf van 'Leren' opent,
 // met een balk onderin om per niveau en leerjaar te kijken (en naar andere paragrafen van hetzelfde hoofdstuk te gaan).
 // Gebruik: node tools/maak-voorbeeld.mjs 1.1 [niveau] [leerjaar]     bijv. node tools/maak-voorbeeld.mjs 1.3 kader 3
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 const [par = '2.1', niv = 'havo', jaar = '1'] = process.argv.slice(2);
 const b = new URL('../', import.meta.url);
 let html = readFileSync(new URL('index.html', b), 'utf8');
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, f) => /^https?:/.test(f) ? m : `<style>\n${readFileSync(new URL(f, b), 'utf8')}</style>`);
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, f) => /^https?:/.test(f) ? m : `<script>\n${readFileSync(new URL(f, b), 'utf8').replace(/<\/script/g, '<\\/script')}</script>`);
+// afbeeldingen (afbeeldingen/*.svg) in het bestand zelf zetten
+html = html.replace('<script>', '<script>window.AFBDATA=' + JSON.stringify(Object.fromEntries(readdirSync(new URL('afbeeldingen/', b)).filter(f => f.endsWith('.svg')).map(f => [f.slice(0, -4), 'data:image/svg+xml;base64,' + readFileSync(new URL('afbeeldingen/' + f, b)).toString('base64')]))) + ';\n');
 const voorbeeld = `<style>
 #vbBar{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0b1722ee;border-top:2px solid #2fd0c8;color:#e8f0f6;font:14px system-ui,sans-serif;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 #vbBar b{color:#2fd0c8}#vbBar .g{display:flex;gap:4px;flex-wrap:wrap;align-items:center}#vbBar button{background:#13263a;color:#e8f0f6;border:1px solid #2b4a62;border-radius:8px;padding:4px 9px;cursor:pointer;font:inherit}
