@@ -7,19 +7,36 @@ BG = '#0a1b2f'
 def lb_oog(lab, X, Y, I):
     lb = lab == I('#d8eefb'); lens = (X > 420) & (X < 610) & (Y > 350) & (Y < 680)
     lab[lb & lens] = I('#c4edff'); lab[lb & ~lens & (X > 440)] = I(BG)   # geen lichtblauwe buitenrand
-    lab[(lab == I('#ffe27a')) & (X > 1150) & (Y > 540) & (Y < 640)] = I('#f9c934')  # oogzenuw
+    lab[(lab == I('#ffe27a')) & (X > 1150)] = I('#f9c934')  # oogzenuw
     return lab
 
 def oog_na(lab, X, Y, I):
-    zon = (X > 430) & (X < 620) & ((Y < 380) | (Y > 640)) & (lab == I('#0b2a5c'))
-    lab[zon] = I('#833b44'); return lab
+    oog = nd.binary_fill_holes(lab != I(BG))
+    zbox = (X > 455) & (X < 600) & (((Y > 290) & (Y < 375)) | ((Y > 645) & (Y < 730))) & oog
+    lab[zbox & np.isin(lab, [I(BG), I('#0b2a5c'), I('#fbf0ef')])] = I('#833b44')   # lensbandjes: holte zonder gaatjes
+    for x in (487, 506, 525):                                                  # lensbandjes als nette witte draadjes
+        lab[zbox & (abs(X - x) < 3.5) & (lab == I('#833b44'))] = I('#fbf0ef')
+    rand = (X > 600) | (Y < 260) | (Y > 790)
+    lab[rand & (lab == I('#833b44'))] = I('#ffe27a')                          # gestippelde donkere lijn weg
+    oranje = nd.binary_dilation(lab == I('#fd9b48'), iterations=8)
+    lab[(lab == I('#e5483f')) & ~oranje & (X < 1150) & ((Y < 560) | (Y > 650))] = I('#f4a09a')          # losse rode randlijntjes weg (vaten blijven)
+    O, R = I('#fd9b48'), I('#e5483f')
+    G = nd.binary_fill_holes(np.isin(lab, [O, R])) & (X < 1080)             # glasachtig lichaam met vaatjes
+    vreemd = G & ~np.isin(lab, [O, R]); bijR = nd.binary_dilation(lab == R, iterations=6)
+    lab[vreemd & bijR] = R; lab[vreemd & ~bijR] = O
+    lens = nd.binary_dilation(lab == I('#c4edff'), iterations=10)
+    lab[lens & (X > 470) & (lab == I('#2e6bb8'))] = I('#0b2a5c')             # lensrand overal even donker
+    return lab
 
 def skelet_na(lab, X, Y, I):
     lab[(lab == I('#8f7f6c')) & (Y > 200)] = I(BG); return lab
 
 def lichaam(lab, X, Y, I):
     om = lab == I('#6fb3e0'); vol = nd.binary_fill_holes(om | ((lab != I(BG)) & ~om))
-    lab[vol & (lab == I(BG))] = I('#0b2440'); return lab
+    lab[vol & (lab == I(BG))] = I('#0b2440')
+    L, n = nd.label(lab == I('#0b2440')); sz = nd.sum(np.ones_like(L), L, range(1, n+1))
+    klein = np.zeros(n+1, bool); klein[1:] = sz < 400; lab[klein[L]] = I('#fbb296')   # losse stipjes in de darm weg
+    return lab
 
 def modellen(lab, X, Y, I):
     m = (Y < 520) & (((X > 320) & (X < 570)) | ((X > 925) & (X < 1170)) | ((X > 1495) & (X < 1730)))
@@ -30,26 +47,27 @@ CFG = {
  'gewricht': dict(titel='Bouw van een gewricht', kleuren=[
     ('#091a2f', BG), ('#fee3c3', '#fee4c1'), ('#feeedd', '#fee4c1'), ('#fdd49b', '#fbd39a'),
     ('#eeb98c', '#eab184'), ('#a4cffd', '#a4d1fd'), ('#88bcf8', '#7fb6f5'), ('#963a4d', '#833b44'),
-    ('#fdc85a', '#fdc85a'), ('#e45e5e', '#e45e5e'), ('#fca098', '#f29a95')], min=150),
+    ('#fdc85a', '#fdc85a'), ('#e45e5e', '#e45e5e'), ('#fca098', '#f29a95')], min=150, mink={'#fbd39a': 8000}),
  'hersenen': dict(titel='Hersenen', kleuren=[
     ('#091a2f', BG), ('#fb9d9d', '#f08a93'), ('#d4646a', '#8c2c3a'), ('#b08dcb', '#ae8ac8'),
-    ('#8561a6', '#7a5aa6'), ('#fcd44f', '#f9c934'), ('#eaa94a', '#f9c934')], dun={'#8c2c3a', '#7a5aa6'}),
+    ('#8561a6', '#7a5aa6'), ('#fcd44f', '#f9c934'), ('#eaa94a', '#f9c934')], dun={'#8c2c3a', '#7a5aa6'}, onder={'#8c2c3a': '#f08a93', '#7a5aa6': '#ae8ac8'}),
  'zenuwcel': dict(titel='Zenuwcel', kleuren=[
     ('#011832', BG), ('#cbacf6', '#c9b0f0'), ('#944fb6', '#8e4fb5'), ('#fee39a', '#f9c934'),
     ('#fdd976', '#f9c934'), ('#e2ae4a', '#d9a21e'), ('#b1defa', '#6fb3e0'), ('#5fa8e8', '#6fb3e0')],
-    dun={'#6fb3e0', '#d9a21e'}, min=150),
+    dun={'#6fb3e0', '#d9a21e'}, heel={'#d9a21e'}, min=150, mink={'#d9a21e': 30}, onder={'#d9a21e': '#f9c934'}),
  'hart': dict(titel='Het hart', kleuren=[
     ('#091a2f', BG), ('#739ee6', '#6f9ee6'), ('#497bc5', '#4f7ccc'), ('#fc6e67', '#f26d6a'),
-    ('#f47174', '#f27578'), ('#fd9e9e', '#f9a3a3'), ('#d24e4f', '#d65153'), ('#fdd885', '#b5303a')]),
+    ('#f47174', '#f27578'), ('#fd9e9e', '#f9a3a3'), ('#d24e4f', '#d65153'), ('#fdd885', '#b5303a')],
+    min=1500, glad=8, gladk={'#d65153': 24, '#f9a3a3': 12, '#f26d6a': 14}, mink={'#d65153': 6000, '#f26d6a': 15000}, onder={'#b5303a': '#f27578', '#d65153': '#f27578'}),
  'oog': dict(titel='Bouw van het oog', kleuren=[
     ('#021634', BG), ('#c4eafd', '#d8eefb'), ('#b4e4fd', '#d8eefb'), ('#fbf0ef', '#fbf0ef'),
     ('#fd9c96', '#f4a09a'), ('#e9958f', '#f4a09a'), ('#e5483f', '#e5483f'), ('#ffda60', '#ffe27a'),
     ('#fe9c4b', '#fd9b48'), ('#2c70b9', '#2e6bb8'), ('#0b2a5c', '#0b2a5c'), ('#a23429', '#833b44')],
-    dun={'#e5483f'}, fix=lb_oog, na=oog_na, min=150, extra=['#c4edff', '#f9c934']),
+    dun={'#e5483f'}, fix=lb_oog, na=oog_na, min=400, glad=6, gladk={'#d8eefb': 12, '#fbf0ef': 10, '#f4a09a': 8}, mink={'#e5483f': 600}, onder={'#e5483f': '#fd9b48'}, extra=['#c4edff', '#f9c934']),
  'spijsvertering': dict(titel='Spijsverteringsstelsel', kleuren=[
     ('#01162d', BG), ('#00ff00', '#0b2440'), ('#9ce3f9', '#6fb3e0'), ('#e86e78', '#e8727c'),
     ('#e3676f', '#e8727c'), ('#fcba56', '#fdbb57'), ('#b5444a', '#b6434a'), ('#66af4b', '#6ab04c'),
-    ('#faaf92', '#fbb296'), ('#e29e7c', '#fbb296')], dun={'#6fb3e0'}, na=lichaam, min=150),
+    ('#faaf92', '#fbb296'), ('#e29e7c', '#fbb296')], dun={'#6fb3e0'}, na=lichaam, min=150, mink={'#0b2440': 800}),
  'skelet': dict(titel='Het skelet', kleuren=[
     ('#08192e', BG), ('#fdebcf', '#fee4c1'), ('#d2bda2', '#fbd39a'), ('#927b63', '#8f7f6c'),
     ('#716d65', BG), ('#afd2ed', '#a4d1fd'), ('#bbcad0', '#a4d1fd')], dun={'#fbd39a'}, na=skelet_na, min=60, glad=2),

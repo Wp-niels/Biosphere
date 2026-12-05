@@ -45,9 +45,9 @@ def maak(naam):
     for i, d in enumerate(U):
         m = lab == i
         if not m.any(): continue
-        bad |= m & ~nd.binary_opening(m, iterations=1 if d in keep else 2)
+        if d not in c.get('heel', ()): bad |= m & ~nd.binary_opening(m, iterations=1 if d in keep else 2)
         L, n = nd.label(m)
-        if n: sz = nd.sum(m, L, range(1, n+1)); sm = np.zeros(n+1, bool); sm[1:] = sz < (minA/4 if d in keep else minA); bad |= sm[L]
+        if n: sz = nd.sum(m, L, range(1, n+1)); sm = np.zeros(n+1, bool); sm[1:] = sz < c.get('mink', {}).get(d, minA/4 if d in keep else minA); bad |= sm[L]
     ind = nd.distance_transform_edt(bad, return_distances=False, return_indices=True); lab = lab[ind[0], ind[1]]
     if 'na' in c: lab = c['na'](lab, X, Y, U.index)
     lagen = [i for i, d in enumerate(U) if d != BG]
@@ -58,9 +58,11 @@ def maak(naam):
     out = []
     for i in lagen:
         d = U[i]; m = lab == i
+        for dl, basis in c.get('onder', {}).items():  # lijnen (bijv. vaatjes) ook onder de basiskleur, zodat er geen naadjes zijn
+            if basis == d and dl in U: m = m | ((lab == U.index(dl)) & nd.binary_dilation(m, iterations=10))
         if m.sum() < 100: continue
         dun = d in keep
-        m = smooth(nd.binary_closing(m, iterations=1 if dun else 2), 2 if dun else c.get('glad', 4))
+        m = smooth(nd.binary_closing(m, iterations=1 if dun else 2), 2 if dun else c.get('gladk', {}).get(d, c.get('glad', 4)))
         m = nd.binary_dilation(m, iterations=1 if dun else 2) & (fg | m)
         out.append(f'<path fill="{d}" fill-rule="evenodd" d="{trace(m, 8 if dun else 30)}"/>')
     ys, xs = np.nonzero(fg); r = 12  # lege rand wegsnijden (12 px marge)
