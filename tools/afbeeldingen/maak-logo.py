@@ -19,17 +19,18 @@ Y, X = np.mgrid[0:H*S, 0:W*S] / S
 
 def vorm(teken):
     m = Image.new('L', (W*S, H*S), 0); teken(ImageDraw.Draw(m)); return np.asarray(m) > 127
-def eiwitten(dr, extra=0):
+def eiwitten(dr, extra=0, k=1.0):
     for a in HOEK:
         r = math.radians(a); ux, uy = math.cos(r), math.sin(r); px, py = -uy, ux
-        w = 11 + extra; p0, p1 = R + 5 - extra, R + 45
+        w = 11*k + extra; p0, p1 = R + 5 - extra, R + 45*k
         dr.polygon([((CX+ux*p0+px*w)*S, (CY+uy*p0+py*w)*S), ((CX+ux*p1+px*w)*S, (CY+uy*p1+py*w)*S),
                     ((CX+ux*p1-px*w)*S, (CY+uy*p1-py*w)*S), ((CX+ux*p0-px*w)*S, (CY+uy*p0-py*w)*S)], fill=255)
-        hx, hy = CX+ux*(R+64), CY+uy*(R+64)
-        dr.polygon([((hx + ux*(24+extra)*math.cos(t) + px*(40+extra)*math.sin(t))*S,
-                     (hy + uy*(24+extra)*math.cos(t) + py*(40+extra)*math.sin(t))*S) for t in np.linspace(0, 2*math.pi, 240)], fill=255)
+        hx, hy = CX+ux*(R+64*k), CY+uy*(R+64*k)
+        dr.polygon([((hx + ux*(24*k+extra)*math.cos(t) + px*(40*k+extra)*math.sin(t))*S,
+                     (hy + uy*(24*k+extra)*math.cos(t) + py*(40*k+extra)*math.sin(t))*S) for t in np.linspace(0, 2*math.pi, 240)], fill=255)
 cel = vorm(lambda d: d.ellipse([(CX-R)*S, (CY-R)*S, (CX+R)*S, (CY+R)*S], fill=255))
-eiw = vorm(eiwitten)
+EK = 0.72                                       # maat eiwitten (1 = zoals in het ontwerp)
+eiw = vorm(lambda d: eiwitten(d, 0, EK))
 celzone = vorm(lambda d: (d.ellipse([(CX-R-9)*S, (CY-R-9)*S, (CX+R+9)*S, (CY+R+9)*S], fill=255), eiwitten(d, 9)))
 kern = (X-KX)**2 + (Y-KY)**2 < KR**2
 def glad(m, k=1.0): return np.asarray(Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.GaussianBlur(S*k))) > 127
@@ -60,9 +61,9 @@ def pad(m):
     return dd
 def eiwit(a):
     r = math.radians(a); ux, uy = math.cos(r), math.sin(r)
-    hx, hy = CX+ux*(R+64), CY+uy*(R+64)
-    return (f'<path d="M{CX+ux*(R+5):.1f} {CY+uy*(R+5):.1f}L{CX+ux*(R+45):.1f} {CY+uy*(R+45):.1f}" stroke="{K}" stroke-width="22"/>'
-            f'<ellipse cx="{hx:.1f}" cy="{hy:.1f}" rx="40" ry="24" transform="rotate({a+90} {hx:.1f} {hy:.1f})"/>')
+    hx, hy = CX+ux*(R+64*EK), CY+uy*(R+64*EK)
+    return (f'<path d="M{CX+ux*(R+5):.1f} {CY+uy*(R+5):.1f}L{CX+ux*(R+45*EK):.1f} {CY+uy*(R+45*EK):.1f}" stroke="{K}" stroke-width="{22*EK:.1f}"/>'
+            f'<ellipse cx="{hx:.1f}" cy="{hy:.1f}" rx="{40*EK:.1f}" ry="{24*EK:.1f}" transform="rotate({a+90} {hx:.1f} {hy:.1f})"/>')
 wit = ((X-CX)**2 + (Y-CY)**2 < (R+3)**2) & ~romp & ~dna          # iets ruimer dan de cel: geen randlijntje
 vol = ((cel | eiw) & ~wit) | dna
 ys, xs = np.nonzero(vol); m = 8
