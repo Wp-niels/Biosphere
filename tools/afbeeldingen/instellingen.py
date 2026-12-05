@@ -67,7 +67,10 @@ CFG = {
  'spijsvertering': dict(titel='Spijsverteringsstelsel', kleuren=[
     ('#01162d', BG), ('#00ff00', '#0b2440'), ('#9ce3f9', '#6fb3e0'), ('#e86e78', '#e8727c'),
     ('#e3676f', '#e8727c'), ('#fcba56', '#fdbb57'), ('#b5444a', '#b6434a'), ('#66af4b', '#6ab04c'),
-    ('#faaf92', '#fbb296'), ('#e29e7c', '#fbb296')], dun={'#6fb3e0'}, na=lichaam, min=150, mink={'#0b2440': 800}),
+    ('#faaf92', '#fbb296'), ('#e29e7c', '#fbb296')], dun={'#6fb3e0'}, na=lichaam, min=150, mink={'#0b2440': 800},
+    lijnen=('#e0836a', 4, 'M455 734C480 729 503 741 527 737S553 733 561 737M447 753C440 745 443 738 452 735'
+     'M463 768C490 763 511 773 534 768S551 765 557 766M560 752C567 759 566 766 558 768'
+     'M479 790C504 785 525 795 548 790S559 787 565 789M452 773C444 780 447 788 457 791')),
  'skelet': dict(titel='Het skelet', kleuren=[
     ('#08192e', BG), ('#fdebcf', '#fee4c1'), ('#d2bda2', '#fbd39a'), ('#927b63', '#8f7f6c'),
     ('#716d65', BG), ('#afd2ed', '#a4d1fd'), ('#bbcad0', '#a4d1fd')], dun={'#fbd39a'}, na=skelet_na, min=60, glad=2),

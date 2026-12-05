@@ -78,6 +78,7 @@ Lijnen altijd met ronde uiteinden. Geen lichtblauwe buitenrand om organen.
 |---|---|
 | mond, slokdarm, maag, dikke darm | `#e8727c` |
 | dunne darm | `#fbb296` |
+| kronkels dunne darm (lijnen) | `#e0836a` |
 | lever | `#b6434a` |
 | galblaas | `#6ab04c` |
 | speekselklieren, alvleesklier | `#fdbb57` |

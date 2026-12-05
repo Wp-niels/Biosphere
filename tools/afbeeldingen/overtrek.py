@@ -65,6 +65,9 @@ def maak(naam):
         m = smooth(nd.binary_closing(m, iterations=1 if dun else 2), 2 if dun else c.get('gladk', {}).get(d, c.get('glad', 4)))
         m = nd.binary_dilation(m, iterations=1 if dun else 2) & (fg | m)
         out.append(f'<path fill="{d}" fill-rule="evenodd" d="{trace(m, 8 if dun else 30)}"/>')
+    if 'lijnen' in c:  # eigen nette detaillijnen (kleur uit de kaart)
+        kl, bw, d = c['lijnen']; assert kl in KAART
+        out.append(f'<path fill="none" stroke="{kl}" stroke-width="{bw}" stroke-linecap="round" stroke-linejoin="round" d="{d}"/>')
     ys, xs = np.nonzero(fg); r = 12  # lege rand wegsnijden (12 px marge)
     x0, y0 = max(0, xs.min()/S-r), max(0, ys.min()/S-r); w, h = min(W, xs.max()/S+r)-x0, min(H, ys.max()/S+r)-y0
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.0f} {y0:.0f} {w:.0f} {h:.0f}" width="{w:.0f}" height="{h:.0f}">\n'
